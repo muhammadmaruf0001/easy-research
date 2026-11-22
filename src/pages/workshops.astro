@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { safeAll } from '../lib/db';
+export const prerender = false;
+const videos = await safeAll<any>(Astro.locals.runtime.env,
+  'SELECT id, title, description, video_id FROM videos WHERE is_published = 1 ORDER BY sort_order, id DESC');
+---
+<Base title="Workshops" description="Workshop recordings and short videos from Easy Research.">
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Workshops</nav>
+      <span class="eyebrow">Workshops</span>
+      <h1>Workshop segment</h1>
+      <p class="lead">Recordings from Easy Research workshops and short explainer videos.</p>
+      {videos.length === 0 ? (
+        <p class="muted" style="margin-top:var(--space-6)">There are no videos for right now.</p>
+      ) : (
+        <ul class="video-grid" style="margin-top:var(--space-8)">
+          {videos.map((v) => (
+            <li>
+              <div class="video-frame" data-video={v.video_id} data-title={v.title}>
+                <a class="video-thumb" href={`https://www.youtube.com/watch?v=${v.video_id}`} rel="noopener">
+                  <img src={`https://i.ytimg.com/vi/${v.video_id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+                  <span class="video-play" aria-hidden="true">▶</span>
+                  <span class="sr-only">Play {v.title}</span>
+                </a>
+              </div>
+              <h2 style="font-size:1.2rem;margin:var(--space-3) 0 .2rem">{v.title}</h2>
+              {v.description && <p class="muted" style="margin:0">{v.description}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <script src="../scripts/videos.ts"></script>
+</Base>

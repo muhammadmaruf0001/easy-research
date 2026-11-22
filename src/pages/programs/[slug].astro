@@ -55,7 +55,7 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
   <section class="section section--paper">
     <div class="container--narrow">
       {program.purpose && <p class="lead" style="margin-bottom:var(--space-8)">{program.purpose}</p>}
-      {program.importance !== null && (
+      {program.importance != null && (
         <div class="importance" style="margin-bottom:var(--space-10)">
           <p style="margin:0"><strong>Importance: {program.importance.toFixed(1)} / 5</strong> <span class="muted">· Easy Research's own assessment</span></p>
           {program.importance_note && <p class="muted" style="margin:.3rem 0 0">{program.importance_note}</p>}

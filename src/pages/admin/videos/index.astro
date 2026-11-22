@@ -1,20 +1,20 @@
 ---
 import Admin from '../../../layouts/Admin.astro';
-import { all } from '../../../lib/db';
+import { safeAll } from '../../../lib/db';
 export const prerender = false;
-const videos = await all<any>(Astro.locals.runtime.env, 'SELECT * FROM videos ORDER BY sort_order, id DESC');
+const videos = await safeAll<any>(Astro.locals.runtime.env, 'SELECT * FROM videos ORDER BY sort_order, id DESC');
 const admin = Astro.locals.admin!;
 const notice = Astro.url.searchParams.get('notice');
 const error = Astro.url.searchParams.get('error');
 ---
-<Admin title="Videos">
-  <h1>Videos</h1>
-  <p class="muted">Upload your videos to YouTube (set them to Public or Unlisted), then paste the link here. Videos play on the website without leaving the page. Removing a video here does not delete it from YouTube.</p>
+<Admin title="Workshops">
+  <h1>Workshops and videos</h1>
+  <p class="muted">Workshops appear on the public Workshops page. Upload your videos to YouTube (set them to Public or Unlisted), then paste the link here. Videos play on the website without leaving the page. Removing a video here does not delete it from YouTube.</p>
   {notice && <div class="alert alert--ok" role="status">{notice}</div>}
   {error && <div class="alert alert--error" role="alert">{error}</div>}
 
   <details class="card" style="margin-bottom:var(--space-6)" open={videos.length === 0}>
-    <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">Add a video</summary>
+    <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">Add a workshop video</summary>
     <form class="form" method="post" action="/api/admin/videos" style="margin-top:var(--space-4)">
       <input type="hidden" name="csrf" value={admin.csrfToken} />
       <div class="form-grid">
@@ -29,7 +29,7 @@ const error = Astro.url.searchParams.get('error');
     </form>
   </details>
 
-  {videos.length === 0 ? <div class="empty"><p>No videos yet.</p></div> : (
+  {videos.length === 0 ? <div class="empty"><p>There are no videos for right now.</p></div> : (
   <div class="table-wrap"><table>
     <thead><tr><th>Title</th><th>Link</th><th>Status</th><th>Actions</th></tr></thead>
     <tbody>{videos.map((v) => (

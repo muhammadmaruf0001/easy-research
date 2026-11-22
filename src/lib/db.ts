@@ -40,3 +40,13 @@ export async function rateLimit(env: Env, bucket: string, limit: number, windowS
   await run(env, 'UPDATE rate_limits SET hits = hits + 1 WHERE bucket = ?', [bucket]);
   return true;
 }
+
+/** Like all(), but returns [] and logs instead of failing the page when a table is missing or a query errors. */
+export async function safeAll<T = Record<string, unknown>>(env: Env, sql: string, params: unknown[] = []): Promise<T[]> {
+  try { return await all<T>(env, sql, params); } catch (err) { console.error('query failed', err); return []; }
+}
+
+/** Like first(), but returns null and logs instead of failing the page. */
+export async function safeFirst<T = Record<string, unknown>>(env: Env, sql: string, params: unknown[] = []): Promise<T | null> {
+  try { return await first<T>(env, sql, params); } catch (err) { console.error('query failed', err); return null; }
+}

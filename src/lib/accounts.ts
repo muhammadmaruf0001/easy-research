@@ -1,5 +1,5 @@
 import type { Env } from '../env';
-import { first, run, all } from './db';
+import { first, run, all, safeAll, safeFirst } from './db';
 import { hashPassword, verifyPassword, randomToken, sha256Hex } from './crypto';
 
 export const USER_COOKIE = 'er_user';
@@ -30,7 +30,7 @@ export function userCookieValue(request: Request): string | null {
 /** Returns the signed-in visitor for a session token, or null when absent, expired or deactivated. */
 export async function loadUser(env: Env, token: string | null): Promise<SiteUser | null> {
   if (!token) return null;
-  const row = await first<any>(env,
+  const row = await safeFirst<any>(env,
     `SELECT u.id, u.name, u.email, u.email_verified_at FROM site_user_sessions s
        JOIN site_users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > datetime('now') AND u.is_active = 1`,
@@ -86,5 +86,5 @@ export async function createUser(env: Env, name: string, email: string, password
 }
 
 export async function listAccounts(env: Env) {
-  return all<any>(env, `SELECT id, name, email, email_verified_at, is_active, created_at, last_login_at FROM site_users ORDER BY id DESC LIMIT 500`);
+  return safeAll<any>(env, `SELECT id, name, email, email_verified_at, is_active, created_at, last_login_at FROM site_users ORDER BY id DESC LIMIT 500`);
 }

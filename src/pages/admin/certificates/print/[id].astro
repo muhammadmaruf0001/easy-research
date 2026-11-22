@@ -1,0 +1,40 @@
+---
+import { safeFirst } from '../../../../lib/db';
+export const prerender = false;
+const cert = await safeFirst<any>(Astro.locals.runtime.env, 'SELECT * FROM certificates WHERE id = ?', [Number(Astro.params.id)]);
+if (!cert) {
+  Astro.response.status = 404;
+}
+const issued = cert ? new Date(cert.issued_on + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{cert ? `Certificate ${cert.cert_code}` : 'Not found'}</title>
+    <link rel="stylesheet" href="/certificate.css" />
+  </head>
+  <body>
+    {!cert ? <p>This certificate could not be found.</p> : (
+      <article class="certificate">
+        <div class="certificate__frame">
+          <img class="certificate__logo" src="/images/logo-official.png" alt="Easy Research" />
+          <p class="certificate__kicker">Certificate of achievement</p>
+          <p class="certificate__lead">This certifies that</p>
+          <h1 class="certificate__name">{cert.recipient_name}</h1>
+          <p class="certificate__role">{cert.recipient_role}, Easy Research</p>
+          <p class="certificate__body">{cert.achievement}</p>
+          <div class="certificate__foot">
+            <div><span class="certificate__line"></span><span>{cert.signatory}</span></div>
+            <div><span class="certificate__line"></span><span>{issued}</span></div>
+          </div>
+          <p class="certificate__code">Certificate code {cert.cert_code}</p>
+        </div>
+      </article>
+    )}
+    <p class="noprint certificate__hint">Use your browser’s print dialog and choose “Save as PDF”. Set the layout to landscape.</p>
+
+  </body>
+</html>
