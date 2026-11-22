@@ -9,7 +9,7 @@
     {
       "binding": "DB",
       "database_name": "easy-research-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "65a0d1dd-e4da-4824-8a15-4f4bf8e26fe7",
       "migrations_dir": "migrations"
     }
   ],
