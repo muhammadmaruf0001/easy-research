@@ -231,3 +231,11 @@ img[loading="lazy"].is-loaded { opacity: 1; animation: none; background: none; }
 .video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(15, 23, 42, .78); color: #fff; display: grid; place-items: center; font-size: 1.4rem; }
 .video-thumb:hover .video-play, .video-thumb:focus-visible .video-play { background: var(--teal); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* ---- Course content ---- */
+.importance { border-left: 3px solid var(--gold); padding: var(--space-2) 0 var(--space-2) var(--space-4); border-radius: 0; }
+.faq { margin: 0; }
+.faq__item { border-top: 1px solid var(--line); padding: var(--space-4) 0; }
+.faq__item:last-child { border-bottom: 1px solid var(--line); }
+.faq dt { font-family: var(--font-serif); font-weight: 600; color: var(--navy); font-size: 1.15rem; margin: 0 0 var(--space-2); }
+.faq dd { margin: 0; color: var(--charcoal); max-width: var(--measure); }

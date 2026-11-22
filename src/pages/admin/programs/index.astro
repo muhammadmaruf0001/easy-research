@@ -1,6 +1,7 @@
 ---
 import Admin from '../../../layouts/Admin.astro';
 import { all } from '../../../lib/db';
+import { parseFaqs, faqsToText } from '../../../lib/faq';
 export const prerender = false;
 const programs = await all<any>(Astro.locals.runtime.env, 'SELECT * FROM programs ORDER BY sort_order, id');
 const admin = Astro.locals.admin!;
@@ -10,6 +11,7 @@ const admin = Astro.locals.admin!;
   <p class="muted">Changes go live immediately. Each saved price is the price applicants see and the amount recorded on new enrollments. Existing enrollments keep the price they accepted.</p>
   {programs.map((p) => {
     const includes = JSON.parse(p.includes_json || '[]').join('\n');
+    const faqText = faqsToText(parseFaqs(p.faqs_json || '[]'));
     return (
       <details class="card" style="margin-bottom:var(--space-4)">
         <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">{p.name} · BDT {p.price_bdt.toLocaleString('en-US')}{!p.is_published ? ' (hidden)' : ''}{!p.accepting_enrollments ? ' (enrollment closed)' : ''}</summary>
@@ -21,7 +23,11 @@ const admin = Astro.locals.admin!;
             <div><label for={`d${p.id}`}>Duration</label><input id={`d${p.id}`} name="duration" type="text" value={p.duration} required maxlength="100" /></div>
             <div><label for={`s${p.id}`}>Schedule</label><input id={`s${p.id}`} name="schedule" type="text" value={p.schedule} required maxlength="200" /></div>
             <div class="full"><label for={`sum${p.id}`}>Summary</label><textarea id={`sum${p.id}`} name="summary" required maxlength="1000">{p.summary}</textarea></div>
+            <div class="full"><label for={`pur${p.id}`}>Purpose (what the course is for, one or two sentences)</label><textarea id={`pur${p.id}`} name="purpose" maxlength="600">{p.purpose}</textarea></div>
             <div class="full"><label for={`inc${p.id}`}>What is included (one item per line)</label><textarea id={`inc${p.id}`} name="includes" style="min-height:180px">{includes}</textarea></div>
+            <div class="full"><label for={`faq${p.id}`}>FAQs (one per line: Question | Answer)</label><textarea id={`faq${p.id}`} name="faqs" style="min-height:180px">{faqText}</textarea></div>
+            <div><label for={`imp${p.id}`}>Importance score (1 to 5, Easy Research's own assessment)</label><input id={`imp${p.id}`} name="importance" type="number" min="1" max="5" step="0.1" value={p.importance ?? ''} /></div>
+            <div><label for={`impn${p.id}`}>Why this matters (short)</label><input id={`impn${p.id}`} name="importance_note" type="text" maxlength="300" value={p.importance_note} /></div>
           </div>
           <label class="check"><input type="checkbox" name="is_published" checked={!!p.is_published} /> <span>Published on the website</span></label>
           <label class="check"><input type="checkbox" name="accepting_enrollments" checked={!!p.accepting_enrollments} /> <span>Accepting enrollments</span></label>

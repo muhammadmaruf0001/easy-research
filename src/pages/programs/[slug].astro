@@ -54,6 +54,14 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
 
   <section class="section section--paper">
     <div class="container--narrow">
+      {program.purpose && <p class="lead" style="margin-bottom:var(--space-8)">{program.purpose}</p>}
+      {program.importance !== null && (
+        <div class="importance" style="margin-bottom:var(--space-10)">
+          <p style="margin:0"><strong>Importance: {program.importance.toFixed(1)} / 5</strong> <span class="muted">· Easy Research's own assessment</span></p>
+          {program.importance_note && <p class="muted" style="margin:.3rem 0 0">{program.importance_note}</p>}
+          <p class="muted" style="font-size:.85rem;margin:.3rem 0 0">This is not a student rating. Student reviews appear below once approved.</p>
+        </div>
+      )}
       <h2>{isInternship ? 'What you get' : 'Included'}</h2>
       {isInternship && <div class="alert alert--info"><strong>Unpaid.</strong> Participants will not receive any salary, stipend, or monetary compensation.</div>}
       <ul class="checklist">{program.includes.map((i) => <li>{i}</li>)}</ul>
@@ -74,7 +82,20 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
           <p class="muted">The detailed eligibility criteria, prerequisites, project requirements, weekly commitment, assessment method, and certificate conditions are being finalized by the founder. They will be published here once confirmed. Completion certificates are subject to program requirements, and the internship does not guarantee employment.</p>
         </>
       )}
-      <CourseReviews programId={program.id} programSlug={program.slug} reviews={reviews} user={viewer} />
+      {program.faqs.length > 0 && (
+        <>
+          <h2 style="margin-top:var(--space-12)">Questions and answers</h2>
+          <dl class="faq">
+            {program.faqs.map((f) => (
+              <div class="faq__item">
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+            <CourseReviews programId={program.id} programSlug={program.slug} reviews={reviews} user={viewer} />
 
       <h2 style="margin-top:var(--space-12)">Testimonials</h2>
       {testimonials.length === 0 ? (
