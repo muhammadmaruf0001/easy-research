@@ -1,0 +1,28 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { all } from '../../lib/db';
+export const prerender = false;
+const rows = await all<{ key: string; value: string }>(Astro.locals.runtime.env, 'SELECT key, value FROM site_settings');
+const s = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+const admin = Astro.locals.admin!;
+---
+<Admin title="Settings">
+  <h1>Organization settings</h1>
+  <p class="muted">Contact details and manual payment numbers. Leave a payment number empty to hide that payment option.</p>
+  <form class="form card" method="post" action="/api/admin/settings">
+    <input type="hidden" name="csrf" value={admin.csrfToken} />
+    <div class="form-grid">
+      <div><label for="main_email">Main email</label><input id="main_email" name="main_email" type="email" value={s.main_email} /></div>
+      <div><label for="admin_notify_email">Notification email (receives enrollment alerts)</label><input id="admin_notify_email" name="admin_notify_email" type="email" value={s.admin_notify_email} /></div>
+      <div><label for="phone_founder_e164">Founder phone</label><input id="phone_founder_e164" name="phone_founder_e164" type="tel" value={s.phone_founder_e164} /></div>
+      <div><label for="phone_coo_e164">COO phone</label><input id="phone_coo_e164" name="phone_coo_e164" type="tel" value={s.phone_coo_e164} /></div>
+      <div><label for="phone_cto_e164">CTO phone</label><input id="phone_cto_e164" name="phone_cto_e164" type="tel" value={s.phone_cto_e164} /></div>
+      <div class="full"><label for="location">Location line (virtual office)</label><input id="location" name="location" type="text" value={s.location} maxlength="200" /></div>
+      <div><label for="bkash_number">bKash payment number</label><input id="bkash_number" name="bkash_number" type="tel" value={s.bkash_number} /><span class="hint">Leave empty to hide bKash.</span></div>
+      <div><label for="nagad_number">Nagad payment number</label><input id="nagad_number" name="nagad_number" type="tel" value={s.nagad_number} /><span class="hint">Leave empty to hide Nagad.</span></div>
+      <div class="full"><label for="payment_instructions">Payment instructions shown to applicants</label><textarea id="payment_instructions" name="payment_instructions" maxlength="1000">{s.payment_instructions}</textarea></div>
+    </div>
+    <div class="alert alert--info">Visa and Mastercard are not available. No card payment gateway is connected, and none will be activated without your explicit approval.</div>
+    <button class="btn btn--primary" type="submit">Save settings</button>
+  </form>
+</Admin>

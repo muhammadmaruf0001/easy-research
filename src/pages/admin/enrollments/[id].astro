@@ -1,0 +1,94 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { first, all } from '../../../lib/db';
+import { can } from '../../../lib/auth';
+import { bdt } from '../../../lib/html';
+import { telLink, whatsappLink } from '../../../lib/phone';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const admin = Astro.locals.admin!;
+const e = await first<any>(env, `SELECT e.*, p.name AS program_name FROM enrollments e JOIN programs p ON p.id = e.program_id WHERE e.id = ?`, [Number(Astro.params.id)]);
+if (!e) { Astro.response.status = 404; return Astro.rewrite('/404'); }
+const payments = await all<any>(env, 'SELECT * FROM payments WHERE enrollment_id = ? ORDER BY id DESC', [e.id]);
+const events = await all<any>(env, `SELECT pe.*, p.enrollment_id FROM payment_events pe JOIN payments p ON p.id = pe.payment_id WHERE p.enrollment_id = ? ORDER BY pe.id DESC LIMIT 30`, [e.id]);
+const statuses = ['received', 'under_review', 'approved', 'rejected', 'withdrawn'];
+const canPay = can(admin.role, 'payments');
+const fields: [string, string | null | undefined][] = [
+  ['Submitted', e.created_at], ['Email', e.email], ['Phone', e.phone_e164], ['Country', e.country], ['City', e.city],
+  ['Education', e.education], ['University / organization', e.university], ['Discovery source', e.discovery_source],
+  ['Expectations', e.expectations], ['Current problems', e.current_problems], ['Research experience', e.research_experience],
+  ['Additional information', e.additional_info], ['LinkedIn', e.linkedin_url], ['GitHub', e.github_url], ['Portfolio', e.portfolio_url],
+  ['Marketing consent', e.marketing_consent ? 'Yes' : 'No'], ['Privacy consent recorded', e.privacy_consent_at],
+  ['Google sync', e.sync_status + (e.sync_last_error ? ` — ${e.sync_last_error}` : '')],
+];
+---
+<Admin title={`Enrollment ${e.enrollment_ref}`}>
+  <p class="breadcrumbs"><a href="/admin/enrollments">Enrollments</a> / {e.enrollment_ref}</p>
+  <h1>{e.full_name}</h1>
+  <p class="muted">{e.enrollment_ref} · {e.program_name} · {bdt(e.program_price_bdt)}</p>
+  <p>
+    <a href={telLink(e.phone_e164)}>Call</a> · <a href={whatsappLink(e.phone_e164)} rel="noopener">WhatsApp</a> · <a href={`mailto:${e.email}`}>Email</a>
+  </p>
+
+  <div class="grid grid--2" style="align-items:start">
+    <section class="card">
+      <h2 style="font-size:1.3rem">Application</h2>
+      <dl class="dl">{fields.map(([k, v]) => v ? <><dt>{k}</dt><dd>{v}</dd></> : null)}</dl>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <h2 style="font-size:1.3rem">Enrollment status</h2>
+        <form class="form" method="post" action={`/api/admin/enrollments/${e.id}/update`}>
+          <input type="hidden" name="csrf" value={admin.csrfToken} />
+          <div><label for="enrollment_status">Status</label>
+            <select id="enrollment_status" name="enrollment_status">{statuses.map((s) => <option value={s} selected={s === e.enrollment_status}>{s.replace(/_/g, ' ')}</option>)}</select></div>
+          <div><label for="admin_notes">Internal notes (never shown to applicants)</label><textarea id="admin_notes" name="admin_notes">{e.admin_notes}</textarea></div>
+          <button class="btn btn--primary" type="submit">Save</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 style="font-size:1.3rem">Payments</h2>
+        <p>Current payment status: <strong>{e.payment_status.replace(/_/g, ' ')}</strong></p>
+        {payments.length === 0 && <p class="muted">No payment claims yet.</p>}
+        {payments.map((p) => (
+          <div style="border-top:1px solid var(--line);padding-top:var(--space-4);margin-top:var(--space-4)">
+            <p><strong>{p.method}</strong> · {bdt(p.amount_bdt)} · txn <code>{p.transaction_id}</code> · from {p.payer_phone_e164}</p>
+            <p class="muted" style="font-size:.9rem">Claimed {p.created_at.slice(0, 16)} · Status: <strong>{p.status.replace(/_/g, ' ')}</strong>{p.receipt_note ? ` · Note: ${p.receipt_note}` : ''}</p>
+            {p.admin_notes && <p class="muted" style="font-size:.9rem">Admin: {p.admin_notes}</p>}
+            {canPay && p.status !== 'paid' && p.status !== 'refunded' && (
+              <form class="form" method="post" action={`/api/admin/payments/${p.id}/decision`} style="margin-top:var(--space-3)">
+                <input type="hidden" name="csrf" value={admin.csrfToken} />
+                <label class="check"><input type="checkbox" name="confirm_statement" /> <span>I checked this transaction ID against the bKash/Nagad statement and the amount is correct.</span></label>
+                <div><label for={`note-${p.id}`}>Note (required for verify and reject)</label><input id={`note-${p.id}`} name="note" type="text" maxlength="1000" /></div>
+                <div class="btn-row">
+                  <button class="btn btn--primary btn--sm" name="decision" value="verify" type="submit">Verify and mark paid</button>
+                  <button class="btn btn--secondary btn--sm" name="decision" value="clarify" type="submit">Request clarification</button>
+                  <button class="btn btn--danger btn--sm" name="decision" value="reject" type="submit">Reject</button>
+                </div>
+              </form>
+            )}
+          </div>
+        ))}
+        {!canPay && payments.length > 0 && <p class="muted" style="margin-top:var(--space-3)">Your role cannot change payment decisions.</p>}
+        {events.length > 0 && (
+          <details style="margin-top:var(--space-4)"><summary>Payment history</summary>
+            <ul class="checklist">{events.map((ev) => <li>{ev.created_at.slice(0, 16)} · {ev.to_status} · {ev.actor} {ev.note ? `· ${ev.note}` : ''}</li>)}</ul>
+          </details>
+        )}
+      </section>
+
+      <section class="card">
+        <h2 style="font-size:1.3rem">Google Sheets sync</h2>
+        <p>Status: <span class={e.sync_status === 'synced' ? 'badge badge--ok' : e.sync_status === 'failed' ? 'badge badge--bad' : 'badge'}>{e.sync_status}</span> · attempts {e.sync_attempts}</p>
+        {e.sync_last_error && <p class="alert alert--error">{e.sync_last_error}</p>}
+        <form method="post" action={`/api/admin/enrollments/${e.id}/sync`}>
+          <input type="hidden" name="csrf" value={admin.csrfToken} />
+          <button class="btn btn--secondary btn--sm" type="submit">Retry Google sync</button>
+        </form>
+        <p class="muted" style="font-size:.85rem;margin-top:var(--space-3)">The enrollment is always saved in the database first. Retrying is safe.</p>
+      </section>
+    </div>
+  </div>
+</Admin>

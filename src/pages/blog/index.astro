@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { all } from '../../lib/db';
+export const prerender = false;
+const categories = ['Research Fundamentals','Literature Review','Methodology','AI Research','Machine Learning','LLM Research','Academic Writing','Publication','Conferences','Journals','Research Ethics'];
+const posts = await all<any>(Astro.locals.runtime.env, `SELECT slug, title, category, author, meta_description, published_at FROM articles WHERE status = 'published' ORDER BY published_at DESC LIMIT 100`);
+---
+<Base title="Blog" description="Practical, academically responsible articles on research methodology, literature review, academic writing, and publication from Easy Research.">
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Blog</nav>
+      <span class="eyebrow">Blog</span>
+      <h1>Notes on doing research well</h1>
+      <p class="lead">Categories: {categories.join(' · ')}.</p>
+      {posts.length === 0 ? (
+        <div class="empty" style="margin-top:var(--space-8)"><p><strong>No articles published yet.</strong></p><p class="muted" style="margin:0 auto">We publish fewer, carefully reviewed articles rather than high volumes of generic content.</p></div>
+      ) : (
+        <ul class="ruled" style="margin-top:var(--space-8)">
+          {posts.map((p) => <li><span class="badge">{p.category}</span><h2 style="font-size:1.4rem;margin:.6rem 0 .3rem"><a href={`/blog/${p.slug}`}>{p.title}</a></h2><p class="muted" style="margin:0">{p.meta_description}</p></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

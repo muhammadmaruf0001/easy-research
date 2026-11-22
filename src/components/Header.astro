@@ -1,0 +1,28 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/research-mentorship', label: 'Research Mentorship' },
+  { href: '/courses', label: 'Courses' },
+  { href: '/team', label: 'Our Team' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Easy Research home"><img src="/images/logo-transparent.png" alt="Easy Research" width="156" height="28" /></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span>Menu</span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary" data-nav>
+      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--primary btn--sm" href="/enroll">Enroll</a>
+    </div>
+  </div>
+</header>

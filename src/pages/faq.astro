@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+const groups = [
+  { title: 'Enrollment', items: [
+    ['Who can enroll?', 'Students and researchers at any level, including people without prior research experience. Enrollment is open to international applicants.'],
+    ['How do I enroll?', 'Choose a program, complete the enrollment form, and keep your enrollment ID. Then submit your payment for verification.'],
+    ['Can I see the fee before I submit?', 'Yes. The exact fee, schedule, and duration are shown on the form before you submit.'],
+  ]},
+  { title: 'Payments', items: [
+    ['How can I pay?', 'Through bKash or Nagad using the payment numbers shown on your confirmation page. Visa and Mastercard are not available yet.'],
+    ['When is my payment confirmed?', 'Your claim shows as "Pending verification" until an authorized administrator checks the transaction and confirms it. A screenshot alone does not confirm payment.'],
+    ['Are there extra charges?', 'External mobile banking charges may apply according to your provider\'s terms. We do not promise that all transactions are free.'],
+  ]},
+  { title: 'Outcomes', items: [
+    ['Does a program guarantee publication?', 'No. Submission readiness does not guarantee acceptance, and we never promise it.'],
+    ['Does the AI Engineering Internship pay a salary?', 'No. It is an unpaid educational internship. Participants will not receive any salary, stipend, or monetary compensation.'],
+    ['Is there a guaranteed job?', 'No. Career guidance and CV and portfolio improvement are included, but we do not guarantee employment.'],
+  ]},
+  { title: 'Your data', items: [
+    ['Who can see my application?', 'Only the founder and authorized administrators. We never publish private CVs, phone numbers, manuscripts, or enrollment details.'],
+    ['Can I withdraw my data?', 'Yes. Contact us with your enrollment ID to request correction or deletion. See the Privacy Policy.'],
+  ]},
+];
+const all = groups.flatMap((g) => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })));
+---
+<Base title="Frequently Asked Questions" description="Answers about enrollment, payments through bKash and Nagad, outcomes, and how Easy Research handles your data." jsonLd={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all }}>
+  <section class="section">
+    <div class="container--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / FAQ</nav>
+      <span class="eyebrow">FAQ</span>
+      <h1>Frequently asked questions</h1>
+      {groups.map((g) => (
+        <section style="margin-top:var(--space-10)">
+          <h2 style="font-size:1.5rem">{g.title}</h2>
+          <div class="ruled">{g.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </section>
+      ))}
+      <p style="margin-top:var(--space-8)">Still need help? <a href="/contact">Contact the team</a>.</p>
+    </div>
+  </section>
+</Base>

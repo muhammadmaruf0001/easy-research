@@ -1,0 +1,52 @@
+---
+import { telLink, whatsappLink } from '../lib/phone';
+import { esc } from '../lib/html';
+interface Props { settings: Record<string, string> }
+const { settings } = Astro.props;
+const year = new Date().getFullYear();
+const phones = [
+  { label: 'Founder', e164: settings.phone_founder_e164 },
+  { label: 'COO', e164: settings.phone_coo_e164 },
+  { label: 'CTO', e164: settings.phone_cto_e164 },
+].filter((p) => p.e164);
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <img src="/images/logo-transparent.png" alt="Easy Research" width="200" height="36" style="filter: brightness(0) invert(1); margin-bottom: 1rem;" />
+        <p>Research mentorship from Barishal, Bangladesh.</p>
+        <p class="muted" style="color:#aeb3bf">{settings.location || 'Barishal Sadar, Barishal, Bangladesh'}. Virtual office: we do not operate a walk-in premises.</p>
+      </div>
+      <div>
+        <h3>Programs</h3>
+        <ul>
+          <li><a href="/programs/regular-research-mentorship">Regular Mentorship</a></li>
+          <li><a href="/programs/premium-research-mentorship">Premium Mentorship</a></li>
+          <li><a href="/programs/ai-engineering-internship">AI Engineering Internship</a></li>
+          <li><a href="/programs/prompt-engineering">Prompt Engineering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          {settings.main_email && <li><a href={`mailto:${esc(settings.main_email)}`}>{settings.main_email}</a></li>}
+          {phones.map((p) => (
+            <li><a href={telLink(p.e164!)}>{p.label}: {p.e164}</a> · <a href={whatsappLink(p.e164!)} rel="noopener">WhatsApp</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms and Conditions</a></li>
+          <li><a href="/refund-policy">Refund Policy</a></li>
+          <li><a href="/research-ethics">Research Ethics Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© {year} Easy Research. Enrollment does not guarantee publication, employment, or certification.</p>
+  </div>
+</footer>

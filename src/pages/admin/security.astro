@@ -1,0 +1,70 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { first, run } from '../../lib/db';
+import { base32Encode, randomSecret, encryptSecret, decryptSecret, mfaKeyConfigured, otpauthUri } from '../../lib/mfa';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const admin = Astro.locals.admin!;
+const row = await first<{ mfa_enabled: number; mfa_secret_enc: string | null }>(env,
+  'SELECT mfa_enabled, mfa_secret_enc FROM admin_users WHERE id = ?', [admin.adminId]);
+const enabled = row?.mfa_enabled === 1;
+
+let secretB32: string | null = null;
+let setupError: string | null = null;
+if (!enabled) {
+  if (!mfaKeyConfigured(env)) {
+    setupError = 'Two-step verification cannot be set up yet because the site owner has not configured the MFA_ENC_KEY secret. Ask them to add it, then reload this page.';
+  } else {
+    // Create the secret once, store it encrypted, and show the same secret until enrolment completes.
+    let secret = row?.mfa_secret_enc ? await decryptSecret(env, row.mfa_secret_enc) : null;
+    if (!secret) {
+      secret = randomSecret();
+      await run(env, 'UPDATE admin_users SET mfa_secret_enc = ?, mfa_last_step = 0 WHERE id = ? AND mfa_enabled = 0',
+        [await encryptSecret(env, secret), admin.adminId]);
+    }
+    secretB32 = base32Encode(secret);
+  }
+}
+const error = Astro.url.searchParams.get('error');
+---
+<Admin title="Security">
+  <h1>Security and sign-in</h1>
+  {error && <div class="alert alert--error" role="alert">{error}</div>}
+
+  {enabled ? (
+    <section class="card">
+      <h2>Two-step verification is on</h2>
+      <p>Each sign-in asks for a 6-digit code from your authenticator app.</p>
+      <h3>Turn off and set up again</h3>
+      <p class="muted">Use this to move to a new phone. You will be signed out and must enrol again before you can use the dashboard.</p>
+      <form class="form" method="post" action="/api/admin/mfa/disable">
+        <input type="hidden" name="csrf" value={admin.csrfToken} />
+        <div><label for="dpw">Current password</label><input id="dpw" name="password" type="password" required autocomplete="current-password" maxlength="1024" /></div>
+        <div><label for="dcode">Current authenticator code</label><input id="dcode" name="code" inputmode="numeric" required maxlength="8" autocomplete="one-time-code" /></div>
+        <button class="btn" type="submit">Turn off two-step verification</button>
+      </form>
+    </section>
+  ) : setupError ? (
+    <div class="alert alert--error" role="alert">{setupError}</div>
+  ) : (
+    <section class="card">
+      <h2>Set up two-step verification</h2>
+      <p>Two-step verification is required for every admin account. Until it is on, the dashboard stays locked.</p>
+      <ol>
+        <li>Install a free authenticator app such as Google Authenticator, Microsoft Authenticator or Aegis.</li>
+        <li>Add an account by entering this setup key (or open the link on your phone):</li>
+      </ol>
+      <p><code style="word-break:break-all;font-size:1.05rem">{secretB32}</code></p>
+      <p><a href={otpauthUri(admin.email, secretB32!)}>Open in authenticator app</a></p>
+      <ol start="3">
+        <li>Enter the 6-digit code the app shows now.</li>
+      </ol>
+      <form class="form" method="post" action="/api/admin/mfa/enable">
+        <input type="hidden" name="csrf" value={admin.csrfToken} />
+        <div><label for="ecode">Authenticator code</label><input id="ecode" name="code" inputmode="numeric" required maxlength="8" autocomplete="one-time-code" /></div>
+        <button class="btn btn--primary" type="submit">Turn on two-step verification</button>
+      </form>
+      <p class="muted" style="font-size:.85rem">There are no recovery codes in this version. If you lose your phone, the site owner must reset your account. Keep the setup key somewhere safe until you have confirmed it works.</p>
+    </section>
+  )}
+</Admin>

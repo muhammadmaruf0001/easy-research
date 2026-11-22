@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPrograms } from '../lib/site';
+import { bdt } from '../lib/html';
+const programs = (await getPrograms(Astro.locals.runtime.env)).filter((p) => p.category === 'mentorship');
+const regular = programs.find((p) => p.slug === 'regular-research-mentorship');
+const premium = programs.find((p) => p.slug === 'premium-research-mentorship');
+---
+<Base title="Research Mentorship in Bangladesh" description="Regular and Premium research mentorship from Easy Research: idea development, methodology, experiments, manuscript development and submission preparation.">
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Research Mentorship</nav>
+      <span class="eyebrow">Research mentorship</span>
+      <h1>Structured mentorship from idea to submission-ready manuscript</h1>
+      <p class="lead">Research guidance in Bangladesh and online for students and researchers. Choose the program that matches the stage you are at.</p>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container">
+      <h2>Compare the programs</h2>
+      <div class="table-wrap" role="region" aria-label="Program comparison" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Regular</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Enrollment fee</th><td>{regular && bdt(regular.price_bdt)}</td><td>{premium && bdt(premium.price_bdt)}</td></tr>
+            <tr><th scope="row">Duration</th><td>{regular?.duration}</td><td>{premium?.duration}</td></tr>
+            <tr><th scope="row">Schedule</th><td>{regular?.schedule}</td><td>{premium?.schedule}</td></tr>
+            <tr><th scope="row">Free workshops</th><td>1</td><td>2</td></tr>
+            <tr><th scope="row">Free counselling sessions</th><td>1</td><td>5</td></tr>
+            <tr><th scope="row">Intensity</th><td>Standard mentorship</td><td>More intensive mentorship, with progress monitoring</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:var(--space-4)">Necessary program resources are subject to explicit availability. Easy Research does not include paid software subscriptions or publication charges in any program fee. We never promise guaranteed publication acceptance.</p>
+      <div class="btn-row" style="margin-top:var(--space-6)">
+        {regular && <a class="btn btn--primary" href={`/enroll?program=${regular.slug}`}>Enroll in Regular Mentorship</a>}
+        {premium && <a class="btn btn--primary" href={`/enroll?program=${premium.slug}`}>Enroll in Premium Mentorship</a>}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container--narrow">
+      <h2>Who this is for</h2>
+      <p>Students who have an idea but no methodology, researchers with an incomplete manuscript, students who need help designing experiments, and researchers choosing a publication venue. We also help people who have no research background get their first project moving.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,38 @@
+---
+import '../../styles/global.css';
+import { loadPendingSession, cookieValue, SESSION_COOKIE } from '../../lib/auth';
+import { safeRedirect } from '../../lib/html';
+export const prerender = false;
+const pending = await loadPendingSession(Astro.locals.runtime.env, cookieValue(Astro.request, SESSION_COOKIE));
+if (!pending) return Astro.redirect('/admin/login');
+const error = Astro.url.searchParams.get('error');
+const next = safeRedirect(Astro.url.searchParams.get('next'), '/admin');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/images/favicon-64.png" sizes="64x64" type="image/png" />
+    <title>Two-step verification | Easy Research</title>
+  </head>
+  <body style="min-height:100vh;display:grid;place-items:center;padding:1rem">
+    <main id="main" class="card" style="width:min(420px,100%)">
+      <img src="/images/logo-header@2x.png" alt="Easy Research" width="156" height="28" style="margin-bottom:1rem" />
+      <h1 style="font-size:1.6rem">Enter your code</h1>
+      <p class="muted">Open your authenticator app and enter the 6-digit code for Easy Research.</p>
+      {error && <div class="alert alert--error" role="alert">{error}</div>}
+      <form class="form" method="post" action="/api/admin/mfa/verify" autocomplete="off">
+        <input type="hidden" name="next" value={next} />
+        <input type="hidden" name="csrf" value={pending.csrfToken} />
+        <div>
+          <label for="code">Authenticator code</label>
+          <input id="code" name="code" inputmode="numeric" pattern="[0-9 ]{6,8}" autocomplete="one-time-code" required maxlength="8" />
+        </div>
+        <button class="btn btn--primary" type="submit">Verify and continue</button>
+      </form>
+      <p class="muted" style="font-size:.85rem;margin-top:1rem">This step expires in 5 minutes. If you cannot sign in, contact the site owner.</p>
+    </main>
+  </body>
+</html>

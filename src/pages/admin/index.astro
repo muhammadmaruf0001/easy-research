@@ -1,0 +1,48 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { first, all } from '../../lib/db';
+import { can } from '../../lib/auth';
+import { bdt } from '../../lib/html';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const admin = Astro.locals.admin!;
+const count = async (sql: string) => (await first<{ n: number }>(env, sql))?.n ?? 0;
+const kpis = {
+  enrollments: await count('SELECT COUNT(*) n FROM enrollments'),
+  newThisWeek: await count(`SELECT COUNT(*) n FROM enrollments WHERE created_at > datetime('now','-7 days')`),
+  awaiting: await count(`SELECT COUNT(*) n FROM payments WHERE status = 'awaiting_verification'`),
+  verified: await count(`SELECT COUNT(*) n FROM payments WHERE status = 'paid'`),
+  revenue: (await first<{ s: number }>(env, `SELECT COALESCE(SUM(amount_bdt),0) s FROM payments WHERE status = 'paid'`))?.s ?? 0,
+  inquiries: await count(`SELECT COUNT(*) n FROM contact_inquiries WHERE status = 'new'`),
+  syncFailed: await count(`SELECT COUNT(*) n FROM enrollments WHERE sync_status = 'failed'`),
+};
+const byProgram = await all<{ name: string; n: number }>(env, `SELECT p.name, COUNT(e.id) n FROM programs p LEFT JOIN enrollments e ON e.program_id = p.id GROUP BY p.id ORDER BY n DESC`);
+const recent = await all<any>(env, `SELECT e.id, e.enrollment_ref, e.full_name, e.payment_status, e.created_at, p.name AS program FROM enrollments e JOIN programs p ON p.id = e.program_id ORDER BY e.id DESC LIMIT 8`);
+---
+<Admin title="Overview">
+  <h1>Overview</h1>
+  <p class="muted">Every number on this page is counted from live database records.</p>
+  <div class="kpis">
+    <div class="kpi"><strong>{kpis.enrollments}</strong><span>Total enrollments</span></div>
+    <div class="kpi"><strong>{kpis.newThisWeek}</strong><span>New in the last 7 days</span></div>
+    <div class="kpi"><strong>{kpis.awaiting}</strong><span>Payments awaiting verification</span></div>
+    <div class="kpi"><strong>{kpis.verified}</strong><span>Verified payments</span></div>
+    {can(admin.role, 'payments') && <div class="kpi"><strong>{bdt(kpis.revenue)}</strong><span>Revenue from verified payments</span></div>}
+    <div class="kpi"><strong>{kpis.inquiries}</strong><span>New contact inquiries</span></div>
+    <div class="kpi"><strong>{kpis.syncFailed}</strong><span>Google sync failures to fix</span></div>
+  </div>
+  <div class="grid grid--2">
+    <section class="card">
+      <h2 style="font-size:1.3rem">Enrollments by program</h2>
+      <div class="table-wrap"><table><thead><tr><th>Program</th><th>Enrollments</th></tr></thead>
+        <tbody>{byProgram.map((p) => <tr><td>{p.name}</td><td>{p.n}</td></tr>)}</tbody></table></div>
+    </section>
+    <section class="card">
+      <h2 style="font-size:1.3rem">Latest enrollments</h2>
+      {recent.length === 0 ? <p class="muted">No enrollments yet. They will appear here as soon as someone enrolls.</p> : (
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Program</th><th>Payment</th></tr></thead>
+          <tbody>{recent.map((r) => <tr><td><a href={`/admin/enrollments/${r.id}`}>{r.enrollment_ref}</a></td><td>{r.full_name}</td><td>{r.program}</td><td>{r.payment_status.replace(/_/g, ' ')}</td></tr>)}</tbody></table></div>
+      )}
+    </section>
+  </div>
+</Admin>

@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getSettings } from '../../lib/site';
+import { first } from '../../lib/db';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const ref = (Astro.url.searchParams.get('ref') ?? '').toUpperCase();
+const valid = /^ER-\d{6}-[A-Z0-9]{6}$/.test(ref);
+const row = valid ? await first<any>(env, `SELECT e.enrollment_ref, e.program_price_bdt, p.name AS program_name FROM enrollments e JOIN programs p ON p.id = e.program_id WHERE e.enrollment_ref = ?`, [ref]) : null;
+const s = await getSettings(env);
+const hasBkash = !!s.bkash_number, hasNagad = !!s.nagad_number;
+const money = (n: number) => 'BDT ' + n.toLocaleString('en-US');
+---
+<Base title="Enrollment Received" description="Your Easy Research enrollment has been received. Follow the payment steps to confirm your place." noindex={true}>
+  <section class="section">
+    <div class="container--narrow">
+      {row ? (
+        <>
+          <span class="eyebrow">Enrollment received</span>
+          <h1>Thank you, your application is saved.</h1>
+          <p class="lead">Keep your enrollment ID. You will need it to submit payment and check your status.</p>
+          <div class="card" style="margin:var(--space-6) 0">
+            <dl class="dl">
+              <dt>Enrollment ID</dt><dd><strong style="font-size:1.25rem;letter-spacing:.04em">{row.enrollment_ref}</strong></dd>
+              <dt>Program</dt><dd>{row.program_name}</dd>
+              <dt>Fee</dt><dd>{money(row.program_price_bdt)}</dd>
+              <dt>Payment status</dt><dd><span class="badge">Pending</span></dd>
+            </dl>
+          </div>
+          <h2 style="font-size:1.5rem">Next: payment</h2>
+          {hasBkash || hasNagad ? (
+            <>
+              <p>{s.payment_instructions}</p>
+              <ul class="checklist">
+                {hasBkash && <li>bKash number: <strong>{s.bkash_number}</strong></li>}
+                {hasNagad && <li>Nagad number: <strong>{s.nagad_number}</strong></li>}
+              </ul>
+            </>
+          ) : (
+            <p class="alert alert--info">Payment numbers are being confirmed. Please <a href="/contact">contact us</a> with your enrollment ID to get payment instructions.</p>
+          )}
+          <p class="muted">Your payment will show as <strong>Pending verification</strong> until an authorized administrator confirms it. Submitting a screenshot alone does not confirm payment.</p>
+          <div class="btn-row" style="margin-top:var(--space-6)">
+            <a class="btn btn--primary" href={`/payment/status?ref=${row.enrollment_ref}`}>Submit or check payment</a>
+            <a class="btn btn--ghost" href="/">Back to home</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <span class="eyebrow">Enrollment</span>
+          <h1>We could not find that enrollment.</h1>
+          <p class="lead">Start a new enrollment, or check your payment status with your enrollment ID and email.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="/enroll">Start enrollment</a><a class="btn btn--ghost" href="/payment/status">Check status</a></div>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

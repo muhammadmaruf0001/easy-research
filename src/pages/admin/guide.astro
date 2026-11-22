@@ -1,0 +1,25 @@
+---
+import Admin from '../../layouts/Admin.astro';
+export const prerender = false;
+const tasks = [
+  ['Change a team photograph', 'Photos are processed files in public/images. Ask your developer to replace the file; the Team page updates on the next deploy. Uploads from this dashboard are not yet available.'],
+  ['Edit a biography', 'Team → open the person → edit Biography → Save profile. Only verified text should be published.'],
+  ['Change a course price', 'Programs → open the program → Price → Save program. The new price applies to new enrollments only.'],
+  ['Update a curriculum', 'Programs → "What is included" lists one item per line. Week-by-week curriculum text for Prompt Engineering is set by the developer for now.'],
+  ['Publish an article', 'Articles are stored in the database and shown on the Blog when published. An article editor is not available in this version; ask your developer to add one.'],
+  ['Change homepage text', 'Homepage copy is part of the codebase in this version. A visual homepage editor is planned but not yet built.'],
+  ['Change brand colours', 'Colours are defined once in src/styles/global.css. A visual design panel is not yet built.'],
+  ['Update contact details', 'Settings → phone numbers, main email, location. Saved values appear on the Contact and Footer immediately.'],
+  ['Manage enrollments', 'Enrollments → open an applicant → set status and internal notes.'],
+  ['Verify payments', 'Payments → Review. Check the transaction ID against your bKash/Nagad statement, tick the confirmation, add a note, then Verify. Reject or request clarification when needed.'],
+  ['Export student data', 'Enrollments → Export CSV. Keep exports private; they contain personal data.'],
+  ['Update SEO metadata', 'Page titles and descriptions are set in code for this version; a SEO manager screen is planned.'],
+];
+---
+<Admin title="Getting started">
+  <h1>Getting started</h1>
+  <p class="muted">Plain-language steps for the founder. Items marked "not yet" need a developer for this version.</p>
+  <ol class="stack" style="padding-left:1.2rem">
+    {tasks.map(([t, d]) => <li><strong>{t}.</strong> {d}</li>)}
+  </ol>
+</Admin>

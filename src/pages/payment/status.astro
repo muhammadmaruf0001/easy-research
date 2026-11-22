@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getSettings } from '../../lib/site';
+import { first, all, rateLimit } from '../../lib/db';
+import { bdt } from '../../lib/html';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const s = await getSettings(env);
+const statusLabel: Record<string, [string, string]> = {
+  pending: ['Pending', 'badge'], awaiting_verification: ['Pending verification', 'badge badge--warn'],
+  processing: ['Processing', 'badge'], paid: ['Paid (verified)', 'badge badge--ok'], failed: ['Failed', 'badge badge--bad'],
+  cancelled: ['Cancelled', 'badge badge--muted'], refunded: ['Refunded', 'badge badge--muted'],
+};
+
+// The lookup uses POST so the email address never appears in a URL or in server logs.
+let notFound = false;
+let limited = false;
+let row: any = null;
+let payments: any[] = [];
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const ref = String(form.get('ref') ?? '').trim().toUpperCase();
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  const ip = Astro.locals.clientIp;
+  if (!(await rateLimit(env, `paystatus:${ip}`, 20, 900))) {
+    limited = true;
+  } else if (/^ER-\d{6}-[A-Z0-9]{6}$/.test(ref) && email) {
+    row = await first<any>(env, `SELECT e.*, p.name AS program_name FROM enrollments e JOIN programs p ON p.id = e.program_id WHERE e.enrollment_ref = ? AND e.email = ?`, [ref, email]);
+    if (row) payments = await all<any>(env, 'SELECT method, amount_bdt, status, created_at FROM payments WHERE enrollment_id = ? ORDER BY id DESC', [row.id]);
+    notFound = !row;
+  } else {
+    notFound = true;
+  }
+}
+const canClaim = (method: 'bkash' | 'nagad') => (method === 'bkash' ? !!s.bkash_number : !!s.nagad_number);
+---
+<Base title="Payment Status" description="Check your Easy Research enrollment and payment status, and submit a bKash or Nagad payment for verification." noindex={true}>
+  <section class="section">
+    <div class="container--narrow">
+      <span class="eyebrow">Payment status</span>
+      <h1>Check your enrollment and payment</h1>
+      <p class="lead">Enter the enrollment ID from your confirmation and the email you used to enroll.</p>
+
+      {limited && <div class="alert alert--error" role="alert">Too many lookups from this network. Please wait a few minutes.</div>}
+      {notFound && <div class="alert alert--error" role="alert">We could not match that enrollment ID and email address.</div>}
+
+      <form class="form card" method="post" action="/payment/status">
+        <div class="form-grid">
+          <div><label for="ref">Enrollment ID</label><input id="ref" name="ref" type="text" required placeholder="ER-260311-K7Q2XM" autocomplete="off" maxlength="40" /></div>
+          <div><label for="email">Email used to enroll</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="254" /></div>
+        </div>
+        <div><button class="btn btn--primary" type="submit">Check status</button></div>
+      </form>
+
+      {row && (
+        <section style="margin-top:var(--space-8)" aria-labelledby="result">
+          <h2 id="result" style="font-size:1.5rem">{row.program_name}</h2>
+          <div class="card">
+            <dl class="dl">
+              <dt>Enrollment ID</dt><dd>{row.enrollment_ref}</dd>
+              <dt>Fee</dt><dd>{bdt(row.program_price_bdt)}</dd>
+              <dt>Payment status</dt><dd><span class={statusLabel[row.payment_status]?.[1] ?? 'badge'}>{statusLabel[row.payment_status]?.[0] ?? row.payment_status}</span></dd>
+              <dt>Enrollment status</dt><dd>{row.enrollment_status.replace('_', ' ')}</dd>
+            </dl>
+          </div>
+          {payments.length > 0 && (
+            <div class="table-wrap" style="margin-top:var(--space-4)"><table><thead><tr><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>{payments.map((p) => <tr><td>{p.method}</td><td>{bdt(p.amount_bdt)}</td><td>{statusLabel[p.status]?.[0] ?? p.status}</td></tr>)}</tbody></table></div>
+          )}
+
+          {row.payment_status !== 'paid' && (
+            <section style="margin-top:var(--space-8)" aria-labelledby="claim">
+              <h2 id="claim" style="font-size:1.4rem">Submit a payment for verification</h2>
+              <p class="muted">After paying with bKash or Nagad, enter the transaction ID from the payment confirmation. We verify it against our records before marking it paid. External mobile banking charges may apply according to your provider's terms.</p>
+              {!s.bkash_number && !s.nagad_number ? (
+                <p class="alert alert--info">Payment numbers are not configured yet. <a href="/contact">Contact us</a> for instructions.</p>
+              ) : (
+                <form class="form card" method="post" action="/api/payment-claim" data-ajax-form novalidate>
+                  <div data-form-status></div>
+                  <input type="hidden" name="enrollment_ref" value={row.enrollment_ref} />
+                  <input type="hidden" name="email" value={row.email} />
+                  <div class="form-grid">
+                    <div>
+                      <label for="method">Payment method</label>
+                      <select id="method" name="method" required>
+                        {canClaim('bkash') && <option value="bkash">bKash</option>}
+                        {canClaim('nagad') && <option value="nagad">Nagad</option>}
+                      </select>
+                    </div>
+                    <div><label for="transaction_id">Transaction ID</label><input id="transaction_id" name="transaction_id" type="text" required maxlength="40" autocomplete="off" /><div class="field-error" data-error-for="transaction_id"></div></div>
+                    <div><label for="payer_phone">Your mobile number used for payment</label><input id="payer_phone" name="payer_phone" type="tel" required maxlength="40" placeholder="+880 1XXX-XXXXXX" /><div class="field-error" data-error-for="payer_phone"></div></div>
+                    <div><label for="receipt_note">Note (optional)</label><input id="receipt_note" name="receipt_note" type="text" maxlength="300" /></div>
+                  </div>
+                  <div class="field-error" data-error-for="enrollment_ref"></div>
+                  <div class="field-error" data-error-for="method"></div>
+                  <div><button class="btn btn--primary" type="submit">Submit payment claim</button></div>
+                  <p class="muted" style="font-size:.9rem">Your claim will show as Pending verification. Do not pay twice. Contact us if you have already paid and need help.</p>
+                </form>
+              )}
+            </section>
+          )}
+        </section>
+      )}
+    </div>
+  </section>
+  <script src="../../scripts/forms.ts"></script>
+</Base>

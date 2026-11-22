@@ -1,0 +1,40 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { first } from '../../lib/db';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const n = async (sql: string) => (await first<{ n: number }>(env, sql))?.n ?? 0;
+const counts = {
+  enrollments: await n('SELECT COUNT(*) n FROM enrollments'),
+  payments: await n('SELECT COUNT(*) n FROM payments'),
+  inquiries: await n('SELECT COUNT(*) n FROM contact_inquiries'),
+  audit: await n('SELECT COUNT(*) n FROM audit_logs'),
+  integrationFailures7d: await n(`SELECT COUNT(*) n FROM integration_logs WHERE outcome = 'failure' AND created_at > datetime('now','-7 days')`),
+  mailQueued: await n(`SELECT COUNT(*) n FROM email_queue WHERE status = 'queued'`),
+  mailToday: await n(`SELECT COUNT(*) n FROM integration_logs WHERE integration = 'apps_script_sync' AND outcome = 'success' AND created_at > datetime('now','-1 day')`),
+};
+---
+<Admin title="Free infrastructure">
+  <h1>Free infrastructure monitor</h1>
+  <p class="alert alert--info">Cloudflare does not expose a single free-plan usage API to this application, so the figures below are counted from our own records. Check the Cloudflare dashboard for exact Workers, D1 and R2 usage. Nothing on this page can upgrade a plan or create a charge.</p>
+  <div class="kpis">
+    <div class="kpi"><strong>{counts.enrollments}</strong><span>Enrollment rows (D1)</span></div>
+    <div class="kpi"><strong>{counts.payments}</strong><span>Payment rows (D1)</span></div>
+    <div class="kpi"><strong>{counts.inquiries}</strong><span>Contact rows (D1)</span></div>
+    <div class="kpi"><strong>{counts.audit}</strong><span>Audit rows (D1)</span></div>
+    <div class="kpi"><strong>{counts.mailToday}</strong><span>Successful Apps Script syncs, last 24h (about 100 email recipients per day on a consumer Gmail account)</span></div>
+    <div class="kpi"><strong>{counts.mailQueued}</strong><span>Notifications queued for retry</span></div>
+    <div class="kpi"><strong>{counts.integrationFailures7d}</strong><span>Integration failures, last 7 days</span></div>
+  </div>
+  <section class="card">
+    <h2 style="font-size:1.3rem">Manual checklist (check monthly)</h2>
+    <ul class="checklist">
+      <li>Cloudflare Workers: requests and CPU usage on the free plan (dashboard, Workers &amp; Pages).</li>
+      <li>Cloudflare D1: database size against the 500 MB free limit, and daily rows read/written against the free daily limits (dashboard, Storage &amp; Databases).</li>
+      <li>Cloudflare R2: stored GB (free 10 GB-month) and Class A/B operations (free 1 million / 10 million per month).</li>
+      <li>Google Apps Script: Executions and email quota. Consumer Gmail accounts have a daily recipient limit; the sync returns "queued" when it is reached.</li>
+      <li>Export a CSV backup and a D1 export (docs/BACKUP_AND_RECOVERY.md) at least once a month.</li>
+      <li>Confirm no billing or paid plan has been enabled on any service.</li>
+    </ul>
+  </section>
+</Admin>

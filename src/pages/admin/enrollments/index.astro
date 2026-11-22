@@ -1,0 +1,42 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { all } from '../../../lib/db';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const q = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 100);
+const status = Astro.url.searchParams.get('status') ?? '';
+const program = Astro.url.searchParams.get('program') ?? '';
+const where: string[] = [];
+const params: unknown[] = [];
+if (q) { where.push('(e.full_name LIKE ? OR e.email LIKE ? OR e.enrollment_ref LIKE ? OR e.phone_e164 LIKE ?)'); params.push(`%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`); }
+if (status) { where.push('e.enrollment_status = ?'); params.push(status); }
+if (program) { where.push('p.slug = ?'); params.push(program); }
+const rows = await all<any>(env, `SELECT e.id, e.enrollment_ref, e.full_name, e.email, e.phone_e164, e.country, e.enrollment_status, e.payment_status, e.sync_status, e.created_at, p.name AS program
+  FROM enrollments e JOIN programs p ON p.id = e.program_id ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY e.id DESC LIMIT 200`, params);
+const programs = await all<{ slug: string; name: string }>(env, 'SELECT slug, name FROM programs ORDER BY sort_order');
+const statuses = ['received', 'under_review', 'approved', 'rejected', 'withdrawn'];
+---
+<Admin title="Enrollments">
+  <h1>Enrollments</h1>
+  <p class="muted">Showing up to 200 matching records. Personal details are visible only to authorized staff.</p>
+  <form class="toolbar" method="get" action="/admin/enrollments" role="search">
+    <div><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Name, email, phone or ID" /></div>
+    <div><label for="status">Status</label><select id="status" name="status"><option value="">All</option>{statuses.map((s) => <option value={s} selected={s === status}>{s.replace(/_/g, ' ')}</option>)}</select></div>
+    <div><label for="program">Program</label><select id="program" name="program"><option value="">All</option>{programs.map((p) => <option value={p.slug} selected={p.slug === program}>{p.name}</option>)}</select></div>
+    <button class="btn btn--secondary" type="submit">Apply filters</button>
+  </form>
+  {rows.length === 0 ? <div class="empty"><p><strong>No enrollments match.</strong></p><p class="muted" style="margin:0 auto">Try clearing the filters. New enrollments appear here immediately.</p></div> : (
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Submitted</th><th>Name</th><th>Program</th><th>Status</th><th>Payment</th><th>Google sync</th></tr></thead>
+    <tbody>{rows.map((r) => (
+      <tr>
+        <td><a href={`/admin/enrollments/${r.id}`}>{r.enrollment_ref}</a></td>
+        <td>{r.created_at.slice(0, 16)}</td>
+        <td>{r.full_name}<br /><span class="muted">{r.country}</span></td>
+        <td>{r.program}</td>
+        <td>{r.enrollment_status.replace(/_/g, ' ')}</td>
+        <td><span class={r.payment_status === 'paid' ? 'badge badge--ok' : r.payment_status === 'awaiting_verification' ? 'badge badge--warn' : 'badge'}>{r.payment_status.replace(/_/g, ' ')}</span></td>
+        <td><span class={r.sync_status === 'synced' ? 'badge badge--ok' : r.sync_status === 'failed' ? 'badge badge--bad' : 'badge'}>{r.sync_status}</span></td>
+      </tr>
+    ))}</tbody></table></div>)}
+</Admin>

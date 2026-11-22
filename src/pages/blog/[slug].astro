@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { first } from '../../lib/db';
+import { esc } from '../../lib/html';
+export const prerender = false;
+const a = await first<any>(Astro.locals.runtime.env, `SELECT * FROM articles WHERE slug = ? AND status = 'published'`, [Astro.params.slug!]);
+if (!a) { Astro.response.status = 404; return Astro.rewrite('/404'); }
+// Article body is stored as plain text; paragraphs are split on blank lines and escaped. No raw HTML is ever rendered.
+const paragraphs = (a.body_markdown as string).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, author: { '@type': 'Person', name: a.author }, datePublished: a.published_at, dateModified: a.updated_at, publisher: { '@type': 'Organization', name: 'Easy Research' } };
+---
+<Base title={a.seo_title || a.title} description={a.meta_description || a.title} ogType="article" jsonLd={jsonLd}>
+  <article class="section">
+    <div class="container--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / {a.title}</nav>
+      <span class="badge">{a.category}</span>
+      <h1 style="margin-top:var(--space-4)">{a.title}</h1>
+      <p class="muted">By {a.author} · {a.published_at?.slice(0, 10)}</p>
+      {paragraphs.map((p) => <p set:html={esc(p)} />)}
+      {a.references_text && <><h2 style="font-size:1.4rem;margin-top:var(--space-10)">References</h2><div class="pre">{a.references_text}</div></>}
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { all } from '../../../lib/db';
+export const prerender = false;
+const rows = await all<any>(Astro.locals.runtime.env, 'SELECT * FROM contact_inquiries ORDER BY id DESC LIMIT 200');
+const admin = Astro.locals.admin!;
+---
+<Admin title="Contact inquiries">
+  <h1>Contact inquiries</h1>
+  {rows.length === 0 ? <div class="empty"><p>No messages yet.</p></div> : (
+  <div class="table-wrap"><table>
+    <thead><tr><th>Received</th><th>From</th><th>Category</th><th>Message</th><th>Status</th></tr></thead>
+    <tbody>{rows.map((r) => (
+      <tr>
+        <td>{r.created_at.slice(0, 16)}</td>
+        <td>{r.name}<br /><a href={`mailto:${r.email}`}>{r.email}</a>{r.phone_e164 && <><br />{r.phone_e164}</>}</td>
+        <td>{r.category}</td>
+        <td style="max-width:420px"><strong>{r.subject}</strong><div class="pre" style="margin-top:.4rem;font-size:.9rem">{r.message}</div></td>
+        <td>
+          <form method="post" action={`/api/admin/inquiries/${r.id}`}>
+            <input type="hidden" name="csrf" value={admin.csrfToken} />
+            <label for={`st${r.id}`} class="sr-only" style="position:absolute;left:-9999px">Status</label>
+            <select id={`st${r.id}`} name="status">{['new','in_progress','closed'].map((s) => <option value={s} selected={s === r.status}>{s.replace('_',' ')}</option>)}</select>
+            <button class="btn btn--ghost btn--sm" type="submit" style="margin-top:.4rem">Update</button>
+          </form>
+        </td>
+      </tr>
+    ))}</tbody></table></div>)}
+</Admin>

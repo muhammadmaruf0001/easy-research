@@ -1,0 +1,28 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { all, first } from '../../lib/db';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const admin = Astro.locals.admin!;
+const audit = await all<any>(env, 'SELECT * FROM audit_logs ORDER BY id DESC LIMIT 200');
+const integ = await all<any>(env, 'SELECT * FROM integration_logs ORDER BY id DESC LIMIT 100');
+const pending = (await first<{ n: number }>(env, `SELECT COUNT(*) n FROM enrollments WHERE sync_status != 'synced'`))?.n ?? 0;
+const queued = (await first<{ n: number }>(env, `SELECT COUNT(*) n FROM email_queue WHERE status = 'queued'`))?.n ?? 0;
+---
+<Admin title="Logs and sync">
+  <h1>Logs and Google sync</h1>
+  <div class="kpis">
+    <div class="kpi"><strong>{pending}</strong><span>Enrollments not yet synced</span></div>
+    <div class="kpi"><strong>{queued}</strong><span>Notifications queued for retry</span></div>
+  </div>
+  <form method="post" action="/api/admin/sync-all" class="btn-row" style="margin-bottom:var(--space-6)">
+    <input type="hidden" name="csrf" value={admin.csrfToken} />
+    <button class="btn btn--secondary" type="submit">Retry all pending syncs</button>
+  </form>
+  <h2 style="font-size:1.3rem">Integration log</h2>
+  <div class="table-wrap" style="margin-bottom:var(--space-8)"><table><thead><tr><th>When</th><th>Integration</th><th>Reference</th><th>Outcome</th><th>Message</th></tr></thead>
+    <tbody>{integ.map((r) => <tr><td>{r.created_at.slice(0,16)}</td><td>{r.integration}</td><td>{r.entity_ref}</td><td>{r.outcome}</td><td>{r.message}</td></tr>)}</tbody></table></div>
+  <h2 style="font-size:1.3rem">Audit log</h2>
+  <div class="table-wrap"><table><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+    <tbody>{audit.map((r) => <tr><td>{r.created_at.slice(0,16)}</td><td>{r.actor}</td><td>{r.action}</td><td>{r.entity} {r.entity_id ?? ''}</td><td>{r.details}</td></tr>)}</tbody></table></div>
+</Admin>

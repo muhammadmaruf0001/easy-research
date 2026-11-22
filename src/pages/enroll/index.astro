@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPrograms } from '../../lib/site';
+import { countryOptions } from '../../lib/phone';
+import { bdt } from '../../lib/html';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const programs = (await getPrograms(env)).filter((p) => p.accepting_enrollments);
+const requested = Astro.url.searchParams.get('program');
+const selected = programs.find((p) => p.slug === requested) ?? programs[0];
+const countries = countryOptions();
+const siteKey = env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const idempotencyKey = crypto.randomUUID();
+const discovery = ['Google search', 'Facebook', 'LinkedIn', 'YouTube', 'Friend or colleague', 'University or department', 'Other'];
+const legend = 'font-family:var(--font-serif);font-size:1.4rem;color:var(--navy);margin-bottom:var(--space-4)';
+---
+<Base title="Enroll | Easy Research" description="Enroll in an Easy Research mentorship program, internship or course. Review the exact fee and schedule before you submit.">
+  <section class="section">
+    <div class="container--narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Enroll</nav>
+      <span class="eyebrow">Enrollment</span>
+      <h1>Start your enrollment</h1>
+      <p class="lead">Complete the form below. We save your application first, then send a confirmation with your enrollment ID. Payment is completed separately and confirmed by our team.</p>
+
+      {programs.length === 0 ? (
+        <div class="empty"><p>Enrollment is not open for any program right now. <a href="/contact">Contact us</a> to be notified.</p></div>
+      ) : (
+      <form id="enroll-form" class="form card" novalidate>
+        <div id="form-status" role="status" aria-live="polite"></div>
+        <input type="hidden" name="idempotency_key" value={idempotencyKey} />
+        <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style={legend}>1. Program</legend>
+          <div class="form-grid">
+            <div class="full">
+              <label for="program">Program</label>
+              <select id="program" name="program" required>
+                {programs.map((p) => <option value={p.slug} selected={p.slug === selected?.slug} data-price={p.price_bdt} data-schedule={p.schedule} data-duration={p.duration} data-internship={p.slug === 'ai-engineering-internship' ? '1' : '0'}>{p.name}: {bdt(p.price_bdt)}</option>)}
+              </select>
+              <p class="alert alert--info" style="margin:var(--space-3) 0 0" aria-live="polite">
+                <strong>Fee:</strong> <span data-fee>{selected && bdt(selected.price_bdt)}</span> · <span data-schedule>{selected?.schedule}</span> · <span data-duration>{selected?.duration}</span>
+              </p>
+              <p class="alert alert--info" data-internship-note hidden style="margin:0 0 var(--space-3)">This is an unpaid educational internship. Participants will not receive any salary, stipend, or monetary compensation.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style={legend}>2. About you</legend>
+          <div class="form-grid">
+            <div><label for="full_name">Full name</label><input id="full_name" name="full_name" type="text" autocomplete="name" required maxlength="120" /><div class="field-error" data-error-for="full_name"></div></div>
+            <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" /><div class="field-error" data-error-for="email"></div></div>
+            <div>
+              <label for="country">Country</label>
+              <select id="country" name="country" required>
+                {countries.map((c) => <option value={c.code} selected={c.code === 'BD'}>{c.name} ({c.dial})</option>)}
+              </select>
+              <div class="field-error" data-error-for="country"></div>
+            </div>
+            <div>
+              <label for="phone">Phone (international)<span class="hint">Include the country code, for example +880 1XXX-XXXXXX. A number without + uses the country selected.</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" inputmode="tel" />
+              <div class="field-error" data-error-for="phone"></div>
+            </div>
+            <div><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="100" /><div class="field-error" data-error-for="city"></div></div>
+            <div><label for="education">Highest education</label><input id="education" name="education" type="text" placeholder="e.g. BSc in Computer Science (ongoing)" required maxlength="200" /><div class="field-error" data-error-for="education"></div></div>
+            <div class="full"><label for="university">University or organization</label><input id="university" name="university" type="text" required maxlength="200" /><div class="field-error" data-error-for="university"></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style={legend}>3. Your research</legend>
+          <div class="form-grid">
+            <div class="full"><label for="expectations">What do you expect from this program?</label><textarea id="expectations" name="expectations" required maxlength="2000"></textarea><div class="field-error" data-error-for="expectations"></div></div>
+            <div class="full"><label for="current_problems">What problems are you facing right now?</label><textarea id="current_problems" name="current_problems" required maxlength="2000"></textarea><div class="field-error" data-error-for="current_problems"></div></div>
+            <div class="full"><label for="research_experience">Research experience<span class="hint">Write "None" if you have no prior research experience.</span></label><textarea id="research_experience" name="research_experience" required maxlength="2000" style="min-height:90px"></textarea><div class="field-error" data-error-for="research_experience"></div></div>
+            <div><label for="discovery_source">How did you hear about us?</label>
+              <select id="discovery_source" name="discovery_source" required>
+                <option value="">Choose one</option>
+                {discovery.map((d) => <option value={d}>{d}</option>)}
+              </select><div class="field-error" data-error-for="discovery_source"></div></div>
+            <div class="full"><label for="additional_info">Anything else we should know?</label><textarea id="additional_info" name="additional_info" maxlength="2000" style="min-height:90px"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style={legend}>4. Optional links</legend>
+          <div class="form-grid">
+            <div><label for="linkedin">LinkedIn</label><input id="linkedin" name="linkedin" type="url" maxlength="300" placeholder="https://" /><div class="field-error" data-error-for="linkedin"></div></div>
+            <div><label for="github">GitHub</label><input id="github" name="github" type="url" maxlength="300" placeholder="https://" /><div class="field-error" data-error-for="github"></div></div>
+            <div class="full"><label for="portfolio">Portfolio or website</label><input id="portfolio" name="portfolio" type="url" maxlength="300" placeholder="https://" /><div class="field-error" data-error-for="portfolio"></div></div>
+          </div>
+          <p class="hint" style="margin-top:var(--space-3)">CV and manuscript file uploads are not available in this version. Share a link here, or send documents to the team after you enroll.</p>
+        </fieldset>
+
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style={legend}>5. Consent</legend>
+          <div class="form">
+            <label class="check"><input type="checkbox" name="privacy_consent" /> <span>I have read the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>, and agree that Easy Research may store my application and contact me about it. <em>(Required)</em></span></label>
+            <div class="field-error" data-error-for="privacy_consent"></div>
+            <label class="check"><input type="checkbox" name="marketing_consent" /> <span>I would like occasional emails about new programs and workshops. <em>(Optional, withdrawable at any time.)</em></span></label>
+          </div>
+        </fieldset>
+
+        {siteKey && <div class="cf-turnstile" data-sitekey={siteKey}></div>}
+        <div class="field-error" data-error-for="form" role="alert"></div>
+        <div class="btn-row">
+          <button class="btn btn--primary" type="submit" data-submit>Submit enrollment</button>
+          <a class="btn btn--ghost" href="/courses">Compare programs</a>
+        </div>
+        <p class="muted" style="font-size:.9rem">Submitting does not complete payment. Enrollment does not guarantee publication, employment, or certification.</p>
+      </form>
+      )}
+    </div>
+  </section>
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script src="../../scripts/enroll.ts"></script>
+</Base>

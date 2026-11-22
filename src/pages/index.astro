@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import { getPrograms, getTeam, getPublicTestimonials } from '../lib/site';
+import { all } from '../lib/db';
+const env = Astro.locals.runtime.env;
+const programs = await getPrograms(env);
+const team = await getTeam(env);
+const testimonials = await getPublicTestimonials(env);
+const resources = await all<any>(env, 'SELECT title, category, summary FROM resources WHERE is_published = 1 ORDER BY created_at DESC LIMIT 3');
+const services = [
+  ['Research idea development', 'Narrowing a topic into one question you can actually answer.'],
+  ['Mentorship', 'Milestone-based sessions across each stage of a research project.'],
+  ['Manuscript review', 'Feedback on structure, clarity, method and citations.'],
+  ['Publication planning', 'Choosing venues that fit the work, and saying why.'],
+  ['AI engineering', 'Hands-on skills for applied machine learning projects.'],
+  ['Prompt engineering', 'Writing, testing and documenting prompts for language model workflows.'],
+];
+const faqs = [
+  ['Do I need research experience to join?', 'No. Programs are built for people with an idea but no methodology yet, as well as experienced researchers with incomplete manuscripts.'],
+  ['Does completing a program guarantee publication?', 'No. Submission readiness does not guarantee acceptance by any journal or conference, and we never promise it.'],
+  ['How do I pay?', 'Mobile banking payments through bKash or Nagad. Your payment stays "Pending verification" until an authorized administrator confirms it.'],
+];
+const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="Easy Research | Research Mentorship in Bangladesh and Online" description="Research mentorship, manuscript development, methodology guidance, AI engineering internship and prompt engineering courses from Easy Research, based in Barishal, Bangladesh." jsonLd={jsonLdFaq}>
+  <section class="section" style="padding-bottom:var(--space-8)">
+    <div class="container--narrow">
+      <p class="eyebrow">Research mentorship · Barishal, Bangladesh and online</p>
+      <h1>A research method you can follow, from first question to submission.</h1>
+      <p class="lead">Easy Research mentors students and early-career researchers through problem framing, methodology, experiment design and manuscript preparation. Every program lists its fee, duration and schedule before you pay.</p>
+      <p style="margin-top:var(--space-6)"><a class="btn btn--primary" href="/courses">View programs</a> <a class="btn btn--ghost" href="/enroll" style="margin-left:var(--space-2)">Enroll</a></p>
+      <p class="muted" style="font-size:.9rem;margin-top:var(--space-4)">Submission readiness does not guarantee acceptance by any journal or conference.</p>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="who-heading">
+    <div class="container--narrow">
+      <h2 id="who-heading">Who this is for</h2>
+      <ul class="ruled">
+        <li>Students who have an idea but no method yet.</li>
+        <li>Researchers with an unfinished manuscript.</li>
+        <li>Anyone who needs help with experiment design or evaluation.</li>
+        <li>Learners who want applied AI engineering or prompt engineering skills.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-heading">
+    <div class="container--narrow">
+      <h2 id="services-heading">What we help with</h2>
+      <dl class="ruled ruled--dl">
+        {services.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="programs-heading">
+    <div class="container">
+      <h2 id="programs-heading">Four programs, fixed fees</h2>
+      <p class="lead">Fees, schedules and inclusions are shown before you enroll.</p>
+      {programs.length === 0 ? (
+        <div class="empty"><p>Programs are being published. Please check back shortly.</p></div>
+      ) : (
+        <div class="grid grid--2" style="margin-top:var(--space-8)">
+          {programs.map((p) => <ProgramCard program={p} />)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="not-heading">
+    <div class="container--narrow">
+      <h2 id="not-heading">What we will not do</h2>
+      <ul class="ruled">
+        <li>Guarantee publication, acceptance or employment.</li>
+        <li>Write your manuscript, data or results for you.</li>
+        <li>Publish a review without the participant's consent and a verified enrollment.</li>
+        <li>Take card payments. Mobile banking payments are checked by an administrator.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="team-heading">
+    <div class="container--narrow">
+      <h2 id="team-heading">The team</h2>
+      <ul class="team-list">
+        {team.map((m) => (
+          <li>
+            {m.photo_path && <img src={m.photo_path} alt={`Portrait of ${m.name}`} width="96" height="96" loading="lazy" />}
+            <div><a href={`/team/${m.slug}`}><strong>{m.name}</strong></a><br /><span class="muted">{m.position}</span></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="testimonials-heading">
+    <div class="container--narrow">
+      <h2 id="testimonials-heading">Participant reviews</h2>
+      {testimonials.length === 0 ? (
+        <p class="muted">No reviews are published yet. A review appears here only after the participant consents and their enrollment is verified.</p>
+      ) : (
+        <ul class="ruled">
+          {testimonials.slice(0, 4).map((t: any) => (
+            <li><p style="margin:0 0 .4rem">{t.review_text}</p><span class="muted">{t.reviewer_name}{t.rating ? ` · ${t.rating}/5` : ''}</span></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="resources-heading">
+    <div class="container--narrow">
+      <h2 id="resources-heading">Reading and resources</h2>
+      {resources.length === 0 ? (
+        <p class="muted">Resources are being prepared. <a href="/resources">See the resource library</a>.</p>
+      ) : (
+        <ul class="ruled">
+          {resources.map((r: any) => <li><span class="badge">{r.category}</span> <strong>{r.title}</strong><p class="muted" style="margin:.3rem 0 0">{r.summary}</p></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container--narrow">
+      <h2 id="faq-heading">Questions</h2>
+      <div class="ruled">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+      <p style="margin-top:var(--space-4)"><a href="/faq">All questions</a></p>
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="container--narrow">
+      <h2>Read the program details first.</h2>
+      <p>Each program page shows the fee, duration, schedule and what is included. Enroll when you are ready, or ask a question first.</p>
+      <p style="margin-top:var(--space-6)"><a class="btn btn--gold" href="/courses">View programs</a> <a class="btn btn--secondary" href="/contact" style="margin-left:var(--space-2);color:#fff;border-color:#fff">Ask a question</a></p>
+    </div>
+  </section>
+</Base>

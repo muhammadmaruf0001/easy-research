@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getProgram, getPublicTestimonials } from '../../lib/site';
+import { bdt } from '../../lib/html';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const program = await getProgram(env, Astro.params.slug!);
+if (!program) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+const testimonials = await getPublicTestimonials(env, program.id);
+const isInternship = program.slug === 'ai-engineering-internship';
+const isPrompt = program.slug === 'prompt-engineering';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Course', name: program.name,
+  description: program.summary,
+  provider: { '@type': 'Organization', name: 'Easy Research' },
+  offers: { '@type': 'Offer', price: program.price_bdt, priceCurrency: 'BDT', availability: 'https://schema.org/InStock' },
+};
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Courses', url: '/courses' }, { name: program.name, url: `/programs/${program.slug}` }];
+const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.url, Astro.site).toString() })) };
+---
+<Base title={`${program.name} | Easy Research`} description={program.summary.slice(0, 155)} jsonLd={[jsonLd, breadcrumbLd]}>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/courses">Courses</a> / {program.name}</nav>
+      <div class="hero__grid" style="grid-template-columns:1.2fr .8fr">
+        <div>
+          <span class="eyebrow">{isInternship ? 'Unpaid educational internship' : program.category === 'mentorship' ? 'Research mentorship' : 'Course'}</span>
+          <h1>{program.name}</h1>
+          <p class="lead">{program.summary}</p>
+        </div>
+        <aside class="facts" aria-label="Program facts">
+          <p class="price">{bdt(program.price_bdt)}</p>
+          <dl class="dl" style="margin:0 0 var(--space-4)">
+            <dt>Duration</dt><dd>{program.duration}</dd>
+            <dt>Schedule</dt><dd>{program.schedule}</dd>
+          </dl>
+          {program.accepting_enrollments ? (
+            <a class="btn btn--primary" style="width:100%" href={`/enroll?program=${program.slug}`}>Enroll in {program.name}</a>
+          ) : (
+            <p class="alert alert--info">Enrollment is closed for this program right now. <a href="/contact">Ask to be notified.</a></p>
+          )}
+          <p class="muted" style="font-size:.85rem;margin:var(--space-3) 0 0">Fees are shown before you submit. External mobile banking charges may apply.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container--narrow">
+      <h2>{isInternship ? 'What you get' : 'Included'}</h2>
+      {isInternship && <div class="alert alert--info"><strong>Unpaid.</strong> Participants will not receive any salary, stipend, or monetary compensation.</div>}
+      <ul class="checklist">{program.includes.map((i) => <li>{i}</li>)}</ul>
+      {isPrompt && (
+        <>
+          <h2 style="margin-top:var(--space-12)">Curriculum</h2>
+          <ul class="ruled">
+            <li><strong>Week 1.</strong> LLM fundamentals and prompt engineering.</li>
+            <li><strong>Week 2.</strong> Instruction design, context, and prompt structure.</li>
+            <li><strong>Week 3.</strong> Advanced prompting, structured outputs, and workflow design.</li>
+            <li><strong>Week 4.</strong> Evaluation, projects, portfolio, and career preparation.</li>
+          </ul>
+        </>
+      )}
+      {isInternship && (
+        <>
+          <h2 style="margin-top:var(--space-12)">Eligibility, prerequisites and assessment</h2>
+          <p class="muted">The detailed eligibility criteria, prerequisites, project requirements, weekly commitment, assessment method, and certificate conditions are being finalized by the founder. They will be published here once confirmed. Completion certificates are subject to program requirements, and the internship does not guarantee employment.</p>
+        </>
+      )}
+      <h2 style="margin-top:var(--space-12)">Testimonials</h2>
+      {testimonials.length === 0 ? (
+        <p class="muted">No published testimonials for this program yet. We only publish consented, verified reviews.</p>
+      ) : (
+        <ul class="ruled">
+          {testimonials.map((t: any) => <li><p style="margin:0 0 .4rem">{t.review_text}</p><span class="muted">{t.reviewer_name}{t.rating ? ` · ${t.rating}/5` : ''}</span></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

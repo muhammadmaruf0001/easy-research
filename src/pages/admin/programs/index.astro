@@ -1,0 +1,33 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { all } from '../../../lib/db';
+export const prerender = false;
+const programs = await all<any>(Astro.locals.runtime.env, 'SELECT * FROM programs ORDER BY sort_order, id');
+const admin = Astro.locals.admin!;
+---
+<Admin title="Programs">
+  <h1>Programs</h1>
+  <p class="muted">Changes go live immediately. Each saved price is the price applicants see and the amount recorded on new enrollments. Existing enrollments keep the price they accepted.</p>
+  {programs.map((p) => {
+    const includes = JSON.parse(p.includes_json || '[]').join('\n');
+    return (
+      <details class="card" style="margin-bottom:var(--space-4)">
+        <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">{p.name} · BDT {p.price_bdt.toLocaleString('en-US')}{!p.is_published ? ' (hidden)' : ''}{!p.accepting_enrollments ? ' (enrollment closed)' : ''}</summary>
+        <form class="form" method="post" action={`/api/admin/programs/${p.id}`} style="margin-top:var(--space-4)">
+          <input type="hidden" name="csrf" value={admin.csrfToken} />
+          <div class="form-grid">
+            <div><label for={`n${p.id}`}>Name</label><input id={`n${p.id}`} name="name" type="text" value={p.name} required maxlength="200" /></div>
+            <div><label for={`pr${p.id}`}>Price (BDT, whole number)</label><input id={`pr${p.id}`} name="price_bdt" type="number" min="0" step="1" value={p.price_bdt} required /></div>
+            <div><label for={`d${p.id}`}>Duration</label><input id={`d${p.id}`} name="duration" type="text" value={p.duration} required maxlength="100" /></div>
+            <div><label for={`s${p.id}`}>Schedule</label><input id={`s${p.id}`} name="schedule" type="text" value={p.schedule} required maxlength="200" /></div>
+            <div class="full"><label for={`sum${p.id}`}>Summary</label><textarea id={`sum${p.id}`} name="summary" required maxlength="1000">{p.summary}</textarea></div>
+            <div class="full"><label for={`inc${p.id}`}>What is included (one item per line)</label><textarea id={`inc${p.id}`} name="includes" style="min-height:180px">{includes}</textarea></div>
+          </div>
+          <label class="check"><input type="checkbox" name="is_published" checked={!!p.is_published} /> <span>Published on the website</span></label>
+          <label class="check"><input type="checkbox" name="accepting_enrollments" checked={!!p.accepting_enrollments} /> <span>Accepting enrollments</span></label>
+          <button class="btn btn--primary" type="submit">Save program</button>
+        </form>
+      </details>
+    );
+  })}
+</Admin>

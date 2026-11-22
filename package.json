@@ -1,0 +1,30 @@
+{
+  "name": "easy-research-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev ./dist --port 8788",
+    "test": "vitest run",
+    "typecheck": "astro check",
+    "db:migrate:local": "wrangler d1 migrations apply easy-research-db --local",
+    "dev:pages": "wrangler pages dev ./dist --port 8788",
+    "db:migrate:remote": "wrangler d1 migrations apply easy-research-db --remote",
+    "admin:hash": "node scripts/hash-password.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.0",
+    "astro": "^5.18.2",
+    "libphonenumber-js": "^1.13.17"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0",
+    "wrangler": "^4.0.0"
+  }
+}

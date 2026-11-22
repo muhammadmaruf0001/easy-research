@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTeamMember } from '../../lib/site';
+import { telLink, whatsappLink } from '../../lib/phone';
+export const prerender = false;
+const m = await getTeamMember(Astro.locals.runtime.env, Astro.params.slug!);
+if (!m) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+// Placeholder text entered by the team is never shown publicly; the profile says it is pending instead.
+const pending = !m.bio || m.bio.startsWith('BIOGRAPHY PENDING');
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.position,
+  worksFor: { '@type': 'Organization', name: 'Easy Research', url: new URL('/', Astro.site).toString() },
+  ...(m.photo_path ? { image: new URL(m.photo_path, Astro.site).toString() } : {}),
+  ...(m.linkedin_url ? { sameAs: [m.linkedin_url] } : {}),
+};
+---
+<Base title={`${m.name}, ${m.position}`} description={`${m.name}, ${m.position} at Easy Research.`} ogType="profile" image={m.photo_path ?? undefined} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/team">Our Team</a> / {m.name}</nav>
+      <div class="hero__grid" style="grid-template-columns:.8fr 1.2fr">
+        {m.photo_path && <img class="portrait" src={m.photo_path} alt={`Portrait of ${m.name}`} width="400" height="400" />}
+        <div>
+          <span class="eyebrow">{m.position}</span>
+          <h1>{m.name}</h1>
+          {pending ? (
+            <p class="alert alert--info">The full biography will be published once the team member has verified it. Until then, only confirmed information is shown.</p>
+          ) : (
+            <p class="lead">{m.bio}</p>
+          )}
+          <ul class="checklist" style="margin-top:var(--space-6)">
+            {m.linkedin_url && <li><a href={m.linkedin_url} rel="noopener noreferrer me">LinkedIn profile</a></li>}
+            {m.github_url && <li><a href={m.github_url} rel="noopener noreferrer me">GitHub profile</a></li>}
+            {m.email && <li><a href={`mailto:${m.email}`}>{m.email}</a></li>}
+            {m.phone_e164 && <li><a href={telLink(m.phone_e164)}>{m.phone_e164}</a> · <a href={whatsappLink(m.phone_e164)} rel="noopener">WhatsApp</a></li>}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

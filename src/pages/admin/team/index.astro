@@ -1,0 +1,27 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { all } from '../../../lib/db';
+export const prerender = false;
+const team = await all<any>(Astro.locals.runtime.env, 'SELECT * FROM team_members ORDER BY sort_order, id');
+const admin = Astro.locals.admin!;
+---
+<Admin title="Team">
+  <h1>Team profiles</h1>
+  <p class="muted">Photos are managed from the uploaded, optimized files in <code>public/images/</code> (see docs/ADMIN_GUIDE.md). Biographies must be verified by the person profiled. Leave a biography starting with "BIOGRAPHY PENDING" to show a neutral placeholder on the site.</p>
+  {team.map((m) => (
+    <details class="card" style="margin-bottom:var(--space-4)">
+      <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">{m.name} · {m.position}{!m.is_published ? ' (hidden)' : ''}</summary>
+      <form class="form" method="post" action={`/api/admin/team/${m.id}`} style="margin-top:var(--space-4)">
+        <input type="hidden" name="csrf" value={admin.csrfToken} />
+        <div><label for={`pos${m.id}`}>Position</label><input id={`pos${m.id}`} name="position" type="text" value={m.position} required maxlength="200" /></div>
+        <div><label for={`bio${m.id}`}>Biography</label><textarea id={`bio${m.id}`} name="bio" maxlength="4000" style="min-height:160px">{m.bio}</textarea></div>
+        <div class="form-grid">
+          <div><label for={`li${m.id}`}>LinkedIn (https)</label><input id={`li${m.id}`} name="linkedin_url" type="url" value={m.linkedin_url ?? ''} maxlength="300" /></div>
+          <div><label for={`gh${m.id}`}>GitHub (https)</label><input id={`gh${m.id}`} name="github_url" type="url" value={m.github_url ?? ''} maxlength="300" /></div>
+        </div>
+        <label class="check"><input type="checkbox" name="is_published" checked={!!m.is_published} /> <span>Visible on the website</span></label>
+        <button class="btn btn--primary" type="submit">Save profile</button>
+      </form>
+    </details>
+  ))}
+</Admin>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSettings } from '../lib/site';
+const s = await getSettings(Astro.locals.runtime.env);
+export const prerender = false;
+---
+<Base title="Privacy Policy" description="How Easy Research collects, uses, stores and protects enrollment, payment and contact information.">
+  <section class="section">
+    <div class="container--narrow stack">
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="muted">Last updated: 23 November 2026</p>
+      <h2>What we collect</h2>
+      <p>When you enroll, we collect your name, email, phone number, country, city, education, university, your research background and goals, and any optional links you provide. When you send a message, we collect the details you type. When you submit a payment claim, we store the method, transaction ID, the mobile number used, and the status.</p>
+      <h2>Why we use it</h2>
+      <p>We use this information to process your enrollment, verify payments, answer your inquiries, and send you service emails. Marketing emails are sent only if you opt in, and you can withdraw consent at any time.</p>
+      <h2>Where it is stored</h2>
+      <p>Enrollment and payment records are stored in a Cloudflare D1 database. We also synchronize them to a private Google Sheet and private Google Drive folders owned by Easy Research, using Google Apps Script. Private documents are never published at public web addresses. Email notifications are sent through the founder's Gmail account.</p>
+      <h2>Who can access it</h2>
+      <p>Only the founder and authorized administrators can access private participant information. Each administrator has a role limiting what they can see. We never publish private CVs, phone numbers, manuscripts, or enrollment details.</p>
+      <h2>Analytics and third parties</h2>
+      <p>We do not send personal enrollment details to analytics services. Cloudflare provides hosting, security checks, and anti-spam protection for this website. Google provides the spreadsheet, document, and email integrations.</p>
+      <h2>Your rights</h2>
+      <p>You can ask us to see, correct, or delete the information we hold about you. Email <a href={`mailto:${s.main_email}`}>{s.main_email}</a> with your enrollment ID. Deletion requests are honoured subject to our legal record-keeping obligations for payments.</p>
+      <h2>Security</h2>
+      <p>We use hashed passwords, server-side validation, role-based access, audit logs, and HTTPS. We never store card numbers or card security codes. No system is perfectly secure, so please contact us if you believe your information has been exposed.</p>
+      <h2>Contact</h2>
+      <p>{s.org_name ?? 'Easy Research'}, {s.location}. Email: <a href={`mailto:${s.main_email}`}>{s.main_email}</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { all } from '../lib/db';
+export const prerender = false;
+const categories = ['Research Fundamentals','Research Gap','Literature Review','Methodology','Datasets','Machine Learning','Deep Learning','LLMs','Academic Writing','LaTeX','Citations','Journal Selection','Conference Selection','Peer Review','Research Ethics','Reproducibility'];
+const resources = await all<any>(Astro.locals.runtime.env, 'SELECT title, category, summary, url FROM resources WHERE is_published = 1 ORDER BY category, title');
+---
+<Base title="Research Resources" description="A searchable library of research fundamentals, methodology, literature review, LaTeX, citations and publication guidance from Easy Research.">
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Resources</nav>
+      <span class="eyebrow">Research resources</span>
+      <h1>Resource library</h1>
+      <p class="lead">Topics we cover: {categories.join(', ')}.</p>
+      {resources.length === 0 ? (
+        <div class="empty" style="margin-top:var(--space-8)"><p><strong>Resources are being published.</strong></p><p class="muted" style="margin:0 auto">Only resources reviewed by the team appear here.</p></div>
+      ) : (
+        <ul class="ruled" style="margin-top:var(--space-8)">
+          {resources.map((r) => <li><span class="badge">{r.category}</span><h2 style="font-size:1.25rem;margin-top:.6rem">{r.url ? <a href={r.url} rel="noopener">{r.title}</a> : r.title}</h2><p class="muted" style="margin:0">{r.summary}</p></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
