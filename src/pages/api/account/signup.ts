@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { rateLimit, first } from '../../../lib/db';
+import { rateLimit } from '../../../lib/db';
 import { flash, readForm, ipOf } from '../../../lib/http';
 import { postAppsScript } from '../../../lib/sync';
 import { verifyTurnstile } from '../../../lib/turnstile';

@@ -4,20 +4,45 @@ import { all } from '../../../lib/db';
 export const prerender = false;
 const team = await all<any>(Astro.locals.runtime.env, 'SELECT * FROM team_members ORDER BY sort_order, id');
 const admin = Astro.locals.admin!;
+const notice = Astro.url.searchParams.get('notice');
+const error = Astro.url.searchParams.get('error');
 ---
 <Admin title="Team">
   <h1>Team profiles</h1>
-  <p class="muted">Photos are managed from the uploaded, optimized files in <code>public/images/</code> (see docs/ADMIN_GUIDE.md). Biographies must be verified by the person profiled. Leave a biography starting with "BIOGRAPHY PENDING" to show a neutral placeholder on the site.</p>
+  <p class="muted">Add members and upload their photos here. Lower sort numbers appear first. Photos must be JPEG, PNG or WebP, up to 600 KB. Biographies must be verified by the person profiled. A biography starting with "BIOGRAPHY PENDING" shows a neutral placeholder on the site.</p>
+  {notice && <div class="alert alert--ok" role="status">{notice}</div>}
+  {error && <div class="alert alert--error" role="alert">{error}</div>}
+
+  <details class="card" style="margin-bottom:var(--space-6)" open={team.length === 0}>
+    <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">Add a team member</summary>
+    <form class="form" method="post" action="/api/admin/team" enctype="multipart/form-data" style="margin-top:var(--space-4)">
+      <input type="hidden" name="csrf" value={admin.csrfToken} />
+      <div class="form-grid">
+        <div><label for="new-name">Full name</label><input id="new-name" name="name" type="text" required minlength="2" maxlength="120" /></div>
+        <div><label for="new-pos">Position</label><input id="new-pos" name="position" type="text" required minlength="2" maxlength="200" placeholder="e.g. Research Lead" /></div>
+        <div><label for="new-photo">Photo (JPEG, PNG or WebP, 600 KB max)</label><input id="new-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></div>
+        <div><label for="new-sort">Sort order (lower first)</label><input id="new-sort" name="sort_order" type="number" value="10" min="0" max="999" /></div>
+        <div><label for="new-li">LinkedIn (https)</label><input id="new-li" name="linkedin_url" type="url" maxlength="300" /></div>
+        <div><label for="new-gh">GitHub (https)</label><input id="new-gh" name="github_url" type="url" maxlength="300" /></div>
+      </div>
+      <div><label for="new-bio">Biography (only what the person has verified)</label><textarea id="new-bio" name="bio" maxlength="4000"></textarea></div>
+      <label class="check"><input type="checkbox" name="is_published" checked /> <span>Visible on the website</span></label>
+      <button class="btn btn--primary" type="submit">Add member</button>
+    </form>
+  </details>
+
   {team.map((m) => (
     <details class="card" style="margin-bottom:var(--space-4)">
       <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">{m.name} · {m.position}{!m.is_published ? ' (hidden)' : ''}</summary>
-      <form class="form" method="post" action={`/api/admin/team/${m.id}`} style="margin-top:var(--space-4)">
+      <form class="form" method="post" action={`/api/admin/team/${m.id}`} enctype="multipart/form-data" style="margin-top:var(--space-4)">
         <input type="hidden" name="csrf" value={admin.csrfToken} />
         <div><label for={`pos${m.id}`}>Position</label><input id={`pos${m.id}`} name="position" type="text" value={m.position} required maxlength="200" /></div>
         <div><label for={`bio${m.id}`}>Biography</label><textarea id={`bio${m.id}`} name="bio" maxlength="4000" style="min-height:160px">{m.bio}</textarea></div>
         <div class="form-grid">
           <div><label for={`li${m.id}`}>LinkedIn (https)</label><input id={`li${m.id}`} name="linkedin_url" type="url" value={m.linkedin_url ?? ''} maxlength="300" /></div>
           <div><label for={`gh${m.id}`}>GitHub (https)</label><input id={`gh${m.id}`} name="github_url" type="url" value={m.github_url ?? ''} maxlength="300" /></div>
+          <div><label for={`ph${m.id}`}>Replace photo (optional)</label><input id={`ph${m.id}`} name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></div>
+          <div><label for={`so${m.id}`}>Sort order (lower first)</label><input id={`so${m.id}`} name="sort_order" type="number" value={m.sort_order} min="0" max="999" /></div>
         </div>
         <label class="check"><input type="checkbox" name="is_published" checked={!!m.is_published} /> <span>Visible on the website</span></label>
         <button class="btn btn--primary" type="submit">Save profile</button>
