@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadUser, userCookieValue } from '../lib/accounts';
+import { MIN_PASSWORD } from '../lib/accounts';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const user = await loadUser(env, userCookieValue(Astro.request));
+const notice = Astro.url.searchParams.get('notice');
+const error = Astro.url.searchParams.get('error');
+const next = Astro.url.searchParams.get('next') ?? '/account';
+const legend = 'font-family:var(--font-serif);font-size:1.4rem;color:var(--navy)';
+---
+<Base title="Your account | Easy Research" description="Create an Easy Research account with your email to rate and review courses.">
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Account</nav>
+      <span class="eyebrow">Account</span>
+      <h1>{user ? 'Your account' : 'Sign up or sign in'}</h1>
+      {notice && <div class="alert alert--ok" role="status">{notice}</div>}
+      {error && <div class="alert alert--error" role="alert">{error}</div>}
+
+      {user ? (
+        <div class="card" style="max-width:560px">
+          <p><strong>{user.name}</strong><br /><span class="muted">{user.email}</span></p>
+          <p>{user.verified ? 'Your email is confirmed. You can rate and review courses on their pages.' : 'Your email is not confirmed yet. Use the link we sent you. You can sign up again with the same email to get a new link.'}</p>
+          <form method="post" action="/api/account/logout"><button class="btn btn--ghost" type="submit">Sign out</button></form>
+        </div>
+      ) : (
+        <div class="hero__grid" style="grid-template-columns:1fr 1fr;align-items:start">
+          <form class="form card" method="post" action="/api/account/signup">
+            <h2 style={legend}>Create an account</h2>
+            <p class="muted" style="margin:0">We use your email to confirm it is you and to send replies about your reviews. We do not share it.</p>
+            <div class="hp-field" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <div><label for="su-name">Full name</label><input id="su-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" /></div>
+            <div><label for="su-email">Email</label><input id="su-email" name="email" type="email" required maxlength="254" autocomplete="email" /></div>
+            <div><label for="su-pass">Password (at least {MIN_PASSWORD} characters)</label><input id="su-pass" name="password" type="password" required minlength={MIN_PASSWORD} maxlength="200" autocomplete="new-password" /></div>
+            <div><button class="btn btn--primary" type="submit">Sign up</button></div>
+          </form>
+
+          <form class="form card" method="post" action="/api/account/login">
+            <h2 style={legend}>Sign in</h2>
+            <input type="hidden" name="next" value={next} />
+            <div><label for="si-email">Email</label><input id="si-email" name="email" type="email" required maxlength="254" autocomplete="email" /></div>
+            <div><label for="si-pass">Password</label><input id="si-pass" name="password" type="password" required maxlength="200" autocomplete="current-password" /></div>
+            <div><button class="btn btn--secondary" type="submit">Sign in</button></div>
+          </form>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

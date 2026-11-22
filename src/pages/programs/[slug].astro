@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getProgram, getPublicTestimonials } from '../../lib/site';
+import { getProgram, getPublicTestimonials, getApprovedReviews } from '../../lib/site';
+import { loadUser, userCookieValue } from '../../lib/accounts';
+import CourseReviews from '../../components/CourseReviews.astro';
 import { bdt } from '../../lib/html';
 export const prerender = false;
 const env = Astro.locals.runtime.env;
@@ -10,6 +12,8 @@ if (!program) {
   return Astro.rewrite('/404');
 }
 const testimonials = await getPublicTestimonials(env, program.id);
+const reviews = await getApprovedReviews(env, program.id);
+const viewer = await loadUser(env, userCookieValue(Astro.request));
 const isInternship = program.slug === 'ai-engineering-internship';
 const isPrompt = program.slug === 'prompt-engineering';
 const jsonLd = {
@@ -70,6 +74,8 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
           <p class="muted">The detailed eligibility criteria, prerequisites, project requirements, weekly commitment, assessment method, and certificate conditions are being finalized by the founder. They will be published here once confirmed. Completion certificates are subject to program requirements, and the internship does not guarantee employment.</p>
         </>
       )}
+      <CourseReviews programId={program.id} programSlug={program.slug} reviews={reviews} user={viewer} />
+
       <h2 style="margin-top:var(--space-12)">Testimonials</h2>
       {testimonials.length === 0 ? (
         <p class="muted">No published testimonials for this program yet. We only publish consented, verified reviews.</p>

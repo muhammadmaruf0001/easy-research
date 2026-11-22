@@ -1,0 +1,59 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { all } from '../../../lib/db';
+import { listAccounts } from '../../../lib/accounts';
+export const prerender = false;
+const env = Astro.locals.runtime.env;
+const admin = Astro.locals.admin!;
+const reviews = await all<any>(env,
+  `SELECT r.id, r.rating, r.comment, r.status, r.created_at, p.name AS course, u.name, u.email
+     FROM course_reviews r JOIN programs p ON p.id = r.program_id JOIN site_users u ON u.id = r.user_id
+    ORDER BY CASE r.status WHEN 'pending' THEN 0 ELSE 1 END, r.created_at DESC LIMIT 300`);
+const accounts = await listAccounts(env);
+const notice = Astro.url.searchParams.get('notice');
+const error = Astro.url.searchParams.get('error');
+---
+<Admin title="Reviews and accounts">
+  <h1>Reviews and accounts</h1>
+  <p class="muted">Only approved reviews appear on the website. Reviewers must confirm their email before they can post.</p>
+  {notice && <div class="alert alert--ok" role="status">{notice}</div>}
+  {error && <div class="alert alert--error" role="alert">{error}</div>}
+
+  <h2 style="margin-top:var(--space-8)">Reviews ({reviews.length})</h2>
+  {reviews.length === 0 ? <div class="empty"><p>No reviews yet.</p></div> : (
+  <div class="table-wrap"><table>
+    <thead><tr><th>Received</th><th>Reviewer</th><th>Course</th><th>Rating</th><th>Comment</th><th>Status</th></tr></thead>
+    <tbody>{reviews.map((r) => (
+      <tr>
+        <td>{r.created_at.slice(0, 16)}</td>
+        <td>{r.name}<br /><a href={`mailto:${r.email}`}>{r.email}</a></td>
+        <td>{r.course}</td>
+        <td>{r.rating}/5</td>
+        <td style="max-width:360px"><div class="pre" style="font-size:.9rem">{r.comment}</div></td>
+        <td>
+          <strong>{r.status}</strong>
+          <form method="post" action={`/api/admin/reviews/${r.id}`} style="margin-top:.4rem">
+            <input type="hidden" name="csrf" value={admin.csrfToken} />
+            <div class="btn-row">
+              <button class="btn btn--primary btn--sm" name="action" value="approve" type="submit">Approve</button>
+              <button class="btn btn--ghost btn--sm" name="action" value="hide" type="submit">Hide</button>
+            </div>
+          </form>
+        </td>
+      </tr>
+    ))}</tbody></table></div>)}
+
+  <h2 style="margin-top:var(--space-8)">Visitor accounts ({accounts.length})</h2>
+  {accounts.length === 0 ? <div class="empty"><p>No accounts yet.</p></div> : (
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Email</th><th>Email confirmed</th><th>Joined</th><th>Last sign-in</th></tr></thead>
+    <tbody>{accounts.map((a) => (
+      <tr>
+        <td>{a.name}</td>
+        <td><a href={`mailto:${a.email}`}>{a.email}</a></td>
+        <td>{a.email_verified_at ? a.email_verified_at.slice(0, 16) : 'Not yet'}</td>
+        <td>{a.created_at.slice(0, 16)}</td>
+        <td>{a.last_login_at ? a.last_login_at.slice(0, 16) : '-'}</td>
+      </tr>
+    ))}</tbody></table></div>)}
+</Admin>

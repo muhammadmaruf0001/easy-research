@@ -44,6 +44,7 @@ function doPost(e) {
     }
     if (payload.action === 'enrollment') return json(syncEnrollment_(payload));
     if (payload.action === 'contact') return json(syncContact_(payload));
+    if (payload.action === 'verify_email') return json(sendVerification_(payload));
     return json({ ok: false, error: 'Unknown action' });
   } catch (err) {
     logSync_('error', String(err && err.message ? err.message : err));
@@ -273,4 +274,16 @@ function logSync_(level, message) {
 
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- Visitor email confirmation (called from the website) ---------- */
+function sendVerification_(p) {
+  if (!p.email || !p.link) return { ok: false, error: 'Missing email or link.' };
+  if (MailApp.getRemainingDailyQuota() < 1) return { ok: false, error: 'Daily mail quota reached. Try again tomorrow.' };
+  var body = '<p>Hello ' + escapeHtml_(p.name || 'there') + ',</p>' +
+    '<p>Please confirm your email address to rate and review Easy Research courses.</p>' +
+    '<p><a href="' + p.link + '">Confirm my email</a></p>' +
+    '<p>This link expires in 24 hours. If you did not sign up, you can ignore this message.</p>';
+  MailApp.sendEmail({ to: p.email, subject: 'Confirm your email - Easy Research', htmlBody: brandedHtml_('Confirm your email', body), name: 'Easy Research' });
+  return { ok: true, mail: 'sent' };
 }

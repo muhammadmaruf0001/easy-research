@@ -1,0 +1,56 @@
+---
+import type { SiteUser } from '../lib/accounts';
+interface Props { programId: number; programSlug: string; reviews: { rows: any[]; count: number; average: number }; user: SiteUser | null; }
+const { programSlug, reviews, user } = Astro.props;
+const stars = (n: number) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+const fieldStyle = 'max-width:520px';
+---
+<div class="course-reviews" id="reviews">
+  <h2 style="margin-top:var(--space-12)">Student reviews</h2>
+  {reviews.count === 0 ? (
+    <p class="muted">No approved reviews yet. Reviews from people who have confirmed their email appear here after a short check.</p>
+  ) : (
+    <p><strong aria-label={`Average ${reviews.average} out of 5`}>{reviews.average.toFixed(1)} / 5</strong> <span class="muted">· {stars(reviews.average)} · {reviews.count} review{reviews.count === 1 ? '' : 's'}</span></p>
+  )}
+
+  {reviews.rows.length > 0 && (
+    <ul class="ruled">
+      {reviews.rows.map((r) => (
+        <li>
+          <p style="margin:0 0 .3rem"><span aria-label={`${r.rating} out of 5 stars`}>{stars(r.rating)}</span></p>
+          <p style="margin:0 0 .4rem">{r.comment}</p>
+          <span class="muted">{r.name} · {r.created_at.slice(0, 10)}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <div style="margin-top:var(--space-6)">
+    {!user ? (
+      <p>To rate or comment, <a href={`/account?next=/programs/${programSlug}`}>create an account or sign in</a>. We ask for your email so we can confirm it is you.</p>
+    ) : !user.verified ? (
+      <p class="alert alert--info">Signed in as {user.email}. Confirm your email to post a review. Check your inbox for the link.</p>
+    ) : (
+      <form class="form card" method="post" action="/api/reviews" style={fieldStyle}>
+        <h3>Rate this course</h3>
+        <input type="hidden" name="program_slug" value={programSlug} />
+        <div>
+          <label for="rv-rating">Rating</label>
+          <select id="rv-rating" name="rating" required>
+            <option value="5">5 — Excellent</option>
+            <option value="4">4 — Very good</option>
+            <option value="3">3 — Good</option>
+            <option value="2">2 — Fair</option>
+            <option value="1">1 — Poor</option>
+          </select>
+        </div>
+        <div>
+          <label for="rv-comment">Your review (20–1000 characters)</label>
+          <textarea id="rv-comment" name="comment" required minlength="20" maxlength="1000"></textarea>
+        </div>
+        <p class="muted" style="font-size:.85rem;margin:0">Reviews are checked before they appear. Your name and email are shown to the team only.</p>
+        <div><button class="btn btn--primary" type="submit">Submit review</button></div>
+      </form>
+    )}
+  </div>
+</div>

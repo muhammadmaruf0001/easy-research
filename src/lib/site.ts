@@ -47,3 +47,16 @@ export async function getPublicTestimonials(env: Env, programId?: number) {
 function safeJsonArray(s: string): string[] {
   try { const v = JSON.parse(s); return Array.isArray(v) ? v.map(String) : []; } catch { return []; }
 }
+
+export interface CourseReviewRow { id: number; rating: number; comment: string; name: string; created_at: string }
+
+/** Approved visitor reviews for one course, plus the average and count. Pending or hidden reviews are never returned. */
+export async function getApprovedReviews(env: Env, programId: number) {
+  const rows = await all<CourseReviewRow>(env,
+    `SELECT r.id, r.rating, r.comment, r.created_at, u.name FROM course_reviews r
+       JOIN site_users u ON u.id = r.user_id
+      WHERE r.program_id = ? AND r.status = 'approved' ORDER BY r.created_at DESC LIMIT 50`, [programId]);
+  const count = rows.length;
+  const average = count ? Math.round((rows.reduce((s, r) => s + r.rating, 0) / count) * 10) / 10 : 0;
+  return { rows, count, average };
+}
