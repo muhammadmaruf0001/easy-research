@@ -5,6 +5,7 @@ const cert = await safeFirst<any>(Astro.locals.runtime.env, 'SELECT * FROM certi
 if (!cert) {
   Astro.response.status = 404;
 }
+const sig = await safeFirst<{ value: string }>(Astro.locals.runtime.env, "SELECT value FROM site_settings WHERE key = 'certificate_signature'");
 const issued = cert ? new Date(cert.issued_on + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 ---
 <!doctype html>
@@ -25,9 +26,10 @@ const issued = cert ? new Date(cert.issued_on + 'T00:00:00Z').toLocaleDateString
           <p class="certificate__lead">This certifies that</p>
           <h1 class="certificate__name">{cert.recipient_name}</h1>
           <p class="certificate__role">{cert.recipient_role}, Easy Research</p>
-          <p class="certificate__body">{cert.achievement}</p>
+          <p class="certificate__body">In recognition of {cert.achievement}</p>
+          <p class="certificate__tagline">Easy Research · Research mentorship from Barishal, Bangladesh</p>
           <div class="certificate__foot">
-            <div><span class="certificate__line"></span><span>{cert.signatory}</span></div>
+            <div>{sig && <img class="certificate__signature" src={sig.value} alt="Signature" />}<span class="certificate__line"></span><span>{cert.signatory}</span></div>
             <div><span class="certificate__line"></span><span>{issued}</span></div>
           </div>
           <p class="certificate__code">Certificate code {cert.cert_code}</p>

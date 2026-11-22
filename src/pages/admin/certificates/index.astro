@@ -1,9 +1,10 @@
 ---
 import Admin from '../../../layouts/Admin.astro';
-import { safeAll } from '../../../lib/db';
+import { safeAll, safeFirst } from '../../../lib/db';
 export const prerender = false;
 const env = Astro.locals.runtime.env;
 const admin = Astro.locals.admin!;
+const signature = await safeFirst<{ value: string }>(env, "SELECT value FROM site_settings WHERE key = 'certificate_signature'");
 const certs = await safeAll<any>(env, 'SELECT * FROM certificates ORDER BY id DESC LIMIT 200');
 const notice = Astro.url.searchParams.get('notice');
 const error = Astro.url.searchParams.get('error');
@@ -15,6 +16,17 @@ const today = new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
   {notice && <div class="alert alert--ok" role="status">{notice}</div>}
   {error && <div class="alert alert--error" role="alert">{error}</div>}
 
+  <details class="card" style="margin-bottom:var(--space-6)" open={!signature}>
+    <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">Your signature</summary>
+    <p class="muted" style="margin-top:var(--space-3)">Sign on plain white paper, photograph or scan it, crop it tightly, and upload it here. A PNG with a transparent background looks best. It appears above the signatory line on every certificate.</p>
+    {signature && <p><img src={signature.value} alt="Current signature" style="max-height:70px;background:#fff;padding:.25rem .5rem;border:1px solid var(--line)" /></p>}
+    <form class="form" method="post" action="/api/admin/certificate-signature" enctype="multipart/form-data" style="margin-top:var(--space-4)">
+      <input type="hidden" name="csrf" value={admin.csrfToken} />
+      <div><label for="sig-file">Signature image (PNG, JPEG or WebP, 600 KB max)</label><input id="sig-file" name="signature" type="file" accept="image/png,image/jpeg,image/webp" required /></div>
+      <button class="btn btn--secondary" type="submit">Save signature</button>
+    </form>
+  </details>
+
   <details class="card" style="margin-bottom:var(--space-6)" open>
     <summary style="cursor:pointer;font-weight:600;color:var(--navy);font-size:1.1rem">Create a certificate</summary>
     <form class="form" method="post" action="/api/admin/certificates" style="margin-top:var(--space-4)">
@@ -22,7 +34,7 @@ const today = new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
       <div class="form-grid">
         <div><label for="c-name">Recipient’s full name</label><input id="c-name" name="recipient_name" type="text" required minlength="2" maxlength="120" /></div>
         <div><label for="c-role">Role</label><input id="c-role" name="recipient_role" type="text" required minlength="2" maxlength="120" placeholder="e.g. Chief Operating Officer" /></div>
-        <div class="full"><label for="c-ach">Achievement</label><textarea id="c-ach" name="achievement" required minlength="10" maxlength="400" placeholder="e.g. Led the organization’s workshop programme and its operations team."></textarea></div>
+        <div class="full"><label for="c-ach">Achievement (written after “In recognition of”, for example: distinguished service in leading the workshop programme)</label><textarea id="c-ach" name="achievement" required minlength="10" maxlength="400" placeholder="e.g. distinguished service in leading the workshop programme and its operations team"></textarea></div>
         <div><label for="c-sign">Signed by</label><input id="c-sign" name="signatory" type="text" required maxlength="160" value="Md Mahmudul Islam Maruf, Founder & CEO" /></div>
         <div><label for="c-date">Date of issue</label><input id="c-date" name="issued_on" type="date" required value={today} /></div>
       </div>
