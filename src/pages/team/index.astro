@@ -10,11 +10,11 @@ const team = await getTeam(Astro.locals.runtime.env);
       <span class="eyebrow">Our team</span>
       <h1>The people behind Easy Research</h1>
       <p class="lead">Our founder, operations and technology leads, and the commitments they make to every participant.</p>
-      <ul class="team-list" style="margin-top:var(--space-8)">
+      <ul class="team-grid" style="margin-top:var(--space-8)">
         {team.map((m) => (
           <li>
-            {m.photo_path && <img src={m.photo_path} alt={`Portrait of ${m.name}`} width="160" height="160" loading="lazy" />}
-            <div><h2 style="font-size:1.4rem;margin:0"><a href={`/team/${m.slug}`}>{m.name}</a></h2><p class="muted" style="margin:.25rem 0 0">{m.position}</p></div>
+            {m.photo_path && <img src={m.photo_path} alt={`Portrait of ${m.name}`} width="400" height="400" loading="lazy" decoding="async" />}
+            <div><h2 style="font-size:1.3rem;margin:0"><a href={`/team/${m.slug}`}>{m.name}</a></h2><p class="muted" style="margin:.25rem 0 0">{m.position}</p></div>
           </li>
         ))}
       </ul>

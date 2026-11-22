@@ -22,7 +22,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
       {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
     </nav>
     <div class="nav-cta">
-      <a class="btn btn--primary btn--sm" href="/enroll">Enroll</a>
+      <a class="btn btn--primary btn--sm" href="/enroll" data-astro-reload>Enroll</a>
     </div>
   </div>
 </header>

@@ -42,7 +42,7 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
             <dt>Schedule</dt><dd>{program.schedule}</dd>
           </dl>
           {program.accepting_enrollments ? (
-            <a class="btn btn--primary" style="width:100%" href={`/enroll?program=${program.slug}`}>Enroll in {program.name}</a>
+            <a class="btn btn--primary" style="width:100%" href={`/enroll?program=${program.slug}`} data-astro-reload>Enroll in {program.name}</a>
           ) : (
             <p class="alert alert--info">Enrollment is closed for this program right now. <a href="/contact">Ask to be notified.</a></p>
           )}
