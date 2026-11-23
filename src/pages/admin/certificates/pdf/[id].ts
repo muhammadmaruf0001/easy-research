@@ -58,10 +58,10 @@ export const GET: APIRoute = async ({ params, locals, request }) => {
 
   // Logo (PNG, bundled with the site).
   try {
-    const logoRes = await fetch(new URL('/images/logo-official.png', request.url));
+    const logoRes = await fetch(new URL('/images/certificate-logo.png', request.url));
     if (logoRes.ok) {
       const logo = await pdf.embedPng(new Uint8Array(await logoRes.arrayBuffer()));
-      const h = 62;
+      const h = 84;
       const w = (logo.width / logo.height) * h;
       page.drawImage(logo, { x: (PAGE_W - w) / 2, y: PAGE_H - 120, width: w, height: h });
     }
@@ -114,7 +114,7 @@ export const GET: APIRoute = async ({ params, locals, request }) => {
 
   const bytes = await pdf.save();
   const safeName = cert.cert_code.replace(/[^A-Za-z0-9-]/g, '');
-  return new Response(new Blob([bytes], { type: 'application/pdf' }), {
+  return new Response(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }), {
     headers: {
       'content-type': 'application/pdf',
       'content-disposition': `attachment; filename="certificate-${safeName}.pdf"`,

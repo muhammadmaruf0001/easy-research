@@ -1,6 +1,7 @@
 ---
 import { telLink, whatsappLink } from '../lib/phone';
 import { esc } from '../lib/html';
+import { text } from '../lib/content';
 interface Props { settings: Record<string, string> }
 const { settings } = Astro.props;
 const year = new Date().getFullYear();
@@ -15,7 +16,7 @@ const phones = [
     <div class="site-footer__grid">
       <div>
         <img src="/images/logo-transparent.png" alt="Easy Research" width="200" height="36" style="filter: brightness(0) invert(1); margin-bottom: 1rem;" />
-        <p>Research mentorship from Barishal, Bangladesh.</p>
+        <p>{text(settings, 'footer.tagline')}</p>
         <p class="muted" style="color:#aeb3bf">{settings.location || 'Barishal Sadar, Barishal, Bangladesh'}. Virtual office: we do not operate a walk-in premises.</p>
       </div>
       <div>

@@ -1,0 +1,33 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { all } from '../../lib/db';
+import { TEXT_FIELDS, text } from '../../lib/content';
+export const prerender = false;
+const rows = await all<{ key: string; value: string }>(Astro.locals.runtime.env, "SELECT key, value FROM site_settings WHERE key LIKE 'text.%'");
+const saved = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+const admin = Astro.locals.admin!;
+const pages = [...new Set(TEXT_FIELDS.map((f) => f.page))];
+---
+<Admin title="Website text">
+  <h1>Website text</h1>
+  <p class="muted">Edit the wording on the main public pages. Leave a box empty to restore the original wording. Contact details, team bios, courses and photos are edited in their own sections.</p>
+  <form class="form" method="post" action="/api/admin/text">
+    <input type="hidden" name="csrf" value={admin.csrfToken} />
+    {pages.map((page) => (
+      <fieldset class="card" style="margin-bottom:var(--space-6)">
+        <legend><strong>{page}</strong></legend>
+        {TEXT_FIELDS.filter((f) => f.page === page).map((f) => (
+          <div class="full">
+            <label for={f.key}>{f.label}</label>
+            {f.multiline ? (
+              <textarea id={f.key} name={f.key} maxlength="600" rows="3">{saved[`text.${f.key}`] ?? text({}, f.key)}</textarea>
+            ) : (
+              <input id={f.key} name={f.key} type="text" maxlength="600" value={saved[`text.${f.key}`] ?? text({}, f.key)} />
+            )}
+          </div>
+        ))}
+      </fieldset>
+    ))}
+    <button class="btn btn--primary" type="submit">Save website text</button>
+  </form>
+</Admin>

@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getSettings } from '../lib/site';
+import { text } from '../lib/content';
+const settings = await getSettings(Astro.locals.runtime.env);
 ---
 <Base title="About Easy Research" description="Easy Research is a small research mentorship service in Barishal, Bangladesh, running programs in person and online.">
   <section class="section">
     <div class="container--narrow">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / About</nav>
-      <span class="eyebrow">About us</span>
-      <h1>About Easy Research</h1>
-      <p class="lead">Easy Research is a small research mentorship service in Barishal, Bangladesh, running programs in person and online. The programs are led by the people listed on our team page.</p>
+      <span class="eyebrow">{text(settings, 'about.eyebrow')}</span>
+      <h1>{text(settings, 'about.title')}</h1>
+      <p class="lead">{text(settings, 'about.lead')}</p>
       <h2 style="margin-top:var(--space-12)">What we work on</h2>
       <ul class="checklist">
         <li>Academic research mentorship and research consultation.</li>

@@ -20,6 +20,7 @@ function areaFor(pathname: string): Area | null {
   if (pathname.startsWith('/admin/enrollments') || pathname.startsWith('/api/admin/enrollments')) return 'enrollments';
   if (pathname.startsWith('/admin/payments') || pathname.startsWith('/api/admin/payments')) return 'payments';
   if (pathname.startsWith('/admin/programs') || pathname.startsWith('/admin/team') || pathname.startsWith('/api/admin/programs') || pathname.startsWith('/api/admin/team')) return 'content';
+  if (pathname.startsWith('/admin/text') || pathname.startsWith('/api/admin/text')) return 'content';
   if (pathname.startsWith('/admin/settings') || pathname.startsWith('/api/admin/settings')) return 'settings';
   if (pathname.startsWith('/admin/logs') || pathname.startsWith('/admin/monitor') || pathname.startsWith('/api/admin/sync-all')) return 'logs';
   if (pathname.startsWith('/admin/inquiries') || pathname.startsWith('/api/admin/inquiries')) return 'inquiries';

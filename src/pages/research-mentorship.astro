@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getPrograms } from '../lib/site';
+import { getPrograms, getSettings } from '../lib/site';
+import { text } from '../lib/content';
 import { bdt } from '../lib/html';
+const settings = await getSettings(Astro.locals.runtime.env);
 const programs = (await getPrograms(Astro.locals.runtime.env)).filter((p) => p.category === 'mentorship');
 const regular = programs.find((p) => p.slug === 'regular-research-mentorship');
 const premium = programs.find((p) => p.slug === 'premium-research-mentorship');
@@ -10,9 +12,9 @@ const premium = programs.find((p) => p.slug === 'premium-research-mentorship');
   <section class="section">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Research Mentorship</nav>
-      <span class="eyebrow">Research mentorship</span>
-      <h1>Structured mentorship from idea to submission-ready manuscript</h1>
-      <p class="lead">Research guidance in Bangladesh and online for students and researchers. Choose the program that matches the stage you are at.</p>
+      <span class="eyebrow">{text(settings, 'mentorship.eyebrow')}</span>
+      <h1>{text(settings, 'mentorship.title')}</h1>
+      <p class="lead">{text(settings, 'mentorship.lead')}</p>
     </div>
   </section>
   <section class="section section--paper">

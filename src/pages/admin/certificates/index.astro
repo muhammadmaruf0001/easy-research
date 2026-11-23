@@ -69,6 +69,11 @@ const today = new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
               <button class="btn btn--secondary btn--sm" type="submit">Save changes</button>
             </form>
             <p class="muted" style="font-size:.85rem">The certificate code and its QR code stay the same after changes. The printed PDF you already saved does not change, so print it again after editing.</p>
+          <form method="post" action={`/api/admin/certificates/${c.id}`} style="margin-top:var(--space-4);border-top:1px solid var(--line);padding-top:var(--space-3)" onsubmit="return confirm('Delete this certificate permanently? Its verification link will stop working. This cannot be undone.')">
+              <input type="hidden" name="csrf" value={admin.csrfToken} />
+              <input type="hidden" name="action" value="delete" />
+              <button class="btn btn--ghost" type="submit" style="color:#9b2c2c">Delete this certificate</button>
+            </form>
           </details>
         </td>
       </tr>
