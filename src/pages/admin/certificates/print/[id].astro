@@ -40,6 +40,6 @@ const qr = cert ? renderSVG(verifyUrl, { border: 1 }) : '';
         </div>
       </article>
     )}
-    <p class="noprint certificate__hint">Use your browser’s print dialog and choose “Save as PDF”. Set the layout to landscape.</p>
+    <p class="noprint certificate__hint"><a href={`/admin/certificates/pdf/${Astro.params.id}`}>Download PDF</a> · or use your browser’s print dialog and choose “Save as PDF”.</p>
   </body>
 </html>

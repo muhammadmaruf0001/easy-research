@@ -18,6 +18,7 @@
     "@astrojs/cloudflare": "^12.6.0",
     "astro": "^5.18.2",
     "libphonenumber-js": "^1.13.17",
+    "pdf-lib": "^1.17.1",
     "uqr": "^0.1.2"
   },
   "devDependencies": {

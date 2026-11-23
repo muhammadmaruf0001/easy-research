@@ -51,7 +51,7 @@ const today = new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
         <td>{c.recipient_name}</td>
         <td>{c.recipient_role}</td>
         <td>{c.issued_on}</td>
-        <td><a href={`/admin/certificates/print/${c.id}`} target="_blank" rel="noopener">Open print view</a></td>
+        <td><a href={`/admin/certificates/print/${c.id}`} target="_blank" rel="noopener">Open print view</a> · <a href={`/admin/certificates/pdf/${c.id}`}>Download PDF</a></td>
       </tr>
       <tr>
         <td colspan="5">
