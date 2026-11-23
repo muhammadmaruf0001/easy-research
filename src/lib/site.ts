@@ -2,11 +2,23 @@ import type { Env } from '../env';
 import { all, first, safeAll } from './db';
 import { parseFaqs, type Faq } from './faq';
 
+export interface CurriculumWeek { week: string; title: string; topics: string[]; exercise: string }
+
+function parseCurriculum(json: string): CurriculumWeek[] {
+  try {
+    const v = JSON.parse(json);
+    if (!Array.isArray(v)) return [];
+    return v.filter((w) => w && typeof w.week === 'string' && typeof w.title === 'string' && Array.isArray(w.topics))
+      .map((w) => ({ week: w.week, title: w.title, topics: w.topics.map(String), exercise: String(w.exercise ?? '') }));
+  } catch { return []; }
+}
+
 export interface Program {
   id: number; slug: string; name: string; category: 'mentorship' | 'internship' | 'course';
   price_bdt: number; duration: string; schedule: string; summary: string;
   includes: string[]; accepting_enrollments: number;
   purpose: string; faqs: Faq[]; importance: number | null; importance_note: string;
+  curriculum: CurriculumWeek[];
 }
 export interface TeamMember {
   id: number; slug: string; name: string; position: string; bio: string;
@@ -22,12 +34,12 @@ export async function getSettings(env: Env): Promise<Record<string, string>> {
 export async function getPrograms(env: Env, onlyPublished = true): Promise<Program[]> {
   const rows = await all<any>(env,
     `SELECT * FROM programs ${onlyPublished ? 'WHERE is_published = 1' : ''} ORDER BY sort_order, id`);
-  return rows.map((r) => ({ ...r, includes: safeJsonArray(r.includes_json), faqs: parseFaqs(r.faqs_json) }));
+  return rows.map((r) => ({ ...r, includes: safeJsonArray(r.includes_json), faqs: parseFaqs(r.faqs_json), curriculum: parseCurriculum(r.curriculum_json) }));
 }
 
 export async function getProgram(env: Env, slug: string): Promise<Program | null> {
   const r = await first<any>(env, 'SELECT * FROM programs WHERE slug = ? AND is_published = 1', [slug]);
-  return r ? { ...r, includes: safeJsonArray(r.includes_json), faqs: parseFaqs(r.faqs_json) } : null;
+  return r ? { ...r, includes: safeJsonArray(r.includes_json), faqs: parseFaqs(r.faqs_json), curriculum: parseCurriculum(r.curriculum_json) } : null;
 }
 
 export async function getTeam(env: Env): Promise<TeamMember[]> {

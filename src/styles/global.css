@@ -239,3 +239,11 @@ img[loading="lazy"].is-loaded { opacity: 1; animation: none; background: none; }
 .faq__item:last-child { border-bottom: 1px solid var(--line); }
 .faq dt { font-family: var(--font-serif); font-weight: 600; color: var(--navy); font-size: 1.15rem; margin: 0 0 var(--space-2); }
 .faq dd { margin: 0; color: var(--charcoal); max-width: var(--measure); }
+
+/* Weekly curriculum on course pages */
+.curriculum { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.curriculum__week { border-top: 1px solid var(--line); padding: var(--space-5) 0; }
+.curriculum__head { margin: 0 0 var(--space-2); }
+.curriculum__topics { margin: 0 0 var(--space-2); padding-left: 1.25rem; }
+.curriculum__topics li { margin: .25rem 0; }
+.curriculum__exercise { margin: 0; font-size: .95rem; }

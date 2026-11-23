@@ -15,7 +15,6 @@ const testimonials = await getPublicTestimonials(env, program.id);
 const reviews = await getApprovedReviews(env, program.id);
 const viewer = await loadUser(env, userCookieValue(Astro.request));
 const isInternship = program.slug === 'ai-engineering-internship';
-const isPrompt = program.slug === 'prompt-engineering';
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Course', name: program.name,
   description: program.summary,
@@ -65,15 +64,18 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
       <h2>{isInternship ? 'What you get' : 'Included'}</h2>
       {isInternship && <div class="alert alert--info"><strong>Unpaid.</strong> Participants will not receive any salary, stipend, or monetary compensation.</div>}
       <ul class="checklist">{program.includes.map((i) => <li>{i}</li>)}</ul>
-      {isPrompt && (
+      {program.curriculum.length > 0 && (
         <>
-          <h2 style="margin-top:var(--space-12)">Curriculum</h2>
-          <ul class="ruled">
-            <li><strong>Week 1.</strong> LLM fundamentals and prompt engineering.</li>
-            <li><strong>Week 2.</strong> Instruction design, context, and prompt structure.</li>
-            <li><strong>Week 3.</strong> Advanced prompting, structured outputs, and workflow design.</li>
-            <li><strong>Week 4.</strong> Evaluation, projects, portfolio, and career preparation.</li>
-          </ul>
+          <h2 style="margin-top:var(--space-12)">Weekly curriculum</h2>
+          <ol class="curriculum">
+            {program.curriculum.map((w) => (
+              <li class="curriculum__week">
+                <p class="curriculum__head"><span class="eyebrow">{w.week}</span> <strong>{w.title}</strong></p>
+                <ul class="curriculum__topics">{w.topics.map((t) => <li>{t}</li>)}</ul>
+                {w.exercise && <p class="muted curriculum__exercise"><strong>Practice:</strong> {w.exercise}</p>}
+              </li>
+            ))}
+          </ol>
         </>
       )}
       {isInternship && (

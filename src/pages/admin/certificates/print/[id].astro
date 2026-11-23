@@ -27,6 +27,7 @@ const qr = cert ? renderSVG(verifyUrl, { border: 1 }) : '';
           <p class="certificate__kicker">Certificate of achievement</p>
           <p class="certificate__lead">This certifies that</p>
           <h1 class="certificate__name">{cert.recipient_name}</h1>
+          <p class="certificate__rule" aria-hidden="true">-------------------------------</p>
           <p class="certificate__role">{cert.recipient_role}, Easy Research</p>
           <p class="certificate__body">In recognition of {cert.achievement}</p>
           <p class="certificate__tagline">Easy Research · Research mentorship from Barishal, Bangladesh</p>

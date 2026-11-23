@@ -19,3 +19,4 @@ body { margin: 0; background: #e9e4d8; font-family: Georgia, "Times New Roman", 
 @media print { body { background: #fff; } .noprint, .certificate__hint { display: none; } .certificate { margin: 0; } }
 .certificate__signature { display: block; height: 18mm; width: auto; max-width: 60mm; object-fit: contain; margin-bottom: 2mm; }
 .certificate__tagline { margin: 4mm 0 0; font-size: 10pt; letter-spacing: .08em; color: #1f5f57; }
+.certificate__rule { margin: 1.5mm 0 0; font-size: 12pt; letter-spacing: .04em; color: #3a4a5f; font-family: "Courier New", monospace; }
