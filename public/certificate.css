@@ -4,7 +4,7 @@
 body { margin: 0; background: #e9e4d8; font-family: Georgia, "Times New Roman", serif; color: #0f1a2e; }
 .certificate { width: 297mm; height: 210mm; margin: 0 auto; background: #fffdf8; padding: 10mm; }
 .certificate__frame { position: relative; height: 100%; border: 1.2mm solid #0f1a2e; outline: .4mm solid #b08d4a; outline-offset: -5mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14mm 22mm; }
-.certificate__logo { height: 30mm; width: auto; margin-bottom: 4mm; }
+.certificate__logo { height: 14mm; width: auto; margin-bottom: 4mm; }
 .certificate__kicker { margin: 0; font-size: 13pt; letter-spacing: .25em; text-transform: uppercase; color: #1f5f57; }
 .certificate__lead { margin: 7mm 0 2mm; font-size: 13pt; font-style: italic; }
 .certificate__name { margin: 0; font-size: 36pt; font-weight: 600; color: #0f1a2e; }

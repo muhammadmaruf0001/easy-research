@@ -61,7 +61,7 @@ export const GET: APIRoute = async ({ params, locals, request }) => {
     const logoRes = await fetch(new URL('/images/certificate-logo.png', request.url));
     if (logoRes.ok) {
       const logo = await pdf.embedPng(new Uint8Array(await logoRes.arrayBuffer()));
-      const h = 84;
+      const h = 40;
       const w = (logo.width / logo.height) * h;
       page.drawImage(logo, { x: (PAGE_W - w) / 2, y: PAGE_H - 120, width: w, height: h });
     }
