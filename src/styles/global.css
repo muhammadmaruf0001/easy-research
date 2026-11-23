@@ -60,7 +60,7 @@ a:hover { color: var(--navy); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 72px; }
 .brand img { height: 40px; width: auto; }
 .nav { display: flex; gap: var(--space-6); align-items: center; }
-.nav a { text-decoration: none; color: var(--charcoal); font-size: .95rem; padding: var(--space-2) 0; border-bottom: 2px solid transparent; }
+.nav a { white-space: nowrap; text-decoration: none; color: var(--charcoal); font-size: .95rem; padding: var(--space-2) 0; border-bottom: 2px solid transparent; }
 .nav a[aria-current="page"], .nav a:hover { border-bottom-color: var(--gold); color: var(--navy); }
 .nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem .75rem; font: inherit; color: var(--navy); cursor: pointer; min-height: 44px; min-width: 44px; }
 .nav-cta { display: flex; gap: var(--space-3); align-items: center; }

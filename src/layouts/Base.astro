@@ -21,7 +21,7 @@ const fullTitle = title.includes('Easy Research') ? title : `${title} | Easy Res
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'Easy Research', url: site.toString(),
-  logo: new URL('/images/logo-official.png', site).toString(),
+  logo: new URL('/images/site-logo.png', site).toString(),
   description: settings.tagline || 'Research mentorship and education',
   email: settings.main_email,
   address: { '@type': 'PostalAddress', addressLocality: 'Barishal', addressCountry: 'BD' },
