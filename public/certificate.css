@@ -16,5 +16,6 @@ body { margin: 0; background: #e9e4d8; font-family: Georgia, "Times New Roman", 
 .certificate__code { margin: 6mm 0 0; font-size: 9pt; color: #5a6679; font-family: "Courier New", monospace; }
 .certificate__hint { text-align: center; font-family: system-ui, sans-serif; font-size: 13px; color: #3a4a5f; padding: 12px; }
 @media print { body { background: #fff; } .noprint, .certificate__hint { display: none; } .certificate { margin: 0; } }
-.certificate__signature { display: block; height: 16mm; width: auto; max-width: 60mm; margin: 0 auto -2mm; object-fit: contain; }
+.certificate__sigbox { display: flex; align-items: flex-end; justify-content: center; height: 20mm; width: 60mm; margin-bottom: 1mm; }
+.certificate__signature { display: block; height: 18mm; width: auto; max-width: 60mm; object-fit: contain; }
 .certificate__tagline { margin: 4mm 0 0; font-size: 10pt; letter-spacing: .08em; color: #1f5f57; }

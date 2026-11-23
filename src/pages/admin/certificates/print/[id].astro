@@ -29,8 +29,8 @@ const issued = cert ? new Date(cert.issued_on + 'T00:00:00Z').toLocaleDateString
           <p class="certificate__body">In recognition of {cert.achievement}</p>
           <p class="certificate__tagline">Easy Research · Research mentorship from Barishal, Bangladesh</p>
           <div class="certificate__foot">
-            <div>{sig && <img class="certificate__signature" src={sig.value} alt="Signature" />}<span class="certificate__line"></span><span>{cert.signatory}</span></div>
-            <div><span class="certificate__line"></span><span>{issued}</span></div>
+            <div><span class="certificate__sigbox">{sig && <img class="certificate__signature" src={sig.value} alt="Signature" />}</span><span class="certificate__line"></span><span>{cert.signatory}</span></div>
+            <div><span class="certificate__sigbox"></span><span class="certificate__line"></span><span>{issued}</span></div>
           </div>
           <p class="certificate__code">Certificate code {cert.cert_code}</p>
         </div>
