@@ -28,7 +28,7 @@ npm run db:migrate:remote
 2. Build command: `npm run build`. Build output directory: `dist`. Node version: 22 (environment variable `NODE_VERSION=22`).
 3. Settings → Bindings → add D1 database, variable name `DB`, database `easy-research-db`.
 4. Settings → Variables and secrets → add `SYNC_SECRET` (Secret, 32+ random characters), `MFA_ENC_KEY` (Secret; generate with `openssl rand -base64 32`; save a copy in your password manager) and `APPS_SCRIPT_URL` (Secret, after step 4 below).
-5. Project name `easyresearch` gives `easyresearch.pages.dev`, if the name is free. If not, choose another and tell me; the sitemap and canonical URLs use `PUBLIC_SITE_URL` in `wrangler.jsonc` and `astro.config.mjs`.
+5. Project name `easyresearch` gives `easy-research.pages.dev`, if the name is free. If not, choose another and tell me; the sitemap and canonical URLs use `PUBLIC_SITE_URL` in `wrangler.jsonc` and `astro.config.mjs`.
 
 ## 4. Google (see docs/GOOGLE_SETUP.md)
 

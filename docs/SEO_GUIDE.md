@@ -15,8 +15,8 @@ Use them naturally in copy. Do not repeat them. Priority phrases come from the b
 
 ## Google Search Console (founder)
 
-1. Add the property `https://easyresearch.pages.dev` (URL-prefix method). Verify with the HTML tag method; add the tag to the `Base.astro` head.
-2. Submit `https://easyresearch.pages.dev/sitemap.xml`.
+1. Add the property `https://easy-research.pages.dev` (URL-prefix method). Verify with the HTML tag method; add the tag to the `Base.astro` head.
+2. Submit `https://easy-research.pages.dev/sitemap.xml`.
 3. Request indexing for the homepage and each program page.
 4. Check Coverage monthly and fix any "Not found" or "Duplicate" items.
 

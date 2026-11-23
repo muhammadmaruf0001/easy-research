@@ -25,6 +25,7 @@ function areaFor(pathname: string): Area | null {
   if (pathname.startsWith('/admin/inquiries') || pathname.startsWith('/api/admin/inquiries')) return 'inquiries';
   if (pathname.startsWith('/admin/reviews') || pathname.startsWith('/api/admin/reviews')) return 'content';
   if (pathname.startsWith('/admin/videos') || pathname.startsWith('/api/admin/videos')) return 'content';
+  if (pathname.startsWith('/admin/certificates') || pathname.startsWith('/api/admin/certificates')) return 'certificates';
   return null;
 }
 

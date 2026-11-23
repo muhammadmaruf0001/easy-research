@@ -39,7 +39,7 @@ npm run typecheck                    # astro check
 | Visual page editor, article editor, testimonial editor, resource editor | **Not built** (data tables and public display exist) |
 | Google Forms embed, GA4 analytics | **Not built** (optional in the brief) |
 | Playwright end-to-end tests, Lighthouse scores | **Not run** |
-| Deployment to easyresearch.pages.dev | **Not performed.** Needs the founder's Cloudflare and GitHub accounts; see docs/ZERO_COST_DEPLOYMENT.md |
+| Deployment to easy-research.pages.dev | **Not performed.** Needs the founder's Cloudflare and GitHub accounts; see docs/ZERO_COST_DEPLOYMENT.md |
 
 ## Documentation
 

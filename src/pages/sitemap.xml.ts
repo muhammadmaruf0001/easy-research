@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { all } from '../lib/db';
 export const prerender = false;
 export const GET: APIRoute = async ({ site, locals }) => {
-  const base = (site ?? new URL('https://easyresearch.pages.dev')).toString().replace(/\/$/, '');
+  const base = (site ?? new URL('https://easy-research.pages.dev')).toString().replace(/\/$/, '');
   const env = locals.runtime.env;
   const programs = await all<{ slug: string }>(env, 'SELECT slug FROM programs WHERE is_published = 1');
   const team = await all<{ slug: string }>(env, 'SELECT slug FROM team_members WHERE is_published = 1');

@@ -16,7 +16,7 @@ Project Settings → Script properties:
 | Property | Value |
 |---|---|
 | `SYNC_SECRET` | The same value as the Cloudflare `SYNC_SECRET` secret |
-| `ADMIN_EMAIL` | muhammadmaruf0001@gmail.com |
+| `ADMIN_EMAIL` | easyresearchofficial@gmail.com |
 | `SHEET_ID` | Set automatically by `setupWorkspace` |
 
 Run `healthCheck` to confirm the first two are present.

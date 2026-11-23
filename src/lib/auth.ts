@@ -23,6 +23,7 @@ export const PERMISSIONS = {
   settings: ['super_admin'],
   logs: ['super_admin'],
   inquiries: ['super_admin', 'enrollment_manager', 'content_manager'],
+  certificates: ['super_admin', 'content_manager'],
 } as const;
 export type Area = keyof typeof PERMISSIONS;
 export const can = (role: AdminSession['role'], area: Area) => (PERMISSIONS[area] as readonly string[]).includes(role);

@@ -53,5 +53,24 @@ const today = new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
         <td>{c.issued_on}</td>
         <td><a href={`/admin/certificates/print/${c.id}`} target="_blank" rel="noopener">Open print view</a></td>
       </tr>
+      <tr>
+        <td colspan="5">
+          <details>
+            <summary style="cursor:pointer;color:var(--teal-ink)">Edit this certificate</summary>
+            <form class="form" method="post" action={`/api/admin/certificates/${c.id}`} style="margin-top:var(--space-3)">
+              <input type="hidden" name="csrf" value={admin.csrfToken} />
+              <div class="form-grid">
+                <div><label for={`en${c.id}`}>Recipient’s full name</label><input id={`en${c.id}`} name="recipient_name" type="text" required minlength="2" maxlength="120" value={c.recipient_name} /></div>
+                <div><label for={`er${c.id}`}>Role</label><input id={`er${c.id}`} name="recipient_role" type="text" required minlength="2" maxlength="120" value={c.recipient_role} /></div>
+                <div class="full"><label for={`ea${c.id}`}>Achievement</label><textarea id={`ea${c.id}`} name="achievement" required minlength="10" maxlength="400">{c.achievement}</textarea></div>
+                <div><label for={`es${c.id}`}>Signed by</label><input id={`es${c.id}`} name="signatory" type="text" required maxlength="160" value={c.signatory} /></div>
+                <div><label for={`ed${c.id}`}>Date of issue</label><input id={`ed${c.id}`} name="issued_on" type="date" required value={c.issued_on} /></div>
+              </div>
+              <button class="btn btn--secondary btn--sm" type="submit">Save changes</button>
+            </form>
+            <p class="muted" style="font-size:.85rem">The certificate code and its QR code stay the same after changes. The printed PDF you already saved does not change, so print it again after editing.</p>
+          </details>
+        </td>
+      </tr>
     ))}</tbody></table></div>)}
 </Admin>

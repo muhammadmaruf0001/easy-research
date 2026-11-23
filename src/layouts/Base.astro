@@ -15,7 +15,7 @@ interface Props {
 }
 const { title, description, image = '/images/og-image.jpg', noindex = false, jsonLd, ogType = 'website' } = Astro.props;
 const settings = await getSettings(Astro.locals.runtime.env);
-const site = Astro.site ?? new URL('https://easyresearch.pages.dev');
+const site = Astro.site ?? new URL('https://easy-research.pages.dev');
 const canonical = new URL(Astro.url.pathname, site).toString();
 const fullTitle = title.includes('Easy Research') ? title : `${title} | Easy Research`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -57,7 +57,7 @@ const org = {
       <slot />
     </main>
     <Footer settings={settings} />
-    <script src="../scripts/nav.ts" data-astro-rerun></script>
+    <script src="../scripts/nav.ts"></script>
     <script src="../scripts/smooth.ts"></script>
   </body>
 </html>
