@@ -1,12 +1,14 @@
 ---
 import { safeFirst } from '../../../../lib/db';
+import { renderSVG } from 'uqr';
 export const prerender = false;
-const cert = await safeFirst<any>(Astro.locals.runtime.env, 'SELECT * FROM certificates WHERE id = ?', [Number(Astro.params.id)]);
-if (!cert) {
-  Astro.response.status = 404;
-}
-const sig = await safeFirst<{ value: string }>(Astro.locals.runtime.env, "SELECT value FROM site_settings WHERE key = 'certificate_signature'");
+const env = Astro.locals.runtime.env;
+const cert = await safeFirst<any>(env, 'SELECT * FROM certificates WHERE id = ?', [Number(Astro.params.id)]);
+if (!cert) Astro.response.status = 404;
+const sig = await safeFirst<{ value: string }>(env, "SELECT value FROM site_settings WHERE key = 'certificate_signature'");
 const issued = cert ? new Date(cert.issued_on + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+const verifyUrl = cert ? new URL(`/verify/${cert.cert_code}`, Astro.url.origin).toString() : '';
+const qr = cert ? renderSVG(verifyUrl, { border: 1 }) : '';
 ---
 <!doctype html>
 <html lang="en">
@@ -14,7 +16,7 @@ const issued = cert ? new Date(cert.issued_on + 'T00:00:00Z').toLocaleDateString
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{cert ? `Certificate ${cert.cert_code}` : 'Not found'}</title>
+    <title>{cert ? `Certificate for ${cert.recipient_name}` : 'Not found'}</title>
     <link rel="stylesheet" href="/certificate.css" />
   </head>
   <body>
@@ -28,15 +30,15 @@ const issued = cert ? new Date(cert.issued_on + 'T00:00:00Z').toLocaleDateString
           <p class="certificate__role">{cert.recipient_role}, Easy Research</p>
           <p class="certificate__body">In recognition of {cert.achievement}</p>
           <p class="certificate__tagline">Easy Research · Research mentorship from Barishal, Bangladesh</p>
-          <div class="certificate__foot">
-            <div><span class="certificate__sigbox">{sig && <img class="certificate__signature" src={sig.value} alt="Signature" />}</span><span class="certificate__line"></span><span>{cert.signatory}</span></div>
-            <div><span class="certificate__sigbox"></span><span class="certificate__line"></span><span>{issued}</span></div>
+          <div class="certificate__sign">
+            {sig && <img class="certificate__signature" src={sig.value} alt="Signature" />}
+            <p class="certificate__signname">{cert.signatory}</p>
+            <p class="certificate__date">Date: {issued}</p>
           </div>
-          <p class="certificate__code">Certificate code {cert.cert_code}</p>
+          <div class="certificate__qr" set:html={qr} aria-label={`Scan to verify this certificate at ${verifyUrl}`} role="img" />
         </div>
       </article>
     )}
     <p class="noprint certificate__hint">Use your browser’s print dialog and choose “Save as PDF”. Set the layout to landscape.</p>
-
   </body>
 </html>

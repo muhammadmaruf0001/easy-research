@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { safeFirst } from '../../lib/db';
+export const prerender = false;
+const code = String(Astro.params.code ?? '');
+const cert = /^ER-\d{8}-[A-Z0-9]{6}$/.test(code)
+  ? await safeFirst<any>(Astro.locals.runtime.env, 'SELECT recipient_name, recipient_role, achievement, issued_on FROM certificates WHERE cert_code = ?', [code])
+  : null;
+---
+<Base title="Verify certificate" description="Check whether an Easy Research certificate is genuine." noindex>
+  <section class="section">
+    <div class="container--narrow">
+      <span class="eyebrow">Certificate verification</span>
+      {cert ? (
+        <>
+          <h1>This certificate is genuine</h1>
+          <p class="lead">Issued by Easy Research to {cert.recipient_name}, {cert.recipient_role}, on {cert.issued_on}.</p>
+          <p class="muted">Recognition: {cert.achievement}</p>
+        </>
+      ) : (
+        <>
+          <h1>We could not verify this certificate</h1>
+          <p class="lead">Check the code or scan the QR code on the certificate again. If it still fails, contact us.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
