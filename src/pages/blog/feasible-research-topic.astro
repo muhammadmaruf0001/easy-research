@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'How to Choose a Research Topic That Is Actually Feasible', author: { '@type': 'Organization', name: 'Easy Research' }, publisher: { '@type': 'Organization', name: 'Easy Research' } };
+---
+<Base title="How to Choose a Research Topic That Is Actually Feasible" description="A practical filter for choosing a research topic you can finish: four questions to ask before you commit, and how to narrow a broad idea into one answerable question." ogType="article" jsonLd={jsonLd}>
+  <article class="article">
+    <header class="article__head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / Research topic</nav>
+      <span class="badge">Research fundamentals</span>
+      <h1>How to Choose a Research Topic That Is Actually Feasible</h1>
+      <p class="article__dek">An interesting topic can still be impossible to finish. A short filter, applied before you commit months of work, will tell you which ideas to pursue and which to narrow.</p>
+      <p class="muted">Easy Research · Reading time about 9 minutes</p>
+    </header>
+
+    <section>
+      <h2>1. The idea that took eight weeks to fail</h2>
+      <p>In the first week of a thesis, a student proposes to study the effect of social media on the mental health of all young people in Bangladesh. The idea is important, and the student cares about it. By week eight, the project has stalled. There is no survey budget, no access to a representative sample, no agreed method, and no clear answer to the question the supervisor asks: what exactly will you measure?</p>
+      <p>Nothing was wrong with the subject. The problem was that the topic was never tested for feasibility before work began. This article describes a simple way to test a topic early, and how to narrow a good idea into a question you can finish.</p>
+    </section>
+
+    <section>
+      <h2>2. Interesting is not the same as answerable</h2>
+      <p>Many research ideas start from a concern: a problem in a clinic, a gap in a local industry, a trend online. These concerns are valuable, but they are not yet research questions. A research question has a specific object of study, a clear comparison or relationship, and a way to collect evidence that could support or contradict an answer.</p>
+      <p>Booth, Colomb and Williams describe the research question as the thing that gives a project its direction, and argue that writers should be able to state what they want to find out and why it matters to a reader <a href="#ref-1">[1]</a>. That standard is a useful test. If you cannot state your question in one sentence, your topic is not yet defined.</p>
+    </section>
+
+    <section>
+      <h2>3. The four-question filter</h2>
+      <p>Before you commit, ask four questions. Each one can rule a topic out, and each one is easier to answer on day one than in week eight.</p>
+
+      <figure class="figure figure--diagram" id="fig-1">
+        <svg viewBox="0 0 640 330" role="img" aria-label="A funnel of four questions: can I answer it, can I get the data, can I finish in time, can I do the work">
+          <g font-family="system-ui, sans-serif" text-anchor="middle">
+            <rect x="60" y="20" width="520" height="54" rx="8" fill="#0e1b33"/><text x="320" y="44" fill="#fffdf8" font-size="16" font-weight="600">1. Can I state it as one answerable question?</text><text x="320" y="63" fill="#cfd3dc" font-size="13">A specific object, a comparison or relationship, and a way to observe it</text>
+            <rect x="90" y="96" width="460" height="54" rx="8" fill="#1f6f6b"/><text x="320" y="120" fill="#fffdf8" font-size="16" font-weight="600">2. Can I get the data or evidence?</text><text x="320" y="139" fill="#e6f2f1" font-size="13">Access, permission, a sample you can reach, or sources you can read</text>
+            <rect x="120" y="172" width="400" height="54" rx="8" fill="#1f6f6b"/><text x="320" y="196" fill="#fffdf8" font-size="16" font-weight="600">3. Can I finish within the time I have?</text><text x="320" y="215" fill="#e6f2f1" font-size="13">Count the steps, then add time for delays and revision</text>
+            <rect x="150" y="248" width="340" height="54" rx="8" fill="#a98346"/><text x="320" y="272" fill="#0e1b33" font-size="16" font-weight="600">4. Can I do the work with my skills?</text><text x="320" y="291" fill="#0e1b33" font-size="13">Or can I learn the skill in time, with a plan</text>
+          </g>
+        </svg>
+        <figcaption><strong>Figure 1.</strong> A filter for topic feasibility. A topic that fails any question should be narrowed or changed before work begins.</figcaption>
+      </figure>
+
+      <p><strong>Can I state it as one answerable question?</strong> If the question needs a whole field to answer, it is too big. Ask what one study could realistically show.</p>
+      <p><strong>Can I get the data or evidence?</strong> Many projects fail here. Check access before you design anything: permission to collect data, a sample you can reach, or sources that are available to you.</p>
+      <p><strong>Can I finish in time?</strong> Count the stages on paper: ethics approval if needed, data collection, analysis, writing and revision. Then add time for delays, because delays are normal. Creswell and Creswell recommend planning the design around the practical constraints of the study from the start <a href="#ref-2">[2]</a>.</p>
+      <p><strong>Can I do the work?</strong> You do not need every skill on day one. You do need to know which skills are missing and how you will learn them before they are needed.</p>
+    </section>
+
+    <section>
+      <h2>4. Narrowing a broad idea</h2>
+      <p>Narrowing is not giving up on the topic. It is making the topic specific enough to test. Here is one way the first proposal above could be narrowed. The first version asks about all young people and every kind of harm. A narrower version asks about one group, one behaviour and one measurable outcome:</p>
+      <ul class="ruled">
+        <li><strong>Broad:</strong> The effect of social media on the mental health of young people in Bangladesh.</li>
+        <li><strong>Narrower:</strong> How do students at one university describe changes in their sleep after using short-video apps late at night?</li>
+        <li><strong>Feasible framing:</strong> A two-week diary study with a clear consent process, one comparison group, and a predefined list of sleep measures.</li>
+      </ul>
+      <p>The narrower version is not less important. It is answerable, and a well-done narrow study is more useful to a reader than a broad one that is never finished.</p>
+    </section>
+
+    <section>
+      <h2>5. Check what already exists</h2>
+      <p>Before you settle on a topic, search for existing studies. You are looking for two things: whether your question has already been answered well, and whether there is a gap that your study could fill. A quick search is not a literature review, but it can save you from a topic that is already settled. The next article in this series explains how to organise that reading.</p>
+    </section>
+
+    <section>
+      <h2>6. Talk to your supervisor early</h2>
+      <p>A supervisor can often see feasibility problems in a few minutes, because they have seen similar projects before. Bring one sentence, your filter answers, and one or two alternatives. The aim is not to get approval for an idea, but to find out which parts of it the supervisor would change.</p>
+    </section>
+
+    <section>
+      <h2>7. Common mistakes</h2>
+      <ol class="article__steps">
+        <li><strong>Choosing by scale.</strong> A large population or a large claim is not a strength if you cannot collect evidence for it.</li>
+        <li><strong>Relying on data you do not have.</strong> Plan for the data you can actually get, not the data you hope to find.</li>
+        <li><strong>Writing the method last.</strong> If you cannot describe how you would answer the question, the question is not ready.</li>
+        <li><strong>Ignoring the calendar.</strong> Ethics review, fieldwork and supervisor feedback all take time that is easy to forget.</li>
+      </ol>
+    </section>
+
+    <section class="article__end">
+      <h2>Key takeaways</h2>
+      <ul class="ruled">
+        <li>A good topic is one you can state as a single, answerable question.</li>
+        <li>Test feasibility before you commit: question, data, time and skills.</li>
+        <li>Narrowing makes a topic stronger, not smaller in value.</li>
+        <li>Check existing literature and talk to your supervisor early.</li>
+      </ul>
+      <p class="muted"><a href="/research-mentorship">Explore research mentorship</a> or <a href="/programs/thesis-mentorship">read about full thesis mentorship</a>.</p>
+    </section>
+
+    <section class="article__refs" aria-labelledby="refs">
+      <h2 id="refs">References</h2>
+      <ol class="article__refs-list">
+        <li id="ref-1">Booth, W. C., Colomb, G. G., Williams, J. M., Bizup, J. and Fitzgerald, W. T. (2016). <em>The Craft of Research</em> (4th ed.). University of Chicago Press.</li>
+        <li id="ref-2">Creswell, J. W. and Creswell, J. D. (2018). <em>Research Design: Qualitative, Quantitative, and Mixed Methods Approaches</em> (5th ed.). SAGE Publications.</li>
+      </ol>
+      <p class="muted" style="font-size:.9rem">Check editions and page details against your library before citing them.</p>
+    </section>
+  </article>
+</Base>

@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'How to Conduct a Literature Review Without Getting Overwhelmed', author: { '@type': 'Organization', name: 'Easy Research' }, publisher: { '@type': 'Organization', name: 'Easy Research' } };
+---
+<Base title="How to Conduct a Literature Review Without Getting Overwhelmed" description="A step-by-step method for literature reviews: define the question, search and screen sources, extract key details into a table, and write by theme rather than paper by paper." ogType="article" jsonLd={jsonLd}>
+  <article class="article">
+    <header class="article__head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / Literature review</nav>
+      <span class="badge">Literature review</span>
+      <h1>How to Conduct a Literature Review Without Getting Overwhelmed</h1>
+      <p class="article__dek">A literature review is not a list of summaries. It is an argument about what is known, what is not, and why your study matters. A repeatable method keeps the reading manageable.</p>
+      <p class="muted">Easy Research · Reading time about 10 minutes</p>
+    </header>
+
+    <section>
+      <h2>1. The stack of forty papers</h2>
+      <p>A common moment in a project happens around the second week. There are forty downloaded papers, a document full of notes, and no clear idea of what the review is for. Each paper seems important, and the notes grow longer each day, but nothing yet looks like a chapter.</p>
+      <p>The problem is rarely the amount of reading. It is that the reading has no question to organise it. Once a review has a clear purpose and a method, the same forty papers become a map rather than a pile.</p>
+    </section>
+
+    <section>
+      <h2>2. What a literature review is for</h2>
+      <p>Cooper's taxonomy of literature reviews is a useful place to start, because it makes the purpose of a review explicit. Cooper described reviews by their focus, goal, perspective, coverage, organisation and intended audience <a href="#ref-1">[1]</a>. A review that tries to be exhaustive, critical and introductory at once is hard to write and hard to read. Decide on your focus and goal first.</p>
+      <p>For a student project, the most common goal is to establish what is known about a question, identify a gap or disagreement, and justify the study design. That is a narrower job than surveying a whole field.</p>
+    </section>
+
+    <section>
+      <h2>3. A repeatable method</h2>
+      <p>The method below is deliberately plain. Its strength is that you can repeat it, explain it to a supervisor, and report it in the methods section of your thesis or paper.</p>
+
+      <figure class="figure figure--diagram" id="fig-2">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Five steps of a literature review: define the question, search, screen, extract into a table, and write by theme">
+          <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+            <rect x="10" y="110" width="110" height="80" rx="8" fill="#0e1b33"/><text x="65" y="142" fill="#fffdf8" font-weight="600">1. Define</text><text x="65" y="162" fill="#cfd3dc" font-size="12">the question</text>
+            <rect x="135" y="110" width="110" height="80" rx="8" fill="#1f6f6b"/><text x="190" y="142" fill="#fffdf8" font-weight="600">2. Search</text><text x="190" y="162" fill="#e6f2f1" font-size="12">with terms</text>
+            <rect x="260" y="110" width="110" height="80" rx="8" fill="#1f6f6b"/><text x="315" y="142" fill="#fffdf8" font-weight="600">3. Screen</text><text x="315" y="162" fill="#e6f2f1" font-size="12">title, abstract, full</text>
+            <rect x="385" y="110" width="110" height="80" rx="8" fill="#1f6f6b"/><text x="440" y="142" fill="#fffdf8" font-weight="600">4. Extract</text><text x="440" y="162" fill="#e6f2f1" font-size="12">into a table</text>
+            <rect x="510" y="110" width="120" height="80" rx="8" fill="#a98346"/><text x="570" y="142" fill="#0e1b33" font-weight="600">5. Write</text><text x="570" y="162" fill="#0e1b33" font-size="12">by theme</text>
+          </g>
+          <g stroke="#145250" stroke-width="2"><path d="M121 150 L133 150"/><path d="M246 150 L258 150"/><path d="M371 150 L383 150"/><path d="M496 150 L508 150"/></g>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#5b6070">Keep a log of every search, including terms, databases and dates. Your method section will need it.</text>
+        </svg>
+        <figcaption><strong>Figure 2.</strong> A five-step literature review method. Each step produces a document you can check, which keeps the review repeatable.</figcaption>
+      </figure>
+
+      <h3>Step 1: define the question</h3>
+      <p>Write the question your review must help answer, in one sentence. For example: what do studies report about the effect of late-night screen use on sleep among university students? A review without a question will expand until it covers everything.</p>
+      <h3>Step 2: search with written terms</h3>
+      <p>List the key terms and their synonyms before you search. Record the databases you used, the exact search strings and the date. If you cannot repeat your search, you cannot describe your method.</p>
+      <h3>Step 3: screen in two passes</h3>
+      <p>First screen titles and abstracts against your question. Then read the full text of the papers that remain. Keep a short note of why each paper was excluded. This is tedious, but it stops the review from depending on memory.</p>
+      <h3>Step 4: extract into a table</h3>
+      <p>For each included paper, record the same details in the same columns. A table turns forty papers into something you can compare.</p>
+
+      <table>
+        <caption><strong>Table 1.</strong> An extraction table for a literature review. Use the same columns for every paper.</caption>
+        <thead>
+          <tr><th scope="col">Study</th><th scope="col">Question</th><th scope="col">Method and sample</th><th scope="col">Main finding</th><th scope="col">Limitation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Author and year</td><td>What the study asked</td><td>Design, sample size, setting</td><td>What it reported, in its own terms</td><td>What the authors or you see as a limit</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Step 5: write by theme, not by paper</h3>
+      <p>The most common weakness is a review that moves paper by paper: this study found X, then this one found Y. Organise the chapter around themes or disagreements instead. Webster and Watson recommend a concept-centric structure, in which the review is built around ideas rather than individual articles <a href="#ref-2">[2]</a>.</p>
+    </section>
+
+    <section>
+      <h2>4. Showing the gap</h2>
+      <p>A review earns its place when it ends with a clear gap. A gap is not simply a topic nobody has written about. It is a question the existing studies leave open, a disagreement they have not resolved, or a method they have not tried in your setting. State the gap in a short paragraph and connect it directly to your research question.</p>
+    </section>
+
+    <section>
+      <h2>5. Practical habits</h2>
+      <ul class="ruled">
+        <li>Read with the question beside you, not just the paper.</li>
+        <li>Write one paragraph per theme as you go, not at the end.</li>
+        <li>Keep a single reference manager and check every citation against the original.</li>
+        <li>Stop reading when new papers repeat what you already have.</li>
+      </ul>
+    </section>
+
+    <section class="article__end">
+      <h2>Key takeaways</h2>
+      <ul class="ruled">
+        <li>Start with a question and a purpose, so the reading has a direction.</li>
+        <li>Record your search and screening decisions so the method is repeatable.</li>
+        <li>Extract every paper into the same table.</li>
+        <li>Write by theme, and end with a clearly stated gap.</li>
+      </ul>
+      <p class="muted"><a href="/research-mentorship">Explore research mentorship</a> for help with manuscript and thesis reviews.</p>
+    </section>
+
+    <section class="article__refs" aria-labelledby="refs">
+      <h2 id="refs">References</h2>
+      <ol class="article__refs-list">
+        <li id="ref-1">Cooper, H. M. (1988). Organizing knowledge syntheses: A taxonomy of literature reviews. <em>Knowledge in Society</em>, 1(1), 104 to 126.</li>
+        <li id="ref-2">Webster, J. and Watson, R. T. (2002). Analyzing the past to prepare for the future: Writing a literature review. <em>MIS Quarterly</em>, 26(2), xiii to xxiii.</li>
+      </ol>
+      <p class="muted" style="font-size:.9rem">Check page details against the original publications before citing them.</p>
+    </section>
+  </article>
+</Base>

@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Understanding Accuracy, Precision, Recall, and F1-Score', author: { '@type': 'Organization', name: 'Easy Research' }, publisher: { '@type': 'Organization', name: 'Easy Research' } };
+---
+<Base title="Understanding Accuracy, Precision, Recall, and F1-Score" description="What accuracy, precision, recall and F1-score measure, why accuracy can mislead, and a worked example with a confusion matrix you can check by hand." ogType="article" jsonLd={jsonLd}>
+  <article class="article">
+    <header class="article__head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / Evaluation metrics</nav>
+      <span class="badge">Machine learning</span>
+      <h1>Understanding Accuracy, Precision, Recall, and F1-Score</h1>
+      <p class="article__dek">A model that scores 95 percent can still be useless. These four measures show what a classifier gets right, what it gets wrong, and which errors matter for the decision you have to make.</p>
+      <p class="muted">Easy Research · Reading time about 10 minutes</p>
+    </header>
+
+    <section>
+      <h2>1. A reassuring number</h2>
+      <p>Imagine a dataset of 100 emails, of which 95 are legitimate and 5 are spam. A classifier that labels every email as legitimate scores 95 percent accuracy. It has learned nothing, and it will miss every spam message. The number looks good only because most of the data belongs to one class.</p>
+      <p>This is why a single accuracy figure is rarely enough. Precision, recall and F1-score describe different kinds of error, and each answers a different question about a classifier.</p>
+    </section>
+
+    <section>
+      <h2>2. The confusion matrix</h2>
+      <p>Every classification result can be sorted into four outcomes. Put the actual labels in rows and the predicted labels in columns, and you have a confusion matrix <a href="#ref-2">[2]</a>.</p>
+
+      <figure class="figure figure--diagram" id="fig-3">
+        <svg viewBox="0 0 640 340" role="img" aria-label="A two by two confusion matrix with true positives 40, false positives 10, false negatives 5 and true negatives 45">
+          <g font-family="system-ui, sans-serif" text-anchor="middle">
+            <text x="320" y="30" font-size="14" fill="#5b6070">Predicted</text>
+            <text x="180" y="62" font-size="14" fill="#0e1b33" font-weight="600">Positive</text>
+            <text x="400" y="62" font-size="14" fill="#0e1b33" font-weight="600">Negative</text>
+            <text x="60" y="130" font-size="14" fill="#0e1b33" font-weight="600">Actual</text>
+            <text x="60" y="152" font-size="13" fill="#5b6070">positive</text>
+            <text x="60" y="262" font-size="13" fill="#5b6070">negative</text>
+            <rect x="110" y="80" width="150" height="110" rx="6" fill="#dcefe2" stroke="#bcd6d4"/><text x="185" y="125" font-size="26" fill="#0e1b33" font-weight="700">40</text><text x="185" y="150" font-size="13" fill="#24663a">True positive</text>
+            <rect x="290" y="80" width="150" height="110" rx="6" fill="#f6e7c4" stroke="#e4ded2"/><text x="365" y="125" font-size="26" fill="#0e1b33" font-weight="700">5</text><text x="365" y="150" font-size="13" fill="#8a5a00">False negative</text>
+            <rect x="110" y="200" width="150" height="110" rx="6" fill="#f3dada" stroke="#e4ded2"/><text x="185" y="245" font-size="26" fill="#0e1b33" font-weight="700">10</text><text x="185" y="270" font-size="13" fill="#9b2c2c">False positive</text>
+            <rect x="290" y="200" width="150" height="110" rx="6" fill="#dcefe2" stroke="#bcd6d4"/><text x="365" y="245" font-size="26" fill="#0e1b33" font-weight="700">45</text><text x="365" y="270" font-size="13" fill="#24663a">True negative</text>
+          </g>
+        </svg>
+        <figcaption><strong>Figure 3.</strong> A confusion matrix for 100 cases. Green cells are correct decisions; the two other cells are the two kinds of error.</figcaption>
+      </figure>
+
+      <p>A true positive is a positive case the model correctly flags. A false positive is a negative case wrongly flagged. A false negative is a positive case the model misses. A true negative is a negative case correctly left alone. Every metric below is a different way of combining these four counts.</p>
+    </section>
+
+    <section>
+      <h2>3. The four measures</h2>
+      <p><strong>Accuracy</strong> is the share of all predictions that are correct: (TP + TN) divided by the total. It is easy to read, but it treats both kinds of error as equal, which is rarely true.</p>
+      <p><strong>Precision</strong> asks: of the cases the model flagged, how many were really positive? It is TP divided by (TP + FP). Precision matters when a false alarm is costly, for example when a flagged email is deleted without review.</p>
+      <p><strong>Recall</strong> asks: of the real positive cases, how many did the model find? It is TP divided by (TP + FN). Recall matters when a miss is costly, for example when a dangerous message goes unflagged.</p>
+      <p><strong>F1-score</strong> combines precision and recall into one number. It is the harmonic mean of the two: 2 multiplied by precision and recall, divided by their sum <a href="#ref-1">[1]</a>. Because a harmonic mean is pulled towards the smaller value, a model cannot score well on F1 by excelling at only one of the two.</p>
+    </section>
+
+    <section>
+      <h2>4. A worked example</h2>
+      <p>Using the matrix in Figure 3, with TP = 40, FP = 10, FN = 5 and TN = 45:</p>
+      <table>
+        <caption><strong>Table 2.</strong> The four measures for the matrix in Figure 3, rounded to two decimal places.</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Accuracy</td><td>(40 + 45) / 100</td><td>0.85</td></tr>
+          <tr><td>Precision</td><td>40 / (40 + 10)</td><td>0.80</td></tr>
+          <tr><td>Recall</td><td>40 / (40 + 5)</td><td>0.89</td></tr>
+          <tr><td>F1-score</td><td>2 × 0.80 × 0.89 / (0.80 + 0.89)</td><td>0.84</td></tr>
+        </tbody>
+      </table>
+      <p>Check these yourself with a calculator. The habit of recomputing a metric from the counts is one of the most useful things a student can learn, because it shows exactly what a number includes.</p>
+    </section>
+
+    <section>
+      <h2>5. Choosing the right measure</h2>
+      <p>No single measure is correct for every problem. Ask first what a wrong answer costs. If false alarms are the main concern, look hard at precision. If misses are the main concern, look at recall. If both matter and the classes are balanced, accuracy and F1 can both be informative. When classes are very unequal, as in the spam example, avoid accuracy as your headline figure.</p>
+      <p>Whatever you report, show the confusion matrix or the counts behind it. A metric without its counts cannot be checked, and it can hide exactly the errors a reader needs to see.</p>
+    </section>
+
+    <section class="article__end">
+      <h2>Key takeaways</h2>
+      <ul class="ruled">
+        <li>Accuracy can look high when one class dominates. Do not rely on it alone.</li>
+        <li>Precision measures false alarms; recall measures misses.</li>
+        <li>F1-score balances precision and recall, and is low if either is low.</li>
+        <li>Report the confusion matrix, so readers can check the numbers.</li>
+      </ul>
+    </section>
+
+    <section class="article__refs" aria-labelledby="refs">
+      <h2 id="refs">References</h2>
+      <ol class="article__refs-list">
+        <li id="ref-1">Powers, D. M. W. (2011). Evaluation: From precision, recall and F-measure to ROC, informedness, markedness and correlation. <em>Journal of Machine Learning Technologies</em>, 2(1), 37 to 63.</li>
+        <li id="ref-2">van Rijsbergen, C. J. (1979). <em>Information Retrieval</em> (2nd ed.). Butterworths.</li>
+      </ol>
+      <p class="muted" style="font-size:.9rem">Check page details against the original publications before citing them.</p>
+    </section>
+  </article>
+</Base>

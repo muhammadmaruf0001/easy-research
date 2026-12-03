@@ -17,6 +17,12 @@ const posts = await all<any>(Astro.locals.runtime.env, `SELECT slug, title, cate
         <h2 style="font-size:1.6rem;margin:.6rem 0 .3rem">From Candlelit Guesswork to Shared Evidence</h2>
         <p class="muted" style="margin:0">How research began, how traditional knowledge differed from modern research, and why careful research matters more today.</p>
       </a>
+      <h2 style="font-size:1.3rem;margin-top:var(--space-10)">Long reads</h2>
+      <ul class="ruled">
+        <li><span class="badge">Research fundamentals</span><h3 style="font-size:1.3rem;margin:.6rem 0 .3rem"><a href="/blog/feasible-research-topic">How to Choose a Research Topic That Is Actually Feasible</a></h3><p class="muted" style="margin:0">A four-question filter for testing a topic before you commit, with a worked narrowing example. About 9 minutes.</p></li>
+        <li><span class="badge">Literature review</span><h3 style="font-size:1.3rem;margin:.6rem 0 .3rem"><a href="/blog/literature-review-without-overwhelm">How to Conduct a Literature Review Without Getting Overwhelmed</a></h3><p class="muted" style="margin:0">A five-step method for searching, screening, extracting and writing a review by theme. About 10 minutes.</p></li>
+        <li><span class="badge">Machine learning</span><h3 style="font-size:1.3rem;margin:.6rem 0 .3rem"><a href="/blog/accuracy-precision-recall-f1">Understanding Accuracy, Precision, Recall, and F1-Score</a></h3><p class="muted" style="margin:0">Why accuracy can mislead, what each measure tells you, and a worked example you can check by hand. About 10 minutes.</p></li>
+      </ul>
       {posts.length === 0 ? (
         <div class="empty" style="margin-top:var(--space-8)"><p><strong>No articles published yet.</strong></p><p class="muted" style="margin:0 auto">We publish fewer, carefully reviewed articles rather than high volumes of generic content.</p></div>
       ) : (
