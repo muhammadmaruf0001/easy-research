@@ -4,6 +4,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline:
 ---
 <Base title="Understanding Accuracy, Precision, Recall, and F1-Score" description="What accuracy, precision, recall and F1-score measure, why accuracy can mislead, and a worked example with a confusion matrix you can check by hand." ogType="article" jsonLd={jsonLd}>
   <article class="article">
+    <div class="en-only">
     <header class="article__head">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / Evaluation metrics</nav>
       <span class="badge">Machine learning</span>
@@ -91,5 +92,95 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline:
       </ol>
       <p class="muted" style="font-size:.9rem">Check page details against the original publications before citing them.</p>
     </section>
+    </div>
+    <div class="bn-only">
+    <header class="article__head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">হোম</a> / <a href="/blog">ব্লগ</a> / মূল্যায়ন মেট্রিক</nav>
+      <span class="badge">মেশিন লার্নিং</span>
+      <h1>নির্ভুলতা, যথার্থতা, রিকল ও F1-স্কোর বোঝা</h1>
+      <p class="article__dek">যে মডেল ৯৫ শতাংশ স্কোর করে, সেটিও অকেজো হতে পারে। এই চারটি পরিমাপ দেখায় একটি ক্লাসিফায়ার কী ঠিক করে, কী ভুল করে, এবং আপনার সিদ্ধান্তের জন্য কোন ভুলগুলো গুরুত্বপূর্ণ।</p>
+      <p class="muted">Easy Research · পড়ার সময় প্রায় ১০ মিনিট</p>
+    </header>
+
+    <section>
+      <h2>১. একটি আশ্বাসদায়ক সংখ্যা</h2>
+      <p>ধরুন ১০০টি ইমেইলের একটি ডেটাসেট, যার মধ্যে ৯৫টি বৈধ এবং ৫টি স্প্যাম। যে ক্লাসিফায়ার প্রতিটি ইমেইলকে বৈধ বলে চিহ্নিত করে, তার নির্ভুলতা ৯৫ শতাংশ। সে কিছুই শেখেনি, এবং প্রতিটি স্প্যাম বার্তা মিস করবে। সংখ্যাটি ভালো দেখায় কারণ বেশিরভাগ ডেটা একটিমাত্র শ্রেণির।</p>
+      <p>এই কারণে একটিমাত্র নির্ভুলতার সংখ্যা প্রায়ই যথেষ্ট নয়। যথার্থতা, রিকল ও F1-স্কোর ভিন্ন ধরনের ভুল বর্ণনা করে, এবং প্রতিটি ক্লাসিফায়ার সম্পর্কে ভিন্ন প্রশ্নের উত্তর দেয়।</p>
+    </section>
+
+    <section>
+      <h2>২. কনফিউশন ম্যাট্রিক্স</h2>
+      <p>প্রতিটি শ্রেণিবিভাগের ফলাফল চারটি পরিণতির একটিতে পড়ে। প্রকৃত লেবেল সারিতে এবং পূর্বাভাসিত লেবেল কলামে রাখলে আপনি পান কনফিউশন ম্যাট্রিক্স <a href="#ref-bn-2">[২]</a>।</p>
+
+      <figure class="figure figure--diagram" id="fig-bn-3">
+        <svg viewBox="0 0 640 340" role="img" aria-label="দুই বাই দুই কনফিউশন ম্যাট্রিক্স: সত্য পজিটিভ ৪০, মিথ্যা পজিটিভ ১০, মিথ্যা নেগেটিভ ৫ এবং সত্য নেগেটিভ ৪৫">
+          <g font-family="'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif" text-anchor="middle">
+            <text x="320" y="30" font-size="14" fill="#5b6070">পূর্বাভাস</text>
+            <text x="180" y="62" font-size="14" fill="#0e1b33" font-weight="600">পজিটিভ</text>
+            <text x="400" y="62" font-size="14" fill="#0e1b33" font-weight="600">নেগেটিভ</text>
+            <text x="60" y="130" font-size="14" fill="#0e1b33" font-weight="600">প্রকৃত</text>
+            <text x="60" y="152" font-size="13" fill="#5b6070">পজিটিভ</text>
+            <text x="60" y="262" font-size="13" fill="#5b6070">নেগেটিভ</text>
+            <rect x="110" y="80" width="150" height="110" rx="6" fill="#dcefe2" stroke="#bcd6d4"/><text x="185" y="125" font-size="26" fill="#0e1b33" font-weight="700">৪০</text><text x="185" y="150" font-size="13" fill="#24663a">সত্য পজিটিভ</text>
+            <rect x="290" y="80" width="150" height="110" rx="6" fill="#f6e7c4" stroke="#e4ded2"/><text x="365" y="125" font-size="26" fill="#0e1b33" font-weight="700">৫</text><text x="365" y="150" font-size="13" fill="#8a5a00">মিথ্যা নেগেটিভ</text>
+            <rect x="110" y="200" width="150" height="110" rx="6" fill="#f3dada" stroke="#e4ded2"/><text x="185" y="245" font-size="26" fill="#0e1b33" font-weight="700">১০</text><text x="185" y="270" font-size="13" fill="#9b2c2c">মিথ্যা পজিটিভ</text>
+            <rect x="290" y="200" width="150" height="110" rx="6" fill="#dcefe2" stroke="#bcd6d4"/><text x="365" y="245" font-size="26" fill="#0e1b33" font-weight="700">৪৫</text><text x="365" y="270" font-size="13" fill="#24663a">সত্য নেগেটিভ</text>
+          </g>
+        </svg>
+        <figcaption><strong>চিত্র ৩.</strong> ১০০টি ক্ষেত্রের জন্য একটি কনফিউশন ম্যাট্রিক্স। সবুজ ঘরগুলো সঠিক সিদ্ধান্ত; অন্য দুটি ঘর দুই ধরনের ভুল।</figcaption>
+      </figure>
+
+      <p>সত্য পজিটিভ হলো এমন একটি পজিটিভ ক্ষেত্র, যাকে মডেল সঠিকভাবে চিহ্নিত করে। মিথ্যা পজিটিভ হলো এমন একটি নেগেটিভ ক্ষেত্র, যাকে ভুলভাবে চিহ্নিত করা হয়। মিথ্যা নেগেটিভ হলো এমন একটি পজিটিভ ক্ষেত্র, যা মডেল মিস করে। সত্য নেগেটিভ হলো এমন একটি নেগেটিভ ক্ষেত্র, যা সঠিকভাবে বাদ দেওয়া হয়। নিচের প্রতিটি মেট্রিক এই চারটি সংখ্যা যুক্ত করার একেক উপায়।</p>
+    </section>
+
+    <section>
+      <h2>৩. চারটি পরিমাপ</h2>
+      <p><strong>নির্ভুলতা (Accuracy)</strong> হলো সব পূর্বাভাসের মধ্যে সঠিকের অনুপাত: (TP + TN) ভাগ মোট সংখ্যা। এটি পড়া সহজ, কিন্তু এটি দুই ধরনের ভুলকেই সমান ধরে, যা খুব কমই সত্য।</p>
+      <p><strong>যথার্থতা (Precision)</strong> জিজ্ঞেস করে: মডেল যে ক্ষেত্রগুলো চিহ্নিত করেছে, তার কতগুলো আসলে পজিটিভ ছিল? এটি TP ভাগ (TP + FP)। যখন ভুল সতর্কতার খরচ বেশি, তখন যথার্থতা গুরুত্বপূর্ণ, যেমন চিহ্নিত ইমেইল পর্যালোচনা ছাড়াই মুছে ফেলা হলে।</p>
+      <p><strong>রিকল (Recall)</strong> জিজ্ঞেস করে: প্রকৃত পজিটিভ ক্ষেত্রগুলোর কতগুলো মডেল খুঁজে পেয়েছে? এটি TP ভাগ (TP + FN)। যখন কোনো ক্ষেত্র মিস হওয়ার খরচ বেশি, তখন রিকল গুরুত্বপূর্ণ, যেমন একটি বিপজ্জনক বার্তা চিহ্নিত না হলে।</p>
+      <p><strong>F1-স্কোর</strong> যথার্থতা ও রিকলকে একটি সংখ্যায় মেলায়। এটি দুটির হারমোনিক গড়: ২ গুণ যথার্থতা ও রিকল, তাদের যোগফল দিয়ে ভাগ <a href="#ref-bn-1">[১]</a>। হারমোনিক গড় ছোট মানের দিকে বেশি ঝোঁকে, তাই শুধু একটির ওপর ভালো করে কোনো মডেল F1-তে ভালো স্কোর করতে পারে না।</p>
+    </section>
+
+    <section>
+      <h2>৪. একটি কাজের উদাহরণ</h2>
+      <p>চিত্র ৩-এর ম্যাট্রিক্স ব্যবহার করে, যেখানে TP = ৪০, FP = ১০, FN = ৫ এবং TN = ৪৫:</p>
+      <table>
+        <caption><strong>সারণি ২.</strong> চিত্র ৩-এর ম্যাট্রিক্সের চারটি পরিমাপ, দশমিকের দুই ঘর পর্যন্ত গোল করা।</caption>
+        <thead><tr><th scope="col">পরিমাপ</th><th scope="col">হিসাব</th><th scope="col">ফল</th></tr></thead>
+        <tbody>
+          <tr><td>নির্ভুলতা</td><td>(৪০ + ৪৫) / ১০০</td><td>০.৮৫</td></tr>
+          <tr><td>যথার্থতা</td><td>৪০ / (৪০ + ১০)</td><td>০.৮০</td></tr>
+          <tr><td>রিকল</td><td>৪০ / (৪০ + ৫)</td><td>০.৮৯</td></tr>
+          <tr><td>F1-স্কোর</td><td>২ × ০.৮০ × ০.৮৯ / (০.৮০ + ০.৮৯)</td><td>০.৮৪</td></tr>
+        </tbody>
+      </table>
+      <p>ক্যালকুলেটর দিয়ে নিজে যাচাই করুন। সংখ্যাগুলো থেকে একটি মেট্রিক আবার হিসাব করার অভ্যাস একজন শিক্ষার্থীর শেখা সবচেয়ে কাজের বিষয়গুলোর একটি, কারণ এটি দেখায় একটি সংখ্যার মধ্যে আসলে কী আছে।</p>
+    </section>
+
+    <section>
+      <h2>৫. সঠিক পরিমাপ বাছাই</h2>
+      <p>প্রতিটি সমস্যার জন্য একটিমাত্র পরিমাপ সঠিক নয়। আগে জিজ্ঞেস করুন ভুল উত্তরের খরচ কত। ভুল সতর্কতা মূল উদ্বেগ হলে যথার্থতার দিকে নজর দিন। মিস হওয়া মূল উদ্বেগ হলে রিকলের দিকে নজর দিন। দুটিই গুরুত্বপূর্ণ এবং শ্রেণিগুলো সমান হলে নির্ভুলতা ও F1 দুটোই তথ্যপূর্ণ হতে পারে। শ্রেণিগুলো খুব অসম হলে, যেমন স্প্যাম উদাহরণে, প্রধান সংখ্যা হিসেবে নির্ভুলতা ব্যবহার করবেন না।</p>
+      <p>যা-ই প্রতিবেদন করুন, তার পেছনের ম্যাট্রিক্স বা সংখ্যাগুলো দেখান। সংখ্যা ছাড়া একটি মেট্রিক যাচাই করা যায় না, এবং পাঠকের যে ভুলগুলো দেখা দরকার সেগুলো লুকিয়ে রাখতে পারে।</p>
+    </section>
+
+    <section class="article__end">
+      <h2>মূল কথা</h2>
+      <ul class="ruled">
+        <li>একটি শ্রেণি প্রাধান্য পেলে নির্ভুলতা উঁচু দেখাতে পারে। শুধু এর ওপর নির্ভর করবেন না।</li>
+        <li>যথার্থতা ভুল সতর্কতা মাপে; রিকল মিস মাপে।</li>
+        <li>F1-স্কোর যথার্থতা ও রিকলের ভারসাম্য রাখে, এবং যেকোনো একটি কম হলে এটিও কম হয়।</li>
+        <li>কনফিউশন ম্যাট্রিক্স প্রতিবেদন করুন, যাতে পাঠক সংখ্যাগুলো যাচাই করতে পারেন।</li>
+      </ul>
+    </section>
+
+    <section class="article__refs" aria-labelledby="refs-bn">
+      <h2 id="refs-bn">তথ্যসূত্র</h2>
+      <ol class="article__refs-list">
+        <li id="ref-bn-1">Powers, D. M. W. (2011). Evaluation: From precision, recall and F-measure to ROC, informedness, markedness and correlation. <em>Journal of Machine Learning Technologies</em>, 2(1), 37 to 63.</li>
+        <li id="ref-bn-2">van Rijsbergen, C. J. (1979). <em>Information Retrieval</em> (2nd ed.). Butterworths.</li>
+      </ol>
+      <p class="muted" style="font-size:.9rem">উদ্ধৃতি দেওয়ার আগে পৃষ্ঠার তথ্য মূল প্রকাশনার সঙ্গে মিলিয়ে নিন।</p>
+    </section>
+    </div>
   </article>
 </Base>
