@@ -36,17 +36,17 @@ export function TeamGrid({ heading, members }: { heading: string; members: TeamI
   return (
     <section className="bg-[var(--off)] py-16 sm:py-20" aria-labelledby="team-heading">
       <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">Mentors</p>
+        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><span className="h-px w-8 bg-[var(--gold)]" aria-hidden="true" />Mentors</p>
         <h2 id="team-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">{heading}</h2>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {members.map((m) => (
             <li key={m.slug} className="group">
               {m.photo_path ? (
-                <img src={m.photo_path} alt={`Portrait of ${m.name}`} width="300" height="300" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+                <img src={m.photo_path} alt={`Portrait of ${m.name}`} width="300" height="300" loading="lazy" className="aspect-square w-full rounded-2xl object-cover shadow-[0_8px_24px_-12px_rgba(14,27,51,.25)] transition duration-300 group-hover:-translate-y-1" />
               ) : (
-                <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-[var(--gold-soft)] font-serif text-4xl text-[var(--navy)]" aria-hidden="true">{m.name.charAt(0)}</div>
+                <div className="flex aspect-square w-full items-center justify-center rounded-2xl bg-[var(--gold-soft)] shadow-[0_8px_24px_-12px_rgba(14,27,51,.2)] font-serif text-4xl text-[var(--navy)]" aria-hidden="true">{m.name.charAt(0)}</div>
               )}
-              <a href={`/team/${m.slug}`} className="mt-4 block font-semibold text-[var(--navy)] no-underline group-hover:underline">{m.name}</a>
+              <a href={`/team/${m.slug}`} className="mt-5 block font-serif text-lg font-semibold text-[var(--navy)] no-underline group-hover:underline">{m.name}</a>
               <p className="m-0 text-sm text-[var(--muted)]">{m.position}</p>
             </li>
           ))}
@@ -60,12 +60,12 @@ export function FaqList({ items }: { items: [string, string][] }) {
   return (
     <section className="bg-[var(--paper)] py-16 sm:py-20" aria-labelledby="faq-heading">
       <div className="mx-auto w-[min(860px,100%-2.5rem)]">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">FAQ</p>
+        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><span className="h-px w-8 bg-[var(--gold)]" aria-hidden="true" />FAQ</p>
         <h2 id="faq-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">Questions</h2>
         <div className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
           {items.map(([q, a]) => (
             <details key={q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-[var(--navy)]">{q}<span className="ml-4 text-[var(--gold)] transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <summary className="flex cursor-pointer list-none items-center justify-between py-1 font-serif text-lg font-semibold text-[var(--navy)]">{q}<span className="ml-4 text-[var(--gold)] transition group-open:rotate-45" aria-hidden="true">+</span></summary>
               <p className="mt-3 text-[var(--muted)]">{a}</p>
             </details>
           ))}
