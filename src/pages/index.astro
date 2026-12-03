@@ -4,6 +4,7 @@ import ProgramCard from '../components/ProgramCard.astro';
 import ResearchAreas from '../components/react/ResearchAreas.tsx';
 import { Hero, Stages, ClosingCta } from '../components/react/HomeSections.tsx';
 import { ProgramsGrid, TeamGrid, FaqList } from '../components/react/HomeMore.tsx';
+import { ServicesGrid, WorkflowTimeline } from '../components/react/ServicesWorkflow.tsx';
 import { ReviewsSection, ResourcesSection } from '../components/react/ReviewsResources.tsx';
 import { getPrograms, getTeam, getPublicTestimonials, getSettings } from '../lib/site';
 import { text } from '../lib/content';
@@ -40,13 +41,27 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 <Base title="Easy Research | Research Mentorship in Bangladesh and Online" description="Research mentorship, manuscript development, methodology guidance, AI engineering internship and prompt engineering courses from Easy Research, based in Barishal, Bangladesh." jsonLd={jsonLdFaq}>
   <Hero eyebrow={text(settings, 'home.eyebrow')} title={text(settings, 'home.title')} lead={text(settings, 'home.lead')} />
 
-  <section class="section" aria-labelledby="areas-heading">
-    <div class="container--narrow">
-      <span class="eyebrow">Research areas</span>
-      <h2 id="areas-heading">Where we help</h2>
-      <ResearchAreas areas={areas.map(([title, description]) => ({ title, description }))} />
-    </div>
-  </section>
+  <ServicesGrid services={[
+    { title: 'Research idea development', body: 'Turning a broad interest into one question you can answer, with a short literature check and a feasible scope.', value: 'A research question you can defend in one sentence.', href: '/research-mentorship', cta: 'Explore research mentorship' },
+    { title: 'Thesis mentorship', body: 'Guidance from topic selection and proposal through methodology, analysis, writing and defence preparation.', value: 'A single, fixed-scope project with agreed milestones.', href: '/programs/thesis-mentorship', cta: 'View full thesis mentorship' },
+    { title: 'Thesis writing mentorship', body: 'Focused feedback on thesis structure, chapters, academic language, referencing and formatting.', value: 'Clear, consistent chapters written by you, with expert feedback.', href: '/programs/thesis-writing-mentorship', cta: 'View thesis writing mentorship' },
+    { title: 'Manuscript review', body: 'Feedback on structure, clarity, method description and citations before you submit.', value: 'A tighter manuscript and clearer method section.', href: '/research-mentorship', cta: 'Explore research mentorship' },
+    { title: 'Publication planning', body: 'Choosing venues that fit your work, and saying clearly why each one suits it.', value: 'A realistic target list, not a promise of acceptance.', href: '/research-mentorship', cta: 'Explore research mentorship' },
+    { title: 'AI engineering and prompt engineering', body: 'Hands-on programmes in applied machine learning and structured prompt design for language models.', value: 'Practical projects and documented workflows.', href: '/courses', cta: 'View courses' },
+  ]} />
+
+  <WorkflowTimeline stages={[
+    { title: 'Discovery and question', mentor: 'Helps you narrow a broad topic and check feasibility.', you: 'Propose a topic and a first research question.' },
+    { title: 'Problem and literature', mentor: 'Guides how to find and organise the key sources.', you: 'Read, summarise and map what is already known.' },
+    { title: 'Research question', mentor: 'Reviews the question for clarity and scope.', you: 'Write the final question and objectives.' },
+    { title: 'Methodology design', mentor: 'Reviews the design, sampling and controls.', you: 'Design and document the method.' },
+    { title: 'Data collection', mentor: 'Advises on data handling and ethics checks.', you: 'Collect and record the data.' },
+    { title: 'Implementation', mentor: 'Reviews progress against milestones.', you: 'Carry out the work.' },
+    { title: 'Evaluation', mentor: 'Checks that results are interpreted fairly.', you: 'Analyse the results and document them.' },
+    { title: 'Manuscript development', mentor: 'Gives chapter-by-chapter feedback.', you: 'Write the manuscript in your own words.' },
+    { title: 'Revision', mentor: 'Reviews revisions and citations.', you: 'Revise and reference the work.' },
+    { title: 'Submission preparation', mentor: 'Checks the final package against venue rules.', you: 'Submit the manuscript yourself.' },
+  ]} />
 
   <ProgramsGrid heading="Programs with fixed fees" intro="Fees, schedules and inclusions are shown before you enroll." programs={orderedPrograms.map((p) => ({ slug: p.slug, name: p.name, category: p.category, summary: p.summary, duration: p.duration, schedule: p.schedule, price_bdt: p.price_bdt }))} />
 
