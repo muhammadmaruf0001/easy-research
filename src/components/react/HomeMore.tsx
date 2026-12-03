@@ -10,7 +10,7 @@ export function ProgramsGrid({ heading, intro, programs }: { heading: string; in
   return (
     <section className="bg-[var(--paper)] py-16 sm:py-20" aria-labelledby="programs-heading">
       <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
-        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><span className="h-px w-8 bg-[var(--gold)]" aria-hidden="true" />Programs</p>
+        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">Programs</p>
         <h2 id="programs-heading" className="font-serif text-3xl font-semibold tracking-[-.01em] text-[var(--navy)] sm:text-4xl">{heading}</h2>
         <p className="mt-3 max-w-2xl text-[var(--muted)]">{intro}</p>
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -36,7 +36,7 @@ export function TeamGrid({ heading, members }: { heading: string; members: TeamI
   return (
     <section className="bg-[var(--off)] py-16 sm:py-20" aria-labelledby="team-heading">
       <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
-        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><span className="h-px w-8 bg-[var(--gold)]" aria-hidden="true" />Mentors</p>
+        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">Mentors</p>
         <h2 id="team-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">{heading}</h2>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {members.map((m) => (
@@ -60,7 +60,7 @@ export function FaqList({ items }: { items: [string, string][] }) {
   return (
     <section className="bg-[var(--paper)] py-16 sm:py-20" aria-labelledby="faq-heading">
       <div className="mx-auto w-[min(860px,100%-2.5rem)]">
-        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><span className="h-px w-8 bg-[var(--gold)]" aria-hidden="true" />FAQ</p>
+        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">FAQ</p>
         <h2 id="faq-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">Questions</h2>
         <div className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
           {items.map(([q, a]) => (
