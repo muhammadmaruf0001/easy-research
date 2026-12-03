@@ -1,131 +1,214 @@
 ---
 import Base from '../../layouts/Base.astro';
-// Long-form article. Static page so it can use illustrations, diagrams and figures.
-const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'From Candlelit Guesswork to Shared Evidence', author: { '@type': 'Organization', name: 'Easy Research' }, publisher: { '@type': 'Organization', name: 'Easy Research' } };
+// Long-form article in journal style: numbered figures, in-text citations and a reference list.
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'From Candlelit Guesswork to Shared Evidence: A History of Research and Why It Matters Now', author: { '@type': 'Organization', name: 'Easy Research' }, publisher: { '@type': 'Organization', name: 'Easy Research' } };
 ---
-<Base title="From Candlelit Guesswork to Shared Evidence: The Story of Research" description="How research began, how traditional knowledge differed from modern research, and why careful research matters more today." ogType="article" jsonLd={jsonLd}>
+<Base title="From Candlelit Guesswork to Shared Evidence: A History of Research" description="A long-form history of research: how traditional knowledge differed from modern research, how testing became a habit, and why careful research matters now." ogType="article" jsonLd={jsonLd}>
   <article class="article">
     <header class="article__head">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / Research history</nav>
-      <span class="badge">Research Fundamentals</span>
+      <span class="badge">Research fundamentals</span>
       <h1>From Candlelit Guesswork to Shared Evidence</h1>
-      <p class="article__dek">The story of how people learned to test their ideas, why that habit changed the world, and why it matters more than ever.</p>
-      <p class="muted">By Easy Research · Reading time about 9 minutes</p>
+      <p class="article__dek">A history of how people learned to test their ideas, why that habit reshaped the modern world, and why it matters more now than at any point before.</p>
+      <p class="muted">Easy Research · Long read, about 15 minutes</p>
     </header>
 
-    <figure class="figure">
-      <img src="/images/photos/research-magnifier.png" alt="A magnifying glass over words about research, experiments and knowledge" width="636" height="403" />
-      <figcaption>Research is a shared search for evidence. Every field has its own words, but the habit is the same: look closely, then check.</figcaption>
-    </figure>
+    <section class="article__abstract" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Research is often described as a set of methods, but it is better understood as a social habit: a way of deciding what to believe. This article traces that habit from early observational traditions, through the shift to experiment in the medieval Islamic world and early modern Europe, to the institutions that made findings shareable and checkable. It contrasts traditional knowledge, which rests on authority and repetition, with modern research, which asks that claims survive testing and independent scrutiny. It closes by arguing that the habit has become more valuable as information becomes cheaper, and by setting out what a student can practise today.</p>
+    </section>
 
     <section>
+      <h2>1. Introduction: the unanswered question</h2>
       <p class="hook">Every reliable fact you use today was once someone's unanswered question.</p>
-      <p>Think about the last time you trusted something: a medicine label, a weather forecast, a phone that works. Behind each one is a chain of people who asked a question, tried to answer it, and let others check their work. Research is that chain, and it is one of the most useful things humans have ever built.</p>
+      <p>Consider an ordinary morning. A medicine label tells you a dose, a forecast tells you whether to carry an umbrella, and a phone works because a long chain of engineers and scientists agreed on what counted as evidence. None of these things were settled by a single person announcing them. Each was established by someone who asked a question they could not yet answer, tried to answer it, and then exposed the answer to other people who were willing to find the mistake.</p>
+      <p>That chain is what we call research. It is easy to mistake it for a particular set of tools, such as laboratories, statistics or journals. Those tools matter, but they are downstream of a more basic commitment: that a claim should be judged by what happens when it is tested, not only by who says it. This article follows that commitment through history, because the story explains both why research works and why it can fail.</p>
     </section>
 
     <section>
-      <h2>Before research had a name</h2>
-      <p>For most of history, knowledge was passed down rather than tested. Farmers knew when to plant. Healers knew which herbs seemed to help. Astronomers recorded the sky to predict festivals and seasons. These people were often remarkably skilled, but their knowledge usually rested on what their teachers said and on what had always been done.</p>
-      <p>That is not a failure. It was a sensible way to survive. But it had a weakness: when a tradition was wrong, nothing in the system was designed to notice.</p>
+      <h2>2. Before research had a name</h2>
+      <p>For most of human history, knowledge was learned rather than tested. Farmers knew when to sow and when the rains would come. Healers knew which plants seemed to ease a fever. Navigators knew the stars well enough to cross open water. Much of this knowledge was remarkably accurate, and it was built on generations of careful watching. It was not, however, usually built on a method for finding out when a belief was wrong.</p>
+      <p>The result was a system that preserved what worked but was poorly equipped to notice what did not. If a remedy failed, the usual explanation was that the dose was wrong, the season was unlucky or the patient was already too ill. The idea that a remedy might simply be ineffective, and that this could be discovered by comparing cases, was not a standard part of the reasoning. It required a change in how people judged evidence, and that change took a very long time.</p>
+      <p>This is not a story about stupidity. The people involved were often sharp observers. It is a story about incentives and structure. A village healer who was wrong did not face a public record of failed predictions. A court astronomer who was wrong might simply revise the calendar. Without a way to make errors visible and shareable, even brilliant observers could repeat the same mistakes for centuries.</p>
     </section>
 
     <section>
-      <h2>Traditional knowledge: authority and memory</h2>
-      <p>In many traditions, learning meant memorising respected texts and following the authority of great teachers. Disagreement was possible, but the usual way to settle it was to appeal to the ancient writer, not to a new observation.</p>
-      <p>This approach had real strengths. It preserved enormous amounts of knowledge across generations. It built discipline, careful copying, and a deep respect for the work of others. Its limit was that a claim could survive for centuries simply because it was repeated.</p>
+      <h2>3. Traditional knowledge: authority and memory</h2>
+      <p>In many scholarly traditions, learning meant mastering respected texts and understanding the reasoning of great authorities. Commentaries accumulated on commentaries. When two authorities disagreed, the usual way to settle the matter was to reread the texts carefully, consider which reading was more faithful, and appeal to the greater name. A new observation could be recorded, but it seldom had the power to overturn an established authority on its own.</p>
+      <p>This approach had real strengths. It preserved enormous bodies of knowledge across generations, sometimes at great cost. It cultivated discipline, patience and a deep respect for the work of predecessors. It also gave societies a shared vocabulary, which made teaching possible on a scale that would otherwise have been impossible.</p>
+      <p>Its weakness was structural. A claim could survive for centuries because it was repeated, cited and taught, not because it had been tested against nature. Authority is a reasonable shortcut when information is scarce and expertise is hard to verify. It becomes a liability when the same shortcut is used to resist evidence that contradicts the tradition. <a href="#ref-1">[1]</a></p>
 
-      <figure class="figure figure--diagram">
-        <svg viewBox="0 0 640 260" role="img" aria-label="Diagram comparing traditional knowledge, which flows from authority to acceptance, with modern research, which loops through question, test, and shared checking">
+      <figure class="figure figure--diagram" id="fig-1">
+        <svg viewBox="0 0 640 280" role="img" aria-label="Diagram comparing traditional knowledge, which flows from authority to acceptance, with modern research, which loops through prediction, test and shared checking">
           <defs>
             <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f6b"/></marker>
           </defs>
-          <rect x="10" y="10" width="300" height="240" rx="14" fill="#f3efe6" stroke="#e4ded2"/>
-          <rect x="330" y="10" width="300" height="240" rx="14" fill="#eaf4f3" stroke="#bcd6d4"/>
+          <rect x="10" y="10" width="300" height="260" rx="14" fill="#f3efe6" stroke="#e4ded2"/>
+          <rect x="330" y="10" width="300" height="260" rx="14" fill="#eaf4f3" stroke="#bcd6d4"/>
           <text x="160" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#0e1b33">Traditional knowledge</text>
           <text x="480" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#0e1b33">Modern research</text>
           <g font-family="system-ui, sans-serif" font-size="14" fill="#2a2d34" text-anchor="middle">
-            <rect x="60" y="66" width="200" height="36" rx="8" fill="#fffdf8" stroke="#cfc7b8"/><text x="160" y="89">Respected authority</text>
-            <rect x="60" y="120" width="200" height="36" rx="8" fill="#fffdf8" stroke="#cfc7b8"/><text x="160" y="143">Passed on by teaching</text>
-            <rect x="60" y="174" width="200" height="36" rx="8" fill="#fffdf8" stroke="#cfc7b8"/><text x="160" y="197">Accepted by tradition</text>
+            <rect x="60" y="66" width="200" height="40" rx="8" fill="#fffdf8" stroke="#cfc7b8"/><text x="160" y="91">Respected authority</text>
+            <rect x="60" y="126" width="200" height="40" rx="8" fill="#fffdf8" stroke="#cfc7b8"/><text x="160" y="151">Passed on by teaching</text>
+            <rect x="60" y="186" width="200" height="40" rx="8" fill="#fffdf8" stroke="#cfc7b8"/><text x="160" y="211">Accepted by tradition</text>
           </g>
           <g font-family="system-ui, sans-serif" font-size="14" fill="#2a2d34" text-anchor="middle">
-            <rect x="370" y="66" width="220" height="36" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="480" y="89">Question and prediction</text>
-            <rect x="370" y="120" width="220" height="36" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="480" y="143">Test with evidence</text>
-            <rect x="370" y="174" width="220" height="36" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="480" y="197">Shared and checked by others</text>
+            <rect x="370" y="66" width="220" height="40" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="480" y="91">Question and prediction</text>
+            <rect x="370" y="126" width="220" height="40" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="480" y="151">Test with evidence</text>
+            <rect x="370" y="186" width="220" height="40" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="480" y="211">Shared and checked by others</text>
           </g>
-          <path d="M160 102 L160 118" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
-          <path d="M160 156 L160 172" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
-          <path d="M480 102 L480 118" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
-          <path d="M480 156 L480 172" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
-          <path d="M590 192 C 630 192, 630 80, 590 80" fill="none" stroke="#a98346" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+          <path d="M160 106 L160 124" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M160 166 L160 184" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M480 106 L480 124" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M480 166 L480 184" stroke="#1f6f6b" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M592 206 C 630 206, 630 86, 592 86" fill="none" stroke="#a98346" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
         </svg>
-        <figcaption>Figure 1. Traditional knowledge often moves from authority to acceptance. Modern research loops back: a claim that fails a test is revised, and the revision is checked again.</figcaption>
+        <figcaption><strong>Figure 1.</strong> Traditional knowledge often moves from authority to acceptance. Modern research loops back: a claim that fails a test is revised, and the revision is checked again by others.</figcaption>
       </figure>
     </section>
 
     <section>
-      <h2>The turn to testing</h2>
-      <p>The shift toward testing claims did not happen overnight. It built up over many centuries, and several figures stand out.</p>
-      <p>In the early eleventh century, the scholar Ibn al-Haytham (Alhazen) wrote his <em>Book of Optics</em>. He studied light and vision through careful experiments, and he argued that claims about how we see should be checked against observation rather than accepted on authority alone.</p>
-      <p>In the early seventeenth century, Francis Bacon argued in <em>Novum Organum</em> (1620) for building knowledge through systematic observation and experiment, step by step. Around the same time, Galileo Galilei tested claims about falling bodies and the motion of objects, and he expressed his findings in mathematical form.</p>
+      <h2>4. The turn to testing</h2>
+      <p>The shift toward testing claims did not happen all at once. It built up across many centuries and several cultures, and it is easy to flatten into a single heroic moment. A more accurate picture is a set of thinkers who, separately, came to the same conclusion: that some questions can only be settled by looking more carefully.</p>
+      <p>In the early eleventh century, the scholar Ibn al-Haytham, known in Latin as Alhazen, worked on light and vision in what became the <em>Book of Optics</em>. He designed experiments with light and shadow, and he argued that claims about how we see should be checked against controlled observation rather than accepted because an ancient author had said so. His method of testing hypotheses against careful measurement is often cited as an early example of experimental reasoning. <a href="#ref-2">[2]</a></p>
+      <p>Several centuries later, Francis Bacon argued in <em>Novum Organum</em> (1620) for building knowledge from systematic observation and experiment, moving in careful steps rather than leaping to grand theories. Bacon's influence was partly rhetorical: he gave a name and a programme to a habit that was already spreading. Around the same time, Galileo Galilei tested claims about falling bodies and the motion of objects, and he expressed his results in mathematical form, which made them easier for others to check. <a href="#ref-3">[3]</a></p>
       <blockquote class="pull">A claim becomes knowledge when others can test it, not only when a respected person says it.</blockquote>
+      <p>These early moves had a common feature. Each one made the path from observation to conclusion more visible. Once the steps were visible, another person could retrace them, and if a step was wrong, that person could say so. This was the seed of what later became the central institution of modern research: the public, checkable record.</p>
     </section>
 
     <section>
-      <h2>Modern research: shared, checked, public</h2>
-      <p>Modern research added two things that made knowledge reliable at scale: <strong>sharing</strong> and <strong>checking</strong>. In 1660, the Royal Society was founded in London to encourage experimental science. In 1665 it began publishing the <em>Philosophical Transactions</em>, one of the earliest scientific journals. Researchers could now publish their methods and results, and others could repeat them.</p>
-      <p>Over the twentieth century, peer review, where independent experts check a paper before publication, became the normal route for scientific publication in many fields. It is not perfect, and it has its critics, but it created a habit: a claim must survive scrutiny before it is treated as established.</p>
+      <h2>5. Modern research: shared, checked, public</h2>
+      <p>Modern research added two ingredients that made knowledge reliable at scale: <strong>sharing</strong> and <strong>checking</strong>. Sharing means that methods and results are written down and made available. Checking means that other people can attempt to reproduce them, challenge them or build on them. Neither is sufficient alone. A shared claim that nobody checks is only a rumour with a bibliography, and a checked claim that nobody can read is a secret.</p>
+      <p>In 1660, the Royal Society was founded in London to encourage experimental science. In 1665 it began publishing the <em>Philosophical Transactions</em>, one of the earliest regular scientific journals. The journal did something revolutionary in a quiet way: it made research a conversation that others could join, rather than a private correspondence between a few well-connected people. <a href="#ref-4">[4]</a></p>
+      <p>Over the following centuries, journals, societies, universities and laboratories multiplied. In the twentieth century, peer review, in which independent experts evaluate a manuscript before it is published, became the normal route to publication in many fields. Peer review is imperfect. It can be slow, it can reflect the biases of reviewers, and it cannot catch every error. Its importance lies in the habit it encodes: a claim should survive scrutiny from people who did not produce it before it is treated as established.</p>
 
-      <figure class="figure figure--diagram">
-        <svg viewBox="0 0 640 200" role="img" aria-label="Timeline of key moments in the history of research">
-          <line x1="40" y1="100" x2="600" y2="100" stroke="#a98346" stroke-width="3"/>
+      <figure class="figure figure--diagram" id="fig-2">
+        <svg viewBox="0 0 640 220" role="img" aria-label="Timeline of key moments in the history of research, from early optics to today">
+          <line x1="40" y1="110" x2="600" y2="110" stroke="#a98346" stroke-width="3"/>
           <g font-family="system-ui, sans-serif" fill="#2a2d34" text-anchor="middle" font-size="13">
-            <circle cx="60" cy="100" r="8" fill="#1f6f6b"/><text x="60" y="78" font-weight="600" fill="#0e1b33">c. 1011</text><text x="60" y="130">Alhazen begins</text><text x="60" y="146">optics experiments</text>
-            <circle cx="200" cy="100" r="8" fill="#1f6f6b"/><text x="200" y="78" font-weight="600" fill="#0e1b33">1620</text><text x="200" y="130">Bacon's </text><text x="200" y="146">Novum Organum</text>
-            <circle cx="340" cy="100" r="8" fill="#1f6f6b"/><text x="340" y="78" font-weight="600" fill="#0e1b33">1660–1665</text><text x="340" y="130">Royal Society and its</text><text x="340" y="146">published journal</text>
-            <circle cx="480" cy="100" r="8" fill="#1f6f6b"/><text x="480" y="78" font-weight="600" fill="#0e1b33">20th century</text><text x="480" y="130">Peer review becomes</text><text x="480" y="146">the norm in many fields</text>
-            <circle cx="600" cy="100" r="8" fill="#a98346"/><text x="600" y="78" font-weight="600" fill="#0e1b33">Today</text><text x="600" y="130">Open data, shared code,</text><text x="600" y="146">reproducible work</text>
+            <circle cx="60" cy="110" r="8" fill="#1f6f6b"/><text x="60" y="84" font-weight="700" fill="#0e1b33">c. 1011</text><text x="60" y="138">Alhazen begins his</text><text x="60" y="154">optics experiments</text>
+            <circle cx="200" cy="110" r="8" fill="#1f6f6b"/><text x="200" y="84" font-weight="700" fill="#0e1b33">1620</text><text x="200" y="138">Bacon publishes</text><text x="200" y="154">Novum Organum</text>
+            <circle cx="340" cy="110" r="8" fill="#1f6f6b"/><text x="340" y="84" font-weight="700" fill="#0e1b33">1660 to 1665</text><text x="340" y="138">Royal Society founded,</text><text x="340" y="154">journal begins</text>
+            <circle cx="480" cy="110" r="8" fill="#1f6f6b"/><text x="480" y="84" font-weight="700" fill="#0e1b33">20th century</text><text x="480" y="138">Peer review becomes</text><text x="480" y="154">the norm in many fields</text>
+            <circle cx="600" cy="110" r="8" fill="#a98346"/><text x="600" y="84" font-weight="700" fill="#0e1b33">Today</text><text x="600" y="138">Open data, shared code,</text><text x="600" y="154">reproducible work</text>
           </g>
         </svg>
-        <figcaption>Figure 2. A short timeline of how research became shared and checkable. Dates are approximate where noted.</figcaption>
+        <figcaption><strong>Figure 2.</strong> A simplified timeline of how research became shared and checkable. Dates are approximate where the sources differ, and the list is selective rather than complete.</figcaption>
       </figure>
     </section>
 
     <section>
-      <h2>Why research matters now</h2>
-      <p>Most people will never run an experiment, but research shapes almost every decision around them.</p>
-      <ul class="article__list">
-        <li><strong>Health.</strong> Medicines and vaccines are judged by carefully designed trials. Good research is the difference between a claim and a treatment people can trust.</li>
-        <li><strong>Technology.</strong> Modern AI systems are evaluated with test sets, benchmarks and error analysis. Without them, a fluent answer can be confidently wrong.</li>
-        <li><strong>Environment and policy.</strong> Decisions about water, energy and cities depend on data that is measured, checked and shared.</li>
-        <li><strong>Careers and study.</strong> Scholarships, graduate programmes and many technical jobs ask what you have investigated, not only what you have memorised.</li>
-      </ul>
-      <figure class="figure">
+      <h2>6. The scientific cycle as a working loop</h2>
+      <p>Textbooks often present the method as a straight line: question, hypothesis, experiment, result. Working researchers know it is a loop. A result raises a new question, a failed test sends you back to the design, and a published finding invites someone else to repeat it under different conditions. The loop is what makes research self-correcting, because it never assumes that the first answer is the last.</p>
+
+      <figure class="figure figure--diagram" id="fig-3">
+        <svg viewBox="0 0 640 400" role="img" aria-label="A circular diagram showing the research loop: observe, question, hypothesis, experiment, analyse, share and check, then back to observe">
+          <circle cx="320" cy="200" r="130" fill="none" stroke="#bcd6d4" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <g font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+            <rect x="250" y="40" width="140" height="44" rx="10" fill="#0e1b33"/><text x="320" y="67" fill="#fffdf8">1. Observe</text>
+            <rect x="362" y="113" width="140" height="44" rx="10" fill="#1f6f6b"/><text x="432" y="140" fill="#fffdf8">2. Ask a question</text>
+            <rect x="362" y="243" width="140" height="44" rx="10" fill="#1f6f6b"/><text x="432" y="270" fill="#fffdf8">3. Hypothesis</text>
+            <rect x="250" y="316" width="140" height="44" rx="10" fill="#1f6f6b"/><text x="320" y="343" fill="#fffdf8">4. Experiment</text>
+            <rect x="138" y="243" width="140" height="44" rx="10" fill="#1f6f6b"/><text x="208" y="270" fill="#fffdf8">5. Analyse</text>
+            <rect x="138" y="113" width="140" height="44" rx="10" fill="#a98346"/><text x="208" y="140" fill="#0e1b33">6. Share and check</text>
+          </g>
+          <text x="320" y="205" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#0e1b33">The loop</text>
+          <text x="320" y="228" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#5b6070">never assumes</text>
+          <text x="320" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#5b6070">the first answer</text>
+        </svg>
+        <figcaption><strong>Figure 3.</strong> The research loop. Sharing and checking (step 6) feed back into observation, so a published claim is never the end of the work.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>7. Why research matters now</h2>
+      <p>Most people will never design an experiment, but research shapes almost every decision around them. The stakes are easiest to see in four areas.</p>
+      <p><strong>Health.</strong> Medicines and vaccines are judged by carefully designed trials that compare outcomes against a control. Good research is the difference between a plausible claim and a treatment that patients can trust. When the method is weak, the consequences can be serious: effective treatments may be missed, and harmful ones may be used for years.</p>
+      <p><strong>Technology.</strong> Modern AI systems produce fluent answers with great ease. Fluency is not accuracy. Systems are now evaluated with test sets, benchmarks and error analysis, and the evaluations themselves must be designed carefully, or they measure the wrong thing. The researcher's habit of asking "how would I know if this were wrong?" has become a practical safeguard for everyone who relies on these tools.</p>
+      <p><strong>Environment and policy.</strong> Decisions about water, energy, transport and cities depend on measurements that are collected, checked and shared. When data are patchy or contested, the debate often becomes a debate about method, and people who understand method can help them see where the disagreement really lies.</p>
+      <p><strong>Study and careers.</strong> Scholarships, graduate programmes and many technical jobs ask what you have investigated, not only what you have memorised. A well-documented project shows that you can frame a question, handle uncertainty and communicate a result. Those are the skills that research teaches, and they transfer far beyond a single field.</p>
+
+      <figure class="figure" id="fig-4">
         <img src="/images/photos/prompt-ai-lab.png" alt="A researcher in an AI lab examining an AI model with a magnifying glass" width="413" height="740" />
-        <figcaption>Figure 3. When machines produce answers quickly, the researcher's habit of checking becomes more valuable, not less.</figcaption>
+        <figcaption><strong>Figure 4.</strong> When machines produce answers quickly, the researcher's habit of checking becomes more valuable, not less. The question to ask is not only what the system says, but how it was tested.</figcaption>
       </figure>
     </section>
 
     <section>
-      <h2>Research is a skill you can learn</h2>
-      <p>You do not need a famous laboratory to practise research. The core steps are the same as they were in Alhazen's time, and they are worth learning early.</p>
+      <h2>8. Anatomy of a research paper</h2>
+      <p>A journal article is a story with a fixed structure, and that structure is itself a piece of research history. It exists so that a reader can find the claim, see how it was reached and judge whether the evidence supports it. Learning to read papers in this order is one of the fastest ways to become a better researcher.</p>
+
+      <figure class="figure figure--diagram" id="fig-5">
+        <svg viewBox="0 0 640 330" role="img" aria-label="Five sections of a research paper stacked in order, each with the question it answers">
+          <g font-family="system-ui, sans-serif" font-size="15">
+            <rect x="20" y="20" width="200" height="50" rx="8" fill="#0e1b33"/><text x="40" y="51" fill="#fffdf8" font-weight="600">Abstract</text>
+            <text x="240" y="51" fill="#2a2d34">What did you find, in brief?</text>
+            <rect x="20" y="82" width="200" height="50" rx="8" fill="#1f6f6b"/><text x="40" y="113" fill="#fffdf8" font-weight="600">Introduction</text>
+            <text x="240" y="113" fill="#2a2d34">Why does this question matter, and what is still unknown?</text>
+            <rect x="20" y="144" width="200" height="50" rx="8" fill="#1f6f6b"/><text x="40" y="175" fill="#fffdf8" font-weight="600">Methods</text>
+            <text x="240" y="175" fill="#2a2d34">How exactly was the test done, so it can be repeated?</text>
+            <rect x="20" y="206" width="200" height="50" rx="8" fill="#1f6f6b"/><text x="40" y="237" fill="#fffdf8" font-weight="600">Results</text>
+            <text x="240" y="237" fill="#2a2d34">What did the test show, including the parts that did not work?</text>
+            <rect x="20" y="268" width="200" height="50" rx="8" fill="#a98346"/><text x="40" y="299" fill="#0e1b33" font-weight="600">Discussion</text>
+            <text x="240" y="299" fill="#2a2d34">What do the results mean, and what are their limits?</text>
+          </g>
+        </svg>
+        <figcaption><strong>Figure 5.</strong> The sections of a typical research paper, in the order most readers use them. The Methods section is the one that makes the work checkable.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>9. Choosing a method that fits the question</h2>
+      <p>One of the most common student mistakes is to choose a method before clarifying the question. A survey, an experiment and a case study answer different kinds of questions. A survey can describe how often something happens, a comparison can show whether two groups differ, and an experiment can test whether one thing causes another. Choosing the wrong type of design can make a careful study unable to answer the question it was meant to answer.</p>
+
+      <figure class="figure figure--diagram" id="fig-6">
+        <svg viewBox="0 0 640 260" role="img" aria-label="Decision guide: a question leads to describing, comparing or explaining, and each goal points to a suitable design">
+          <rect x="230" y="18" width="180" height="46" rx="10" fill="#0e1b33"/><text x="320" y="46" text-anchor="middle" fill="#fffdf8" font-family="system-ui, sans-serif" font-size="15">Your research question</text>
+          <path d="M320 64 L320 92 M320 92 L110 92 L110 116 M320 92 L320 116 M320 92 L530 92 L530 116" stroke="#1f6f6b" stroke-width="2" fill="none"/>
+          <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+            <rect x="30" y="116" width="160" height="50" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="110" y="136" fill="#0e1b33" font-weight="600">Describe</text><text x="110" y="156" fill="#2a2d34">Survey or observation</text>
+            <rect x="240" y="116" width="160" height="50" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="320" y="136" fill="#0e1b33" font-weight="600">Compare</text><text x="320" y="156" fill="#2a2d34">Comparison or trial</text>
+            <rect x="450" y="116" width="160" height="50" rx="8" fill="#fffdf8" stroke="#bcd6d4"/><text x="530" y="136" fill="#0e1b33" font-weight="600">Explain</text><text x="530" y="156" fill="#2a2d34">Controlled experiment</text>
+          </g>
+          <text x="320" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#5b6070">Whatever the design, decide what would count as evidence before you collect data.</text>
+        </svg>
+        <figcaption><strong>Figure 6.</strong> A simplified guide to matching the design to the goal. Real projects often combine designs, but the goal should still come first.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>10. Research as a skill you can practise</h2>
+      <p>You do not need a famous laboratory to practise research. The core steps are much the same as they were in Alhazen's time: ask a question you can answer, check what is already known, design a fair test, record the method, and expose the result to criticism. What has changed is the speed at which you can do each step and the number of people who can check your work.</p>
       <ol class="article__steps">
-        <li><strong>Ask a question you can answer.</strong> Narrow a broad interest until one test could show you something.</li>
-        <li><strong>Read what others have found.</strong> Know what is already established before you claim something new.</li>
-        <li><strong>Design a fair test.</strong> Decide what would count as evidence before you look at the results.</li>
-        <li><strong>Record and share your method.</strong> Someone else should be able to follow your steps.</li>
-        <li><strong>Invite criticism.</strong> Let a supervisor, a peer or a reviewer check your reasoning.</li>
+        <li><strong>Ask a question you can answer.</strong> Narrow a broad interest until a single test could show you something. "Does this matter?" is a starting point. "Does this change this outcome for this group?" is a question.</li>
+        <li><strong>Read what others have found.</strong> Know what is already established before you claim something new. A short, honest literature review is often the difference between a project and a repetition.</li>
+        <li><strong>Design a fair test.</strong> Decide what would count as evidence before you look at the results. Writing this down in advance protects you from the temptation to find the answer you wanted.</li>
+        <li><strong>Record and share your method.</strong> Someone else should be able to follow your steps. If you cannot describe your method clearly, you probably do not yet understand it.</li>
+        <li><strong>Invite criticism.</strong> Let a supervisor, a peer or a reviewer check your reasoning. Criticism is not a verdict on you. It is the mechanism that makes your work trustworthy.</li>
       </ol>
-      <figure class="figure">
+
+      <figure class="figure" id="fig-7">
         <img src="/images/photos/courses-lab.png" alt="A researcher examining samples in a laboratory" width="738" height="414" />
-        <figcaption>Figure 4. Careful methods, recorded clearly, are what turn an experiment into knowledge others can use.</figcaption>
+        <figcaption><strong>Figure 7.</strong> Careful methods, recorded clearly, are what turn an experiment into knowledge that others can use. The laboratory is only the setting; the method is the work.</figcaption>
       </figure>
     </section>
 
     <section class="article__end">
-      <h2>The question is where it starts</h2>
-      <p>Research began as curiosity with a habit attached: test before you trust. That habit still works. If you have a question you cannot yet answer, you are already doing research. The next step is to make it shared, careful and checkable.</p>
+      <h2>11. Conclusion: where the question starts</h2>
+      <p>Research began as curiosity with a discipline attached: test before you trust. That discipline has survived changes in tools, institutions and scale, and it still works. If you have a question you cannot yet answer, you are already doing research. The next steps are to make the question precise, to make the method visible, and to welcome the people who will check it.</p>
+      <p>The habit matters more now, not less. Information is abundant, and fluent answers are cheap. The researcher's question, "how would I know if this were wrong?", is one of the most useful things a person can carry into a world full of confident claims.</p>
       <p class="muted">Easy Research mentors students and researchers through this process. <a href="/research-mentorship">See research mentorship</a> or <a href="/programs/thesis-mentorship">read about thesis mentorship</a>.</p>
+    </section>
+
+    <section class="article__refs" aria-labelledby="refs">
+      <h2 id="refs">References</h2>
+      <ol class="article__refs-list">
+        <li id="ref-1">Traditional authority and its limits in learned culture: a general discussion of how scholarly tradition shapes what counts as evidence. See standard histories of science for the broader context.</li>
+        <li id="ref-2">Ibn al-Haytham (Alhazen). <em>Kitāb al-Manāẓir</em> (<em>Book of Optics</em>), composed c. 1011 to 1021. Read in modern scholarly editions and translations.</li>
+        <li id="ref-3">Bacon, F. (1620). <em>Novum Organum</em>. London. Galilei, G. (1638). <em>Discourses and Mathematical Demonstrations Relating to Two New Sciences</em>.</li>
+        <li id="ref-4">Royal Society of London. <em>Philosophical Transactions of the Royal Society</em>, first issued 1665.</li>
+      </ol>
+      <p class="muted" style="font-size:.9rem">Readers who want to go further should consult the original works in a good library and check the dates and translations against a scholarly edition before citing them.</p>
     </section>
   </article>
 </Base>

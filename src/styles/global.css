@@ -297,3 +297,9 @@ img[loading="lazy"].is-loaded { opacity: 1; animation: none; background: none; }
 .article__list li, .article__steps li { margin-bottom: var(--space-3); }
 .article__steps { padding-left: 1.4rem; }
 .article__end { border-top: 1px solid var(--line); padding-top: var(--space-8); }
+.article__abstract { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-6); }
+.article__abstract h2 { margin-top: 0; font-size: 1.3rem; }
+.article__refs { border-top: 1px solid var(--line); }
+.article__refs-list { padding-left: 1.4rem; }
+.article__refs-list li { margin-bottom: var(--space-3); font-size: .95rem; line-height: 1.6; }
+.article section[id], .article figure[id] { scroll-margin-top: 96px; }
