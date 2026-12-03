@@ -2,12 +2,14 @@
 
 export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
   return (
-    <section className="relative overflow-hidden border-b border-[var(--line)] bg-[var(--off)] pb-16 pt-12 sm:pt-20">
+    <section className="relative overflow-hidden border-b border-[var(--line)] bg-[linear-gradient(180deg,var(--paper)_0%,var(--off)_100%)] pb-20 pt-14 sm:pt-24">
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(31,111,107,.10),transparent_70%)]" aria-hidden="true" />
       <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
-        <div className="max-w-3xl">
-          <p className="mb-4 inline-flex rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-xs font-semibold uppercase tracking-[.12em] text-[var(--teal-ink)]">{eyebrow}</p>
-          <h1 className="font-serif text-4xl font-semibold leading-[1.1] text-[var(--navy)] sm:text-5xl">{title}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{lead}</p>
+        <div className="relative max-w-3xl">
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--paper)] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.12em] text-[var(--teal-ink)] shadow-sm"><span className="h-1.5 w-1.5 rounded-full bg-[var(--gold)]" aria-hidden="true" />{eyebrow}</p>
+          <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-[-.01em] text-[var(--navy)] sm:text-6xl">{title}</h1>
+          <span className="mt-7 block h-[3px] w-14 rounded-full bg-[var(--gold)]" aria-hidden="true" />
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--muted)] sm:text-xl">{lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/enroll" className="inline-flex min-h-12 items-center rounded-md bg-[var(--teal)] px-6 font-semibold !text-white no-underline shadow-sm hover:bg-[var(--teal-ink)]">Enroll now</a>
             <a href="/verify/" className="inline-flex min-h-12 items-center rounded-md border border-[var(--navy)] px-6 font-semibold !text-[var(--navy)] no-underline hover:bg-[var(--navy)] hover:!text-white">Verify a certificate</a>
