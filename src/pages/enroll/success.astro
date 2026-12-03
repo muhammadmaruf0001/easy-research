@@ -32,8 +32,8 @@ const money = (n: number) => 'BDT ' + n.toLocaleString('en-US');
             <>
               <p>{s.payment_instructions}</p>
               <ul class="checklist">
-                {hasBkash && <li>bKash number: <strong>{s.bkash_number}</strong> <button type="button" class="btn btn--ghost btn--sm" data-copy={s.bkash_number}>Copy</button></li>}
-                {hasNagad && <li>Nagad number: <strong>{s.nagad_number}</strong> <button type="button" class="btn btn--ghost btn--sm" data-copy={s.nagad_number}>Copy</button></li>}
+                {hasBkash && <li class="payment-method"><img src="/images/payments/bkash-logo.png" alt="bKash" width="28" height="28" /> bKash number: <strong>{s.bkash_number}</strong> <button type="button" class="btn btn--ghost btn--sm" data-copy={s.bkash_number}>Copy</button></li>}
+                {hasNagad && <li class="payment-method"><img src="/images/payments/nagad-logo.png" alt="Nagad" width="28" height="28" /> Nagad number: <strong>{s.nagad_number}</strong> <button type="button" class="btn btn--ghost btn--sm" data-copy={s.nagad_number}>Copy</button></li>}
               </ul>
             </>
           ) : (

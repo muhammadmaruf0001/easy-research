@@ -328,3 +328,5 @@ h2 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .6rem .75rem; text-align: left; vertical-align: top; }
 .article th { color: var(--navy); font-weight: 600; background: var(--paper); }
 .article h3 { font-size: 1.25rem; margin-top: var(--space-6); }
+.payment-method { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .75rem; }
+.payment-method img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
