@@ -38,7 +38,7 @@ export const POST: APIRoute = adminAction(async ({ form, admin, env, ip, params,
   if (decision === 'reject') {
     if (!note) return { back, error: 'Give a reason for rejecting this payment.' };
     await run(env, `UPDATE payments SET status = 'failed', admin_notes = ?, updated_at = datetime('now') WHERE id = ?`, [note, id]);
-    await run(env, `UPDATE enrollments SET payment_status = 'pending', updated_at = datetime('now') WHERE id = ?`, [p.enrollment_id]);
+    await run(env, `UPDATE enrollments SET payment_status = 'failed', updated_at = datetime('now') WHERE id = ?`, [p.enrollment_id]);
     await run(env, `INSERT INTO payment_events (payment_id, from_status, to_status, actor, note) VALUES (?,?, 'failed', ?, ?)`, [id, p.status, admin.email, note]);
     await audit(env, admin.email, 'payment.reject', 'payment', p.enrollment_ref, `${p.method} ${p.transaction_id}`, ip);
     return { back, notice: 'Payment rejected. The participant can submit a corrected claim.' };

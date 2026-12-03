@@ -39,7 +39,7 @@ const money = (n: number) => 'BDT ' + n.toLocaleString('en-US');
           ) : (
             <p class="alert alert--info">Payment numbers are being confirmed. Please <a href="/contact">contact us</a> with your enrollment ID to get payment instructions.</p>
           )}
-          <p class="muted">Your payment will show as <strong>Pending verification</strong> until an authorized administrator confirms it. Submitting a screenshot alone does not confirm payment.</p>
+          <p class="muted">Your payment will show as <strong>Pending</strong> until an authorized administrator confirms it. Submitting a screenshot alone does not confirm payment.</p>
           <div class="btn-row" style="margin-top:var(--space-6)">
             <a class="btn btn--primary" href={`/payment/status?ref=${row.enrollment_ref}`}>Submit or check payment</a>
             <a class="btn btn--ghost" href="/">Back to home</a>

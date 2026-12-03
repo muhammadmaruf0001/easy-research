@@ -36,7 +36,7 @@ const whoItems = whoList.map((en, i) => ({ en, bn: whoListBn[i] ?? '' }));
 const faqs: [string, string][] = [
   ['Do I need research experience to join?', 'No. Programs are built for people with an idea but no methodology yet, as well as experienced researchers with incomplete manuscripts.'],
   ['Does completing a program guarantee publication?', 'No. Submission readiness does not guarantee acceptance by any journal or conference, and we never promise it.'],
-  ['How do I pay?', 'Mobile banking payments through bKash or Nagad. Your payment stays "Pending verification" until an authorized administrator confirms it.'],
+  ['How do I pay?', 'Mobile banking payments through bKash or Nagad. Your payment stays "Pending" until an authorized administrator confirms it.'],
 ];
 const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---

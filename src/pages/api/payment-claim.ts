@@ -29,6 +29,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json(409, { ok: false, error: 'This enrollment is no longer active. Please contact us.' });
   }
   if (enrollment.payment_status === 'paid') return json(409, { ok: false, error: 'This enrollment is already marked as paid.' });
+  // Only one open claim at a time: a second claim while one is Pending would create a duplicate record.
+  const open = await first<{ id: number }>(env, "SELECT id FROM payments WHERE enrollment_id = ? AND status = 'awaiting_verification'", [enrollment.id]);
+  if (open) return json(409, { ok: false, error: 'A payment for this enrollment is already Pending. Please wait for our decision before submitting another.' });
 
   const numberKey = d.method === 'bkash' ? 'bkash_number' : 'nagad_number';
   if (!(await getSetting(env, numberKey))) {
@@ -47,5 +50,5 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
   await run(env, `UPDATE enrollments SET payment_status = 'awaiting_verification', updated_at = datetime('now') WHERE id = ?`, [enrollment.id]);
   await audit(env, 'applicant', 'payment.claim', 'enrollment', d.enrollmentRef, `method=${d.method}`, ip);
-  return json(201, { ok: true, message: 'Payment claim received. Status: Pending verification. Our team will confirm it after checking the transaction.' });
+  return json(201, { ok: true, message: 'Payment claim received. Status: Pending. Our team will confirm it after checking the transaction.' });
 };

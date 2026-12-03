@@ -3,6 +3,7 @@ import Admin from '../../../layouts/Admin.astro';
 import { first, all } from '../../../lib/db';
 import { can } from '../../../lib/auth';
 import { bdt } from '../../../lib/html';
+import { paymentLabel } from '../../../lib/payment-status';
 import { telLink, whatsappLink } from '../../../lib/phone';
 export const prerender = false;
 const env = Astro.locals.runtime.env;
@@ -50,12 +51,12 @@ const fields: [string, string | null | undefined][] = [
 
       <section class="card">
         <h2 style="font-size:1.3rem">Payments</h2>
-        <p>Current payment status: <strong>{e.payment_status.replace(/_/g, ' ')}</strong></p>
+        <p>Current payment status: <strong>{paymentLabel(e.payment_status)}</strong></p>
         {payments.length === 0 && <p class="muted">No payment claims yet.</p>}
         {payments.map((p) => (
           <div style="border-top:1px solid var(--line);padding-top:var(--space-4);margin-top:var(--space-4)">
             <p><strong>{p.method}</strong> · {bdt(p.amount_bdt)} · txn <code>{p.transaction_id}</code> · from {p.payer_phone_e164}</p>
-            <p class="muted" style="font-size:.9rem">Claimed {p.created_at.slice(0, 16)} · Status: <strong>{p.status.replace(/_/g, ' ')}</strong>{p.receipt_note ? ` · Note: ${p.receipt_note}` : ''}</p>
+            <p class="muted" style="font-size:.9rem">Claimed {p.created_at.slice(0, 16)} · Status: <strong>{paymentLabel(p.status)}</strong>{p.receipt_note ? ` · Note: ${p.receipt_note}` : ''}</p>
             {p.admin_notes && <p class="muted" style="font-size:.9rem">Admin: {p.admin_notes}</p>}
             {canPay && p.status !== 'paid' && p.status !== 'refunded' && (
               <form class="form" method="post" action={`/api/admin/payments/${p.id}/decision`} style="margin-top:var(--space-3)">

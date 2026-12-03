@@ -3,6 +3,7 @@ import Admin from '../../layouts/Admin.astro';
 import { first, all } from '../../lib/db';
 import { can } from '../../lib/auth';
 import { bdt } from '../../lib/html';
+import { paymentLabel } from '../../lib/payment-status';
 export const prerender = false;
 const env = Astro.locals.runtime.env;
 const admin = Astro.locals.admin!;
@@ -25,7 +26,7 @@ const recent = await all<any>(env, `SELECT e.id, e.enrollment_ref, e.full_name, 
   <div class="kpis">
     <div class="kpi"><strong>{kpis.enrollments}</strong><span>Total enrollments</span></div>
     <div class="kpi"><strong>{kpis.newThisWeek}</strong><span>New in the last 7 days</span></div>
-    <div class="kpi"><strong>{kpis.awaiting}</strong><span>Payments awaiting verification</span></div>
+    <div class="kpi"><strong>{kpis.awaiting}</strong><span>Pending payments</span></div>
     <div class="kpi"><strong>{kpis.verified}</strong><span>Verified payments</span></div>
     {can(admin.role, 'payments') && <div class="kpi"><strong>{bdt(kpis.revenue)}</strong><span>Revenue from verified payments</span></div>}
     <div class="kpi"><strong>{kpis.inquiries}</strong><span>New contact inquiries</span></div>
@@ -41,7 +42,7 @@ const recent = await all<any>(env, `SELECT e.id, e.enrollment_ref, e.full_name, 
       <h2 style="font-size:1.3rem">Latest enrollments</h2>
       {recent.length === 0 ? <p class="muted">No enrollments yet. They will appear here as soon as someone enrolls.</p> : (
         <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Program</th><th>Payment</th></tr></thead>
-          <tbody>{recent.map((r) => <tr><td><a href={`/admin/enrollments/${r.id}`}>{r.enrollment_ref}</a></td><td>{r.full_name}</td><td>{r.program}</td><td>{r.payment_status.replace(/_/g, ' ')}</td></tr>)}</tbody></table></div>
+          <tbody>{recent.map((r) => <tr><td><a href={`/admin/enrollments/${r.id}`}>{r.enrollment_ref}</a></td><td>{r.full_name}</td><td>{r.program}</td><td>{paymentLabel(r.payment_status)}</td></tr>)}</tbody></table></div>
       )}
     </section>
   </div>

@@ -1,6 +1,7 @@
 ---
 import Admin from '../../../layouts/Admin.astro';
 import { all } from '../../../lib/db';
+import { paymentLabel, paymentBadgeClass } from '../../../lib/payment-status';
 export const prerender = false;
 const env = Astro.locals.runtime.env;
 const q = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 100);
@@ -35,7 +36,7 @@ const statuses = ['received', 'under_review', 'approved', 'rejected', 'withdrawn
         <td>{r.full_name}<br /><span class="muted">{r.country}</span></td>
         <td>{r.program}</td>
         <td>{r.enrollment_status.replace(/_/g, ' ')}</td>
-        <td><span class={r.payment_status === 'paid' ? 'badge badge--ok' : r.payment_status === 'awaiting_verification' ? 'badge badge--warn' : 'badge'}>{r.payment_status.replace(/_/g, ' ')}</span></td>
+        <td><span class={paymentBadgeClass(r.payment_status)}>{paymentLabel(r.payment_status)}</span></td>
         <td><span class={r.sync_status === 'synced' ? 'badge badge--ok' : r.sync_status === 'failed' ? 'badge badge--bad' : 'badge'}>{r.sync_status}</span></td>
       </tr>
     ))}</tbody></table></div>)}

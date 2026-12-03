@@ -6,11 +6,8 @@ import { bdt } from '../../lib/html';
 export const prerender = false;
 const env = Astro.locals.runtime.env;
 const s = await getSettings(env);
-const statusLabel: Record<string, [string, string]> = {
-  pending: ['Pending', 'badge'], awaiting_verification: ['Pending verification', 'badge badge--warn'],
-  processing: ['Processing', 'badge'], paid: ['Paid (verified)', 'badge badge--ok'], failed: ['Failed', 'badge badge--bad'],
-  cancelled: ['Cancelled', 'badge badge--muted'], refunded: ['Refunded', 'badge badge--muted'],
-};
+import { paymentLabel, paymentBadgeClass } from '../../lib/payment-status';
+import { Bi } from '../../components/react/Bi.tsx';
 
 // The lookup uses POST so the email address never appears in a URL or in server logs.
 let notFound = false;
@@ -59,13 +56,13 @@ const canClaim = (method: 'bkash' | 'nagad') => (method === 'bkash' ? !!s.bkash_
             <dl class="dl">
               <dt>Enrollment ID</dt><dd>{row.enrollment_ref}</dd>
               <dt>Fee</dt><dd>{bdt(row.program_price_bdt)}</dd>
-              <dt>Payment status</dt><dd><span class={statusLabel[row.payment_status]?.[1] ?? 'badge'}>{statusLabel[row.payment_status]?.[0] ?? row.payment_status}</span></dd>
+              <dt>Payment status</dt><dd><span class={paymentBadgeClass(row.payment_status)}><Bi en={paymentLabel(row.payment_status)} /></span></dd>
               <dt>Enrollment status</dt><dd>{row.enrollment_status.replace('_', ' ')}</dd>
             </dl>
           </div>
           {payments.length > 0 && (
             <div class="table-wrap" style="margin-top:var(--space-4)"><table><thead><tr><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
-              <tbody>{payments.map((p) => <tr><td>{p.method}</td><td>{bdt(p.amount_bdt)}</td><td>{statusLabel[p.status]?.[0] ?? p.status}</td></tr>)}</tbody></table></div>
+              <tbody>{payments.map((p) => <tr><td>{p.method}</td><td>{bdt(p.amount_bdt)}</td><td><Bi en={paymentLabel(p.status)} /></td></tr>)}</tbody></table></div>
           )}
 
           {row.payment_status !== 'paid' && (
@@ -94,7 +91,7 @@ const canClaim = (method: 'bkash' | 'nagad') => (method === 'bkash' ? !!s.bkash_
                   <div class="field-error" data-error-for="enrollment_ref"></div>
                   <div class="field-error" data-error-for="method"></div>
                   <div><button class="btn btn--primary" type="submit">Submit payment claim</button></div>
-                  <p class="muted" style="font-size:.9rem">Your claim will show as Pending verification. Do not pay twice. Contact us if you have already paid and need help.</p>
+                  <p class="muted" style="font-size:.9rem">Your claim will show as Pending. Do not pay twice. Contact us if you have already paid and need help.</p>
                 </form>
               )}
             </section>

@@ -2,17 +2,19 @@
 import Admin from '../../../layouts/Admin.astro';
 import { all } from '../../../lib/db';
 import { bdt } from '../../../lib/html';
+import { paymentLabel, paymentBadgeClass } from '../../../lib/payment-status';
 export const prerender = false;
 const status = Astro.url.searchParams.get('status') ?? 'awaiting_verification';
 const rows = await all<any>(Astro.locals.runtime.env, `SELECT p.*, e.enrollment_ref, e.full_name FROM payments p JOIN enrollments e ON e.id = p.enrollment_id
   WHERE (? = 'all' OR p.status = ?) ORDER BY p.id DESC LIMIT 200`, [status, status]);
 const statuses = ['awaiting_verification', 'paid', 'failed', 'all'];
+const filterLabel: Record<string, string> = { awaiting_verification: 'Pending', paid: 'Verified', failed: 'Rejected', all: 'All' };
 ---
 <Admin title="Payments">
   <h1>Payment verification</h1>
-  <p class="muted">Payments submitted by bKash or Nagad are <strong>Pending verification</strong> until checked against the provider statement. A screenshot alone is never enough.</p>
+  <p class="muted">Payments submitted by bKash or Nagad are <strong>Pending</strong> until checked against the provider statement. A screenshot alone is never enough.</p>
   <form method="get" class="toolbar" action="/admin/payments">
-    <div><label for="status">Show</label><select id="status" name="status">{statuses.map((s) => <option value={s} selected={s === status}>{s.replace(/_/g, ' ')}</option>)}</select></div>
+    <div><label for="status">Show</label><select id="status" name="status">{statuses.map((s) => <option value={s} selected={s === status}>{filterLabel[s]}</option>)}</select></div>
     <button class="btn btn--secondary" type="submit">Filter</button>
   </form>
   {rows.length === 0 ? <div class="empty"><p><strong>Nothing to verify right now.</strong></p></div> : (
@@ -25,7 +27,7 @@ const statuses = ['awaiting_verification', 'paid', 'failed', 'all'];
         <td>{p.method}</td>
         <td>{bdt(p.amount_bdt)}</td>
         <td><code>{p.transaction_id}</code></td>
-        <td>{p.status.replace(/_/g, ' ')}</td>
+        <td><span class={paymentBadgeClass(p.status)}>{paymentLabel(p.status)}</span></td>
         <td><a class="btn btn--secondary btn--sm" href={`/admin/enrollments/${p.enrollment_id}`}>Review</a></td>
       </tr>
     ))}</tbody></table></div>)}
