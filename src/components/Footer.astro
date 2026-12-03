@@ -2,6 +2,7 @@
 import { telLink, whatsappLink } from '../lib/phone';
 import { esc } from '../lib/html';
 import { text } from '../lib/content';
+import { Bi } from './react/Bi.tsx';
 interface Props { settings: Record<string, string> }
 const { settings } = Astro.props;
 const year = new Date().getFullYear();
@@ -17,21 +18,21 @@ const phones = [
       <div>
         <img src="/images/site-logo.png" alt="Easy Research" width="200" height="36" style="margin-bottom: 1rem;" />
         <p>{text(settings, 'footer.tagline')}</p>
-        <p class="muted">{settings.location || 'Barishal Sadar, Barishal, Bangladesh'}. Virtual office: we do not operate a walk-in premises.</p>
+        <p class="muted">{settings.location || 'Barishal Sadar, Barishal, Bangladesh'}. <Bi en="Virtual office: we do not operate a walk-in premises." /></p>
       </div>
       <div>
-        <h3>Programs</h3>
+        <h3><Bi en="Programs" /></h3>
         <ul>
-          <li><a href="/programs/regular-research-mentorship">Regular Mentorship</a></li>
-          <li><a href="/programs/premium-research-mentorship">Premium Mentorship</a></li>
-          <li><a href="/programs/ai-engineering-internship">AI Engineering Internship</a></li>
-          <li><a href="/programs/prompt-engineering">Prompt Engineering</a></li>
-          <li><a href="/programs/thesis-mentorship">Full Thesis Mentorship</a></li>
-          <li><a href="/programs/thesis-writing-mentorship">Thesis Writing Mentorship</a></li>
+          <li><a href="/programs/regular-research-mentorship"><Bi en="Regular Mentorship" /></a></li>
+          <li><a href="/programs/premium-research-mentorship"><Bi en="Premium Mentorship" /></a></li>
+          <li><a href="/programs/ai-engineering-internship"><Bi en="AI Engineering Internship" /></a></li>
+          <li><a href="/programs/prompt-engineering"><Bi en="Prompt Engineering" /></a></li>
+          <li><a href="/programs/thesis-mentorship"><Bi en="Full Thesis Mentorship" /></a></li>
+          <li><a href="/programs/thesis-writing-mentorship"><Bi en="Thesis Writing Mentorship" /></a></li>
         </ul>
       </div>
       <div>
-        <h3>Contact</h3>
+        <h3><Bi en="Contact" /></h3>
         <ul>
           {settings.main_email && <li><a href={`mailto:${esc(settings.main_email)}`}>{settings.main_email}</a></li>}
           {phones.map((p) => (
@@ -40,16 +41,16 @@ const phones = [
         </ul>
       </div>
       <div>
-        <h3>Policies</h3>
+        <h3><Bi en="Policies" /></h3>
         <ul>
-          <li><a href="/faq">FAQ</a></li>
-          <li><a href="/privacy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms and Conditions</a></li>
-          <li><a href="/refund-policy">Refund Policy</a></li>
-          <li><a href="/research-ethics">Research Ethics Policy</a></li>
+          <li><a href="/faq"><Bi en="FAQ" /></a></li>
+          <li><a href="/privacy"><Bi en="Privacy Policy" /></a></li>
+          <li><a href="/terms"><Bi en="Terms and Conditions" /></a></li>
+          <li><a href="/refund-policy"><Bi en="Refund Policy" /></a></li>
+          <li><a href="/research-ethics"><Bi en="Research Ethics Policy" /></a></li>
         </ul>
       </div>
     </div>
-    <p class="legal">© {year} Easy Research. Enrollment does not guarantee publication, employment, or certification.</p>
+    <p class="legal">© {year} Easy Research. <Bi en="Enrollment does not guarantee publication, employment, or certification." /></p>
   </div>
 </footer>

@@ -1,5 +1,6 @@
 // React + Tailwind sections for the home page. Rendered on the server, so they send no JavaScript.
 
+import { Bi } from './Bi';
 export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
   return (
     <section className="relative overflow-hidden border-b border-[var(--line)] bg-[var(--off)] pb-24 pt-16 sm:pt-28">
@@ -9,10 +10,10 @@ export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string;
           <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-[-.01em] text-[var(--navy)] sm:text-5xl lg:text-6xl">{title}</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="/enroll" data-i18n="cta.enrollNow" className="inline-flex min-h-12 items-center rounded-md bg-[var(--teal)] px-6 font-semibold !text-white no-underline shadow-sm hover:bg-[var(--teal-ink)]">Enroll now</a>
-            <a href="/verify/" className="inline-flex min-h-12 items-center rounded-md border border-[var(--navy)] px-6 font-semibold !text-[var(--navy)] no-underline hover:bg-[var(--navy)] hover:!text-white"data-i18n="cta.verify">Verify a certificate</a>
+            <a href="/enroll" className="inline-flex min-h-12 items-center rounded-md bg-[var(--teal)] px-6 font-semibold !text-white no-underline shadow-sm hover:bg-[var(--teal-ink)]"><Bi en="Enroll now" /></a>
+            <a href="/verify/" className="inline-flex min-h-12 items-center rounded-md border border-[var(--navy)] px-6 font-semibold !text-[var(--navy)] no-underline hover:bg-[var(--navy)] hover:!text-white"><Bi en="Verify a certificate" /></a>
           </div>
-          <p className="mt-5 text-sm text-[var(--muted)]">Submission readiness does not guarantee acceptance by any journal or conference.</p>
+          <p className="mt-5 text-sm text-[var(--muted)]"><Bi en="Submission readiness does not guarantee acceptance by any journal or conference." /></p>
         </div>
       </div>
     </section>
@@ -54,12 +55,12 @@ export function Stages({ heading, stages, who }: { heading: string; stages: [str
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto w-[min(760px,100%-2.5rem)]">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">How the work runs</p>
-        <h2 className="mb-6 font-serif text-3xl font-semibold text-[var(--navy)]">{heading}</h2>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><Bi en="How the work runs" /></p>
+        <h2 className="mb-6 font-serif text-3xl font-semibold text-[var(--navy)]"><Bi en={heading} /></h2>
         {stages.map(([title, body], i) => (
           <div key={title} className={`flex border-t border-[var(--line)] py-8 ${i % 2 === 0 ? 'justify-start text-left' : 'justify-end text-right'}`}>
             <div className="max-w-xl">
-              <span className="inline-block rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#6b4f1d]">Stage {i + 1}</span>
+              <span className="inline-block rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#6b4f1d]"><Bi en="Stage" /> {i + 1}</span>
               <h3 className="mt-3 font-serif text-2xl font-semibold text-[var(--navy)]">{title}</h3>
               <p className="mt-2 text-[var(--muted)]">{body}</p>
             </div>
@@ -87,11 +88,11 @@ export function ClosingCta({ title, body }: { title: string; body: string }) {
   return (
     <section className="bg-[var(--navy)] py-16 text-[#e9e6df] sm:py-20">
       <div className="mx-auto w-[min(760px,100%-2.5rem)]">
-        <h2 className="font-serif text-3xl font-semibold text-white">{title}</h2>
-        <p className="mt-3">{body}</p>
+        <h2 className="font-serif text-3xl font-semibold text-white"><Bi en={title} /></h2>
+        <p className="mt-3"><Bi en={body} /></p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href="/courses" className="inline-flex min-h-11 items-center rounded-md bg-[var(--gold)] px-5 font-semibold !text-[var(--navy)] no-underline hover:bg-[#bf9857]">View programs</a>
-          <a href="/contact" className="inline-flex min-h-11 items-center rounded-md border border-white px-5 font-semibold !text-white no-underline">Ask a question</a>
+          <a href="/courses" className="inline-flex min-h-11 items-center rounded-md bg-[var(--gold)] px-5 font-semibold !text-[var(--navy)] no-underline hover:bg-[#bf9857]"><Bi en="View programs" /></a>
+          <a href="/contact" className="inline-flex min-h-11 items-center rounded-md border border-white px-5 font-semibold !text-white no-underline"><Bi en="Ask a question" /></a>
         </div>
       </div>
     </section>

@@ -8,6 +8,7 @@ import { ServicesGrid, WorkflowTimeline } from '../components/react/ServicesWork
 import { ReviewsSection, ResourcesSection } from '../components/react/ReviewsResources.tsx';
 import { getPrograms, getTeam, getPublicTestimonials, getSettings } from '../lib/site';
 import { text } from '../lib/content';
+import { Bi } from '../components/react/Bi.tsx';
 import { all } from '../lib/db';
 const env = Astro.locals.runtime.env;
 const settings = await getSettings(env);
@@ -71,13 +72,13 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
   <section class="section" aria-labelledby="not-heading">
     <div class="container--narrow">
-      <span class="eyebrow">Our limits</span>
-      <h2 id="not-heading">What we will not do</h2>
+      <span class="eyebrow"><Bi en="Our limits" /></span>
+      <h2 id="not-heading"><Bi en="What we will not do" /></h2>
       <ul class="ruled">
-        <li>Guarantee publication, acceptance or employment.</li>
-        <li>Write your manuscript, data or results for you.</li>
-        <li>Publish a review without the participant's consent and a verified enrollment.</li>
-        <li>Take card payments. Mobile banking payments are checked by an administrator.</li>
+        <li><Bi en="Guarantee publication, acceptance or employment." /></li>
+        <li><Bi en="Write your manuscript, data or results for you." /></li>
+        <li><Bi en="Publish a review without the participant's consent and a verified enrollment." /></li>
+        <li><Bi en="Take card payments. Mobile banking payments are checked by an administrator." /></li>
       </ul>
     </div>
   </section>
