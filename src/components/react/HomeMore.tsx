@@ -10,12 +10,12 @@ export function ProgramsGrid({ heading, intro, programs }: { heading: string; in
   return (
     <section className="bg-[var(--paper)] py-16 sm:py-20" aria-labelledby="programs-heading">
       <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">Programs</p>
-        <h2 id="programs-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">{heading}</h2>
+        <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><span className="h-px w-8 bg-[var(--gold)]" aria-hidden="true" />Programs</p>
+        <h2 id="programs-heading" className="font-serif text-3xl font-semibold tracking-[-.01em] text-[var(--navy)] sm:text-4xl">{heading}</h2>
         <p className="mt-3 max-w-2xl text-[var(--muted)]">{intro}</p>
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {programs.map((p) => (
-            <article key={p.slug} className="flex flex-col rounded-xl border border-[var(--line)] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <article key={p.slug} className="group flex flex-col rounded-2xl border border-[var(--line)] border-t-[3px] border-t-[var(--teal)] bg-white p-7 shadow-[0_1px_2px_rgba(14,27,51,.04),0_8px_24px_-12px_rgba(14,27,51,.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(14,27,51,.25)]">
               <span className="inline-flex w-fit rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#6b4f1d]">{categoryLabel(p.category)}</span>
               <h3 className="mt-4 font-serif text-xl font-semibold text-[var(--navy)]">
                 <a href={`/programs/${p.slug}`} className="!text-[var(--navy)] no-underline">{p.name}</a>
