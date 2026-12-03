@@ -1,20 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
+// Existing answers are kept as published. New answers only restate facts already on the site, or point to a policy page.
 const groups = [
   { title: 'Enrollment', items: [
     ['Who can enroll?', 'Students and researchers at any level, including people without prior research experience. Enrollment is open to international applicants.'],
     ['How do I enroll?', 'Choose a program, complete the enrollment form, and keep your enrollment ID. Then submit your payment for verification.'],
     ['Can I see the fee before I submit?', 'Yes. The exact fee, schedule, and duration are shown on the form before you submit.'],
   ]},
-  { title: 'Payments', items: [
+  { title: 'Programs and pricing', items: [
+    ['Which program is right for me?', 'Research mentorship suits people who are developing an idea or a manuscript. Thesis mentorship suits one thesis project, and the thesis writing package suits students who need help with writing and structure. The AI engineering and prompt engineering courses cover applied skills. Each program page lists its fee, duration and schedule.'],
+    ['Are fees fixed?', 'Yes. Program fees are shown before you submit, and they do not change after you enroll.'],
+  ]},
+  { title: 'Thesis mentorship', items: [
+    ['What is the difference between the two thesis packages?', 'Full Thesis Mentorship is BDT 9,500 per project and covers the whole project, from topic selection and proposal to defence preparation. Thesis Writing Mentorship is BDT 3,000 per project and focuses on structure, chapter feedback, referencing and formatting. It does not include research implementation or experiment supervision.'],
+    ['Will you write my thesis?', 'No. Mentorship gives feedback and guidance. The research, data and writing are your own work.'],
+    ['Does a thesis package guarantee approval or a grade?', 'No. Approval, grades and publication depend on your university and the quality of the research.'],
+  ]},
+  { title: 'Research mentorship', items: [
+    ['What does research mentorship include?', 'Guidance on problem framing, methodology, experiment design and manuscript preparation, with milestones agreed with you.'],
+    ['What is my responsibility as a participant?', 'You carry out the research, collect and analyse your data, and write the manuscript. Your mentor guides and reviews your work.'],
+  ]},
+  { title: 'AI engineering', items: [
+    ['Does the AI Engineering Internship pay a salary?', 'No. It is an unpaid educational internship. Participants will not receive any salary, stipend, or monetary compensation.'],
+    ['Is there a guaranteed job?', 'No. Career guidance and CV and portfolio improvement are included, but we do not guarantee employment.'],
+  ]},
+  { title: 'Certificates', items: [
+    ['How do I verify a certificate?', 'Open the verification page and enter the certificate code. The page shows whether the certificate is valid.'],
+  ]},
+  { title: 'Payment', items: [
     ['How can I pay?', 'Through bKash or Nagad using the payment numbers shown on your confirmation page. Visa and Mastercard are not available yet.'],
     ['When is my payment confirmed?', 'Your claim shows as "Pending verification" until an authorized administrator checks the transaction and confirms it. A screenshot alone does not confirm payment.'],
     ['Are there extra charges?', 'External mobile banking charges may apply according to your provider\'s terms. We do not promise that all transactions are free.'],
   ]},
-  { title: 'Outcomes', items: [
+  { title: 'Refunds', items: [
+    ['How do refunds work?', 'Refund conditions are set out in our Refund Policy. Please read it before you enroll.'],
+  ]},
+  { title: 'Research ethics', items: [
+    ['What should I read on research ethics?', 'Read our Research Ethics Policy before you start a project. It sets out the standards we expect from participants.'],
+  ]},
+  { title: 'Publication expectations', items: [
     ['Does a program guarantee publication?', 'No. Submission readiness does not guarantee acceptance, and we never promise it.'],
-    ['Does the AI Engineering Internship pay a salary?', 'No. It is an unpaid educational internship. Participants will not receive any salary, stipend, or monetary compensation.'],
-    ['Is there a guaranteed job?', 'No. Career guidance and CV and portfolio improvement are included, but we do not guarantee employment.'],
+    ['What does submission readiness mean?', 'It means your manuscript meets the structure and clarity expectations agreed with your mentor. It does not guarantee acceptance by any journal or conference.'],
   ]},
   { title: 'Your data', items: [
     ['Who can see my application?', 'Only the founder and authorized administrators. We never publish private CVs, phone numbers, manuscripts, or enrollment details.'],
@@ -23,15 +49,15 @@ const groups = [
 ];
 const all = groups.flatMap((g) => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })));
 ---
-<Base title="Frequently Asked Questions" description="Answers about enrollment, payments through bKash and Nagad, outcomes, and how Easy Research handles your data." jsonLd={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all }}>
+<Base title="Frequently Asked Questions" description="Answers about enrollment, programs and pricing, thesis packages, payments through bKash and Nagad, certificates, refunds and how Easy Research handles your data." jsonLd={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all }}>
   <section class="hero">
     <div class="container--narrow">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / FAQ</nav>
       <span class="eyebrow">FAQ</span>
       <h1>Frequently asked questions</h1>
       {groups.map((g) => (
-        <section style="margin-top:var(--space-10)">
-          <h2 style="font-size:1.5rem">{g.title}</h2>
+        <section style="margin-top:var(--space-10)" aria-labelledby={`faq-${g.title.replace(/\s+/g, '-').toLowerCase()}`}>
+          <h2 id={`faq-${g.title.replace(/\s+/g, '-').toLowerCase()}`} style="font-size:1.5rem">{g.title}</h2>
           <div class="ruled">{g.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
         </section>
       ))}
