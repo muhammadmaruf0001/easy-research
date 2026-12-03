@@ -24,9 +24,7 @@ const posts = await all<any>(Astro.locals.runtime.env, `SELECT slug, title, cate
         <li><span class="badge"><Bi en="Literature review" /></span><h3 style="font-size:1.3rem;margin:.6rem 0 .3rem"><a href="/blog/literature-review-without-overwhelm">How to Conduct a Literature Review Without Getting Overwhelmed</a></h3><p class="muted" style="margin:0">A five-step method for searching, screening, extracting and writing a review by theme. About 10 minutes.</p></li>
         <li><span class="badge"><Bi en="Machine learning" /></span><h3 style="font-size:1.3rem;margin:.6rem 0 .3rem"><a href="/blog/accuracy-precision-recall-f1">Understanding Accuracy, Precision, Recall, and F1-Score</a></h3><p class="muted" style="margin:0">Why accuracy can mislead, what each measure tells you, and a worked example you can check by hand. About 10 minutes.</p></li>
       </ul>
-      {posts.length === 0 ? (
-        <div class="empty" style="margin-top:var(--space-8)"><p><strong><Bi en="No articles published yet." /></strong></p><p class="muted" style="margin:0 auto">We publish fewer, carefully reviewed articles rather than high volumes of generic content.</p></div>
-      ) : (
+      {posts.length > 0 && (
         <ul class="ruled" style="margin-top:var(--space-8)">
           {posts.map((p) => <li><span class="badge">{p.category}</span><h2 style="font-size:1.4rem;margin:.6rem 0 .3rem"><a href={`/blog/${p.slug}`}>{p.title}</a></h2><p class="muted" style="margin:0">{p.meta_description}</p></li>)}
         </ul>
