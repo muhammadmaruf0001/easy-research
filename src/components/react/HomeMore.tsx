@@ -1,0 +1,77 @@
+// React + Tailwind home sections: programs, team and questions. Server-rendered, no client JavaScript needed.
+
+export interface ProgramItem { slug: string; name: string; category: string; summary: string; duration: string; schedule: string; price_bdt: number }
+export interface TeamItem { slug: string; name: string; position: string; photo_path: string | null }
+
+const categoryLabel = (c: string) => (c === 'mentorship' ? 'Mentorship' : c === 'internship' ? 'Internship (unpaid)' : 'Course');
+const money = (n: number) => `BDT ${n.toLocaleString('en-US')}`;
+
+export function ProgramsGrid({ heading, intro, programs }: { heading: string; intro: string; programs: ProgramItem[] }) {
+  return (
+    <section className="bg-[var(--paper)] py-16 sm:py-20" aria-labelledby="programs-heading">
+      <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">Programs</p>
+        <h2 id="programs-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">{heading}</h2>
+        <p className="mt-3 max-w-2xl text-[var(--muted)]">{intro}</p>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {programs.map((p) => (
+            <article key={p.slug} className="flex flex-col rounded-xl border border-[var(--line)] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <span className="inline-flex w-fit rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#6b4f1d]">{categoryLabel(p.category)}</span>
+              <h3 className="mt-4 font-serif text-xl font-semibold text-[var(--navy)]">
+                <a href={`/programs/${p.slug}`} className="!text-[var(--navy)] no-underline">{p.name}</a>
+              </h3>
+              <p className="mt-2 flex-1 text-sm text-[var(--muted)]">{p.summary.length > 170 ? `${p.summary.slice(0, 167).trimEnd()}…` : p.summary}</p>
+              <p className="mt-4 text-sm"><span className="font-semibold text-[var(--navy)]">{p.duration}</span> · {p.schedule}</p>
+              <p className="mt-3 font-serif text-2xl text-[var(--navy)]">{money(p.price_bdt)}</p>
+              <a href={`/programs/${p.slug}`} className="mt-5 inline-flex min-h-11 w-fit items-center rounded-md border border-[var(--navy)] px-4 text-sm font-semibold !text-[var(--navy)] no-underline hover:bg-[var(--navy)] hover:!text-white">View program</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TeamGrid({ heading, members }: { heading: string; members: TeamItem[] }) {
+  return (
+    <section className="bg-[var(--off)] py-16 sm:py-20" aria-labelledby="team-heading">
+      <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">Mentors</p>
+        <h2 id="team-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">{heading}</h2>
+        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {members.map((m) => (
+            <li key={m.slug} className="group">
+              {m.photo_path ? (
+                <img src={m.photo_path} alt={`Portrait of ${m.name}`} width="300" height="300" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+              ) : (
+                <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-[var(--gold-soft)] font-serif text-4xl text-[var(--navy)]" aria-hidden="true">{m.name.charAt(0)}</div>
+              )}
+              <a href={`/team/${m.slug}`} className="mt-4 block font-semibold text-[var(--navy)] no-underline group-hover:underline">{m.name}</a>
+              <p className="m-0 text-sm text-[var(--muted)]">{m.position}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function FaqList({ items }: { items: [string, string][] }) {
+  return (
+    <section className="bg-[var(--paper)] py-16 sm:py-20" aria-labelledby="faq-heading">
+      <div className="mx-auto w-[min(860px,100%-2.5rem)]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]">FAQ</p>
+        <h2 id="faq-heading" className="font-serif text-3xl font-semibold text-[var(--navy)] sm:text-4xl">Questions</h2>
+        <div className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+          {items.map(([q, a]) => (
+            <details key={q} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-[var(--navy)]">{q}<span className="ml-4 text-[var(--gold)] transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+              <p className="mt-3 text-[var(--muted)]">{a}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-6"><a href="/faq">All questions</a></p>
+      </div>
+    </section>
+  );
+}

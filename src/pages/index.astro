@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProgramCard from '../components/ProgramCard.astro';
 import ResearchAreas from '../components/react/ResearchAreas.tsx';
 import { Hero, Stages, ClosingCta, ThesisFeature } from '../components/react/HomeSections.tsx';
+import { ProgramsGrid, TeamGrid, FaqList } from '../components/react/HomeMore.tsx';
 import { getPrograms, getTeam, getPublicTestimonials, getSettings } from '../lib/site';
 import { text } from '../lib/content';
 import { all } from '../lib/db';
@@ -27,7 +28,7 @@ const stages: [string, string][] = [
   [text(settings, 'home.stage3_title'), text(settings, 'home.stage3_body')],
 ];
 const whoList = text(settings, 'home.who_list').split('\n').map((s) => s.trim()).filter(Boolean);
-const faqs = [
+const faqs: [string, string][] = [
   ['Do I need research experience to join?', 'No. Programs are built for people with an idea but no methodology yet, as well as experienced researchers with incomplete manuscripts.'],
   ['Does completing a program guarantee publication?', 'No. Submission readiness does not guarantee acceptance by any journal or conference, and we never promise it.'],
   ['How do I pay?', 'Mobile banking payments through bKash or Nagad. Your payment stays "Pending verification" until an authorized administrator confirms it.'],
@@ -47,37 +48,11 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <section class="section section--paper" aria-labelledby="programs-heading">
-    <div class="container">
-      <span class="eyebrow">Programs</span>
-      <h2 id="programs-heading">Four programs, fixed fees</h2>
-      <p class="lead">Fees, schedules and inclusions are shown before you enroll.</p>
-      {programs.length === 0 ? (
-        <div class="empty"><p>Programs are being published. Please check back shortly.</p></div>
-      ) : (
-        <div class="grid grid--2" style="margin-top:var(--space-8)">
-          {programs.map((p) => <ProgramCard program={p} />)}
-        </div>
-      )}
-    </div>
-  </section>
+  <ProgramsGrid heading="Four programs, fixed fees" intro="Fees, schedules and inclusions are shown before you enroll." programs={programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category, summary: p.summary, duration: p.duration, schedule: p.schedule, price_bdt: p.price_bdt }))} />
 
   <Stages heading="From question to manuscript" stages={stages} who={{ title: text(settings, 'home.who_title'), items: whoList }} />
 
-  <section class="section section--paper" aria-labelledby="team-heading">
-    <div class="container">
-      <span class="eyebrow">Mentors</span>
-      <h2 id="team-heading">The team</h2>
-      <ul class="team-grid">
-        {team.map((m, i) => (
-          <li style={`--i:${i}`}>
-            {m.photo_path && <img src={m.photo_path} alt={`Portrait of ${m.name}`} width="300" height="300" loading="lazy" />}
-            <div><a href={`/team/${m.slug}`}><strong>{m.name}</strong></a><br /><span class="muted">{m.position}</span></div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <TeamGrid heading="The team" members={team.map((m) => ({ slug: m.slug, name: m.name, position: m.position, photo_path: m.photo_path }))} />
 
   <section class="section" aria-labelledby="not-heading">
     <div class="container--narrow">
@@ -122,16 +97,7 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <section class="section section--paper" aria-labelledby="faq-heading">
-    <div class="container--narrow">
-      <span class="eyebrow">FAQ</span>
-      <h2 id="faq-heading">Questions</h2>
-      <div class="ruled">
-        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-      </div>
-      <p style="margin-top:var(--space-4)"><a href="/faq">All questions</a></p>
-    </div>
-  </section>
+  <FaqList items={faqs} />
 
   <ClosingCta title="Read the program details first." body="Each program page shows the fee, duration, schedule and what is included. Enroll when you are ready, or ask a question first." />
 </Base>

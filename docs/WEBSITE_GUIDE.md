@@ -48,3 +48,12 @@ Push to `main` on GitHub. Cloudflare Pages builds and deploys automatically. Che
 - `src/components/react/ResearchAreas.tsx`: research-areas list.
 - `src/components/Footer.astro`, `src/components/Header.astro`: site-wide navigation and footer.
 - `src/lib/content.ts`: the list of editable website text, and its default wording.
+
+## Free photos
+Use only images whose licence allows commercial use. Check the licence on each image page before downloading.
+- Unsplash (unsplash.com): free to use; attribution is appreciated but not required.
+- Pexels (pexels.com): free to use; attribution is appreciated but not required.
+- Wikimedia Commons (commons.wikimedia.org): check each file's licence. Many need attribution.
+Keep a note of the photographer and source for each image you use.
+
+To add a photo to the home page hero, save it as `public/images/photos/hero-research.jpg` and ask for the hero to be switched to it. Until then, the illustration is shown.
