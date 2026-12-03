@@ -2,18 +2,26 @@
 
 export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
   return (
-    <section className="relative overflow-hidden border-b border-[var(--line)] bg-[var(--paper)] pb-24 pt-16 sm:pt-28">
+    <section className="relative overflow-hidden border-b border-[var(--line)] bg-[var(--off)] pb-16 pt-12 sm:pt-20">
       <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
-        <div className="relative max-w-3xl">
-          <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.16em] text-[var(--teal-ink)]">{eyebrow}</p>
-          <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-[-.01em] text-[var(--navy)] sm:text-6xl">{title}</h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[var(--muted)] sm:text-xl">{lead}</p>
+        <div className="max-w-3xl">
+          <p className="mb-4 inline-flex rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-xs font-semibold uppercase tracking-[.12em] text-[var(--teal-ink)]">{eyebrow}</p>
+          <h1 className="font-serif text-4xl font-semibold leading-[1.1] text-[var(--navy)] sm:text-5xl">{title}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/enroll" className="inline-flex min-h-12 items-center rounded-md bg-[var(--teal)] px-6 font-semibold !text-white no-underline shadow-sm hover:bg-[var(--teal-ink)]">Enroll now</a>
             <a href="/verify/" className="inline-flex min-h-12 items-center rounded-md border border-[var(--navy)] px-6 font-semibold !text-[var(--navy)] no-underline hover:bg-[var(--navy)] hover:!text-white">Verify a certificate</a>
           </div>
           <p className="mt-5 text-sm text-[var(--muted)]">Submission readiness does not guarantee acceptance by any journal or conference.</p>
         </div>
+      </div>
+      <div className="mx-auto mt-14 grid w-[min(1180px,100%-2.5rem)] gap-4 sm:grid-cols-3">
+        {[['4 programs', 'with fixed, published fees'], ['Mobile banking', 'bKash and Nagad, verified by an admin'], ['Verifiable', 'every certificate has a public check page']].map(([k, v]) => (
+          <div key={k} className="rounded-lg border border-[var(--line)] bg-[var(--paper)] p-5 shadow-sm">
+            <p className="m-0 font-serif text-2xl font-semibold text-[var(--navy)]">{k}</p>
+            <p className="m-0 mt-1 text-sm text-[var(--muted)]">{v}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
