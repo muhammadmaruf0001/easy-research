@@ -280,3 +280,20 @@ img[loading="lazy"].is-loaded { opacity: 1; animation: none; background: none; }
 .hero .lead { max-width: 60ch; }
 .hero .breadcrumbs { margin-bottom: var(--space-6); }
 .hero .eyebrow { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; background: var(--paper); margin-bottom: var(--space-4); }
+
+/* ---- Article (research history) ---- */
+.article { width: min(760px, 100% - 2.5rem); margin: 0 auto; padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.article__head h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.2rem); margin-top: var(--space-4); }
+.article__dek { font-size: 1.2rem; color: var(--muted); max-width: 60ch; }
+.article section { margin-top: var(--space-12); }
+.article h2 { margin-top: var(--space-6); }
+.article p, .article li { font-size: 1.07rem; line-height: 1.75; max-width: none; }
+.hook { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.35; color: var(--navy); border-left: 3px solid var(--gold); padding-left: var(--space-4); }
+.pull { font-family: var(--font-serif); font-size: 1.3rem; color: var(--navy); border-left: 3px solid var(--teal); margin: var(--space-6) 0; padding: var(--space-2) 0 var(--space-2) var(--space-4); max-width: none; }
+.figure { margin: var(--space-8) 0; }
+.figure img { width: 100%; height: auto; border-radius: var(--radius); }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption { font-size: .9rem; color: var(--muted); margin-top: var(--space-3); max-width: none; }
+.article__list li, .article__steps li { margin-bottom: var(--space-3); }
+.article__steps { padding-left: 1.4rem; }
+.article__end { border-top: 1px solid var(--line); padding-top: var(--space-8); }

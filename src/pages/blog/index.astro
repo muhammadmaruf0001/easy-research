@@ -12,6 +12,11 @@ const posts = await all<any>(Astro.locals.runtime.env, `SELECT slug, title, cate
       <span class="eyebrow">Blog</span>
       <h1>Notes on doing research well</h1>
       <p class="lead">Categories: {categories.join(' · ')}.</p>
+      <a href="/blog/research-history" class="featured" style="display:block;margin-top:var(--space-8);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-6);background:var(--paper);text-decoration:none">
+        <span class="badge">Featured article</span>
+        <h2 style="font-size:1.6rem;margin:.6rem 0 .3rem">From Candlelit Guesswork to Shared Evidence</h2>
+        <p class="muted" style="margin:0">How research began, how traditional knowledge differed from modern research, and why careful research matters more today.</p>
+      </a>
       {posts.length === 0 ? (
         <div class="empty" style="margin-top:var(--space-8)"><p><strong>No articles published yet.</strong></p><p class="muted" style="margin:0 auto">We publish fewer, carefully reviewed articles rather than high volumes of generic content.</p></div>
       ) : (
