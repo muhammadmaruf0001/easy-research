@@ -12,6 +12,9 @@ export const POST: APIRoute = adminAction(async ({ form, admin, env, ip }) => {
     const raw = String(form.get(field.key) ?? '').replace(/\r\n/g, '\n').trim().slice(0, 600);
     await run(env, `INSERT INTO site_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
                     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`, [`text.${field.key}`, raw]);
+    const raw_bn = String(form.get(`${field.key}__bn`) ?? '').replace(/\r\n/g, '\n').trim().slice(0, 600);
+    await run(env, `INSERT INTO site_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
+                    ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = datetime('now')`, [`text.${field.key}.bn`, raw_bn]);
     changed.push(field.key);
   }
   await audit(env, admin.email, 'text.update', 'site_settings', null, changed.join(','), ip);

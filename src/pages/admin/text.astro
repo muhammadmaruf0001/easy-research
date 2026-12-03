@@ -1,7 +1,7 @@
 ---
 import Admin from '../../layouts/Admin.astro';
 import { all } from '../../lib/db';
-import { TEXT_FIELDS, text } from '../../lib/content';
+import { TEXT_FIELDS, text, textBn } from '../../lib/content';
 export const prerender = false;
 const rows = await all<{ key: string; value: string }>(Astro.locals.runtime.env, "SELECT key, value FROM site_settings WHERE key LIKE 'text.%'");
 const saved = Object.fromEntries(rows.map((r) => [r.key, r.value]));
@@ -23,6 +23,12 @@ const pages = [...new Set(TEXT_FIELDS.map((f) => f.page))];
               <textarea id={f.key} name={f.key} maxlength="600" rows="3">{saved[`text.${f.key}`] ?? text({}, f.key)}</textarea>
             ) : (
               <input id={f.key} name={f.key} type="text" maxlength="600" value={saved[`text.${f.key}`] ?? text({}, f.key)} />
+            )}
+            <label for={`${f.key}__bn`}>{f.label} (Bangla)</label>
+            {f.multiline ? (
+              <textarea id={`${f.key}__bn`} name={`${f.key}__bn`} maxlength="600" rows="3">{saved[`text.${f.key}.bn`] ?? textBn({}, f.key)}</textarea>
+            ) : (
+              <input id={`${f.key}__bn`} name={`${f.key}__bn`} type="text" maxlength="600" value={saved[`text.${f.key}.bn`] ?? textBn({}, f.key)} />
             )}
           </div>
         ))}

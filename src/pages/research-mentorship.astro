@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { Bi } from '../components/react/Bi.tsx';
 import { getPrograms, getSettings } from '../lib/site';
-import { text } from '../lib/content';
+import { text, textBn } from '../lib/content';
 import { bdt } from '../lib/html';
 const settings = await getSettings(Astro.locals.runtime.env);
 const programs = (await getPrograms(Astro.locals.runtime.env)).filter((p) => p.category === 'mentorship');
@@ -13,9 +13,9 @@ const premium = programs.find((p) => p.slug === 'premium-research-mentorship');
   <section class="hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/"><Bi en="Home" /></a> / <Bi en="Research Mentorship" /></nav>
-      <span class="eyebrow">{text(settings, 'mentorship.eyebrow')}</span>
-      <h1>{text(settings, 'mentorship.title')}</h1>
-      <p class="lead">{text(settings, 'mentorship.lead')}</p>
+      <span class="eyebrow"><Bi en={text(settings, 'mentorship.eyebrow')} bn={textBn(settings, 'mentorship.eyebrow')} /></span>
+      <h1><Bi en={text(settings, 'mentorship.title')} bn={textBn(settings, 'mentorship.title')} /></h1>
+      <p class="lead"><Bi en={text(settings, 'mentorship.lead')} bn={textBn(settings, 'mentorship.lead')} /></p>
     </div>
   </section>
   <section class="section section--paper">

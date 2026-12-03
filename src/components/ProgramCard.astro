@@ -1,14 +1,15 @@
 ---
 import { bdt } from '../lib/html';
 import type { Program } from '../lib/site';
+import { Bi } from './react/Bi.tsx';
 interface Props { program: Program; ctaLabel?: string }
 const { program, ctaLabel = 'View program' } = Astro.props;
 const ctaHref = `/programs/${program.slug}`;
 ---
 <article class="program-row">
   <span class="badge">{program.category === 'mentorship' ? 'Mentorship' : program.category === 'internship' ? 'Internship (unpaid)' : 'Course'}</span>
-  <h3><a href={ctaHref} style="color:inherit;text-decoration:none">{program.name}</a></h3>
-  <p class="muted">{program.summary.length > 170 ? program.summary.slice(0, 167).trimEnd() + '…' : program.summary}</p>
+  <h3><a href={ctaHref} style="color:inherit;text-decoration:none"><Bi en={program.name} bn={program.name_bn} /></a></h3>
+  <p class="muted"><Bi en={program.summary.length > 170 ? program.summary.slice(0, 167).trimEnd() + '…' : program.summary} bn={program.summary_bn} /></p>
   <p><strong>{program.duration}</strong> · {program.schedule}</p>
   <p class="price" style="font-size:1.5rem">{bdt(program.price_bdt)}</p>
   <a class="btn btn--secondary btn--sm" href={ctaHref}>{ctaLabel}</a>

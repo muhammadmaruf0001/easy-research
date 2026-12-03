@@ -1,8 +1,9 @@
 // Renders English and Bangla side by side; CSS shows only the one matching html[lang].
-import { bn } from '../../lib/bn';
+// Bangla comes from the `bn` prop when given (database content), otherwise from the static dictionary.
+import { bn as dictionary } from '../../lib/bn';
 
-export function Bi({ en }: { en: string }) {
-  const text = bn[en];
+export function Bi({ en, bn }: { en: string; bn?: string | null }) {
+  const text = bn || dictionary[en];
   if (!text) return <>{en}</>;
   return (
     <>

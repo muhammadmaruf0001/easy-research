@@ -7,7 +7,7 @@ import { ProgramsGrid, TeamGrid, FaqList } from '../components/react/HomeMore.ts
 import { ServicesGrid, WorkflowTimeline } from '../components/react/ServicesWorkflow.tsx';
 import { ReviewsSection, ResourcesSection } from '../components/react/ReviewsResources.tsx';
 import { getPrograms, getTeam, getPublicTestimonials, getSettings } from '../lib/site';
-import { text } from '../lib/content';
+import { text, textBn } from '../lib/content';
 import { Bi } from '../components/react/Bi.tsx';
 import { all } from '../lib/db';
 const env = Astro.locals.runtime.env;
@@ -26,12 +26,13 @@ const areas = [
   ['AI engineering', 'Hands-on skills for applied machine learning projects.'],
   ['Prompt engineering', 'Writing, testing and documenting prompts for language model workflows.'],
 ];
-const stages: [string, string][] = [
-  [text(settings, 'home.stage1_title'), text(settings, 'home.stage1_body')],
-  [text(settings, 'home.stage2_title'), text(settings, 'home.stage2_body')],
-  [text(settings, 'home.stage3_title'), text(settings, 'home.stage3_body')],
-];
+const stages = [1, 2, 3].map((n) => ({
+  title: text(settings, `home.stage${n}_title`), body: text(settings, `home.stage${n}_body`),
+  titleBn: textBn(settings, `home.stage${n}_title`), bodyBn: textBn(settings, `home.stage${n}_body`),
+}));
 const whoList = text(settings, 'home.who_list').split('\n').map((s) => s.trim()).filter(Boolean);
+const whoListBn = textBn(settings, 'home.who_list').split('\n').map((s) => s.trim()).filter(Boolean);
+const whoItems = whoList.map((en, i) => ({ en, bn: whoListBn[i] ?? '' }));
 const faqs: [string, string][] = [
   ['Do I need research experience to join?', 'No. Programs are built for people with an idea but no methodology yet, as well as experienced researchers with incomplete manuscripts.'],
   ['Does completing a program guarantee publication?', 'No. Submission readiness does not guarantee acceptance by any journal or conference, and we never promise it.'],
@@ -40,7 +41,7 @@ const faqs: [string, string][] = [
 const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
 <Base title="Easy Research | Research Mentorship in Bangladesh and Online" description="Research mentorship, manuscript development, methodology guidance, AI engineering internship and prompt engineering courses from Easy Research, based in Barishal, Bangladesh." jsonLd={jsonLdFaq}>
-  <Hero eyebrow={text(settings, 'home.eyebrow')} title={text(settings, 'home.title')} lead={text(settings, 'home.lead')} />
+  <Hero eyebrow={text(settings, 'home.eyebrow')} title={text(settings, 'home.title')} lead={text(settings, 'home.lead')} eyebrowBn={textBn(settings, 'home.eyebrow')} titleBn={textBn(settings, 'home.title')} leadBn={textBn(settings, 'home.lead')} />
 
   <ServicesGrid services={[
     { title: 'Research idea development', body: 'Turning a broad interest into one question you can answer, with a short literature check and a feasible scope.', value: 'A research question you can defend in one sentence.', href: '/research-mentorship', cta: 'Explore research mentorship' },
@@ -64,9 +65,9 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     { title: 'Submission preparation', mentor: 'Checks the final package against venue rules.', you: 'Submit the manuscript yourself.' },
   ]} />
 
-  <ProgramsGrid heading="Programs with fixed fees" intro="Fees, schedules and inclusions are shown before you enroll." programs={orderedPrograms.map((p) => ({ slug: p.slug, name: p.name, category: p.category, summary: p.summary, duration: p.duration, schedule: p.schedule, price_bdt: p.price_bdt }))} />
+  <ProgramsGrid heading="Programs with fixed fees" intro="Fees, schedules and inclusions are shown before you enroll." programs={orderedPrograms.map((p) => ({ slug: p.slug, name: p.name, name_bn: p.name_bn, summary_bn: p.summary_bn, category: p.category, summary: p.summary, duration: p.duration, schedule: p.schedule, price_bdt: p.price_bdt }))} />
 
-  <Stages heading="From question to manuscript" stages={stages} who={{ title: text(settings, 'home.who_title'), items: whoList }} />
+  <Stages heading="From question to manuscript" stages={stages} who={{ title: text(settings, 'home.who_title'), titleBn: textBn(settings, 'home.who_title'), items: whoItems }} />
 
   <TeamGrid heading="The team" members={team.map((m) => ({ slug: m.slug, name: m.name, position: m.position, photo_path: m.photo_path }))} />
 

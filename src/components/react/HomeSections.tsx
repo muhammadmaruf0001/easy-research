@@ -1,14 +1,14 @@
 // React + Tailwind sections for the home page. Rendered on the server, so they send no JavaScript.
 
 import { Bi } from './Bi';
-export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+export function Hero({ eyebrow, title, lead, eyebrowBn, titleBn, leadBn }: { eyebrow: string; title: string; lead: string; eyebrowBn?: string; titleBn?: string; leadBn?: string }) {
   return (
     <section className="relative overflow-hidden border-b border-[var(--line)] bg-[var(--off)] pb-24 pt-16 sm:pt-28">
       <div className="mx-auto w-[min(1180px,100%-2.5rem)]">
         <div className="max-w-3xl">
-          <p className="mb-4 inline-flex rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-xs font-semibold uppercase tracking-[.12em] text-[var(--teal-ink)]">{eyebrow}</p>
-          <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-[-.01em] text-[var(--navy)] sm:text-5xl lg:text-6xl">{title}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{lead}</p>
+          <p className="mb-4 inline-flex rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-xs font-semibold uppercase tracking-[.12em] text-[var(--teal-ink)]"><Bi en={eyebrow} bn={eyebrowBn} /></p>
+          <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-[-.01em] text-[var(--navy)] sm:text-5xl lg:text-6xl"><Bi en={title} bn={titleBn} /></h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]"><Bi en={lead} bn={leadBn} /></p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/enroll" className="inline-flex min-h-12 items-center rounded-md bg-[var(--teal)] px-6 font-semibold !text-white no-underline shadow-sm hover:bg-[var(--teal-ink)]"><Bi en="Enroll now" /></a>
             <a href="/verify/" className="inline-flex min-h-12 items-center rounded-md border border-[var(--navy)] px-6 font-semibold !text-[var(--navy)] no-underline hover:bg-[var(--navy)] hover:!text-white"><Bi en="Verify a certificate" /></a>
@@ -51,29 +51,30 @@ export function ThesisFeature({ price, slug }: { price: number; slug: string }) 
   );
 }
 
-export function Stages({ heading, stages, who }: { heading: string; stages: [string, string][]; who: { title: string; items: string[] } }) {
+export interface StagePair { title: string; body: string; titleBn: string; bodyBn: string }
+export function Stages({ heading, stages, who }: { heading: string; stages: StagePair[]; who: { title: string; titleBn: string; items: { en: string; bn: string }[] } }) {
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto w-[min(760px,100%-2.5rem)]">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--teal-ink)]"><Bi en="How the work runs" /></p>
         <h2 className="mb-6 font-serif text-3xl font-semibold text-[var(--navy)]"><Bi en={heading} /></h2>
-        {stages.map(([title, body], i) => (
+        {stages.map(({ title, body, titleBn, bodyBn }, i) => (
           <div key={title} className={`flex border-t border-[var(--line)] py-8 ${i % 2 === 0 ? 'justify-start text-left' : 'justify-end text-right'}`}>
             <div className="max-w-xl">
               <span className="inline-block rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#6b4f1d]"><Bi en="Stage" /> {i + 1}</span>
-              <h3 className="mt-3 font-serif text-2xl font-semibold text-[var(--navy)]">{title}</h3>
-              <p className="mt-2 text-[var(--muted)]">{body}</p>
+              <h3 className="mt-3 font-serif text-2xl font-semibold text-[var(--navy)]"><Bi en={title} bn={titleBn} /></h3>
+              <p className="mt-2 text-[var(--muted)]"><Bi en={body} bn={bodyBn} /></p>
             </div>
           </div>
         ))}
         <div className="flex justify-start border-t border-[var(--line)] py-8">
           <div className="max-w-xl">
-            <span className="inline-block rounded-full bg-[#e8e6e1] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{who.title}</span>
+            <span className="inline-block rounded-full bg-[#e8e6e1] px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]"><Bi en={who.title} bn={who.titleBn} /></span>
             <ul className="mt-3 space-y-2">
               {who.items.map((item) => (
-                <li key={item} className="relative pl-7 text-[var(--charcoal)]">
+                <li key={item.en} className="relative pl-7 text-[var(--charcoal)]">
                   <span className="absolute left-1 top-2.5 h-2 w-3 -rotate-45 border-b-2 border-l-2 border-[var(--teal)]" aria-hidden="true" />
-                  {item}
+                  <Bi en={item.en} bn={item.bn} />
                 </li>
               ))}
             </ul>

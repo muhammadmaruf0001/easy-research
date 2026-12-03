@@ -1,16 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Bi } from '../components/react/Bi.tsx';
 import { getSettings } from '../lib/site';
-import { text } from '../lib/content';
+import { text, textBn } from '../lib/content';
 const settings = await getSettings(Astro.locals.runtime.env);
 ---
 <Base title="About Easy Research" description="Easy Research is a small research mentorship service in Barishal, Bangladesh, running programs in person and online.">
   <section class="hero">
     <div class="container--narrow">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / About</nav>
-      <span class="eyebrow">{text(settings, 'about.eyebrow')}</span>
-      <h1>{text(settings, 'about.title')}</h1>
-      <p class="lead">{text(settings, 'about.lead')}</p>
+      <span class="eyebrow"><Bi en={text(settings, 'about.eyebrow')} bn={textBn(settings, 'about.eyebrow')} /></span>
+      <h1><Bi en={text(settings, 'about.title')} bn={textBn(settings, 'about.title')} /></h1>
+      <p class="lead"><Bi en={text(settings, 'about.lead')} bn={textBn(settings, 'about.lead')} /></p>
     </div>
   </section>
   <section class="section">

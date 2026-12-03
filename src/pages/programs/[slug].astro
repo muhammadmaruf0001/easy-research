@@ -40,8 +40,8 @@ const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
       <div class="hero__grid" style="grid-template-columns:1.2fr .8fr">
         <div>
           <span class="eyebrow"><Bi en={isInternship ? 'Unpaid educational internship' : program.slug === 'thesis-mentorship' ? 'Thesis mentorship' : program.category === 'mentorship' ? 'Research mentorship' : 'Course'} /></span>
-          <h1>{program.name}</h1>
-          <p class="lead">{program.summary}</p>
+          <h1><Bi en={program.name} bn={program.name_bn} /></h1>
+          <p class="lead"><Bi en={program.summary} bn={program.summary_bn} /></p>
           {programPhoto && <img src={programPhoto[0]} alt={programPhoto[1]} width="738" height="414" style="margin-top:var(--space-6);width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius)" />}
         </div>
         <aside class="facts" aria-label="Program facts">

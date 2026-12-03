@@ -1,7 +1,7 @@
 ---
 import { telLink, whatsappLink } from '../lib/phone';
 import { esc } from '../lib/html';
-import { text } from '../lib/content';
+import { text, textBn } from '../lib/content';
 import { Bi } from './react/Bi.tsx';
 interface Props { settings: Record<string, string> }
 const { settings } = Astro.props;
@@ -17,7 +17,7 @@ const phones = [
     <div class="site-footer__grid">
       <div>
         <img src="/images/site-logo.png" alt="Easy Research" width="200" height="36" style="margin-bottom: 1rem;" />
-        <p>{text(settings, 'footer.tagline')}</p>
+        <p><Bi en={text(settings, 'footer.tagline')} bn={textBn(settings, 'footer.tagline')} /></p>
         <p class="muted">{settings.location || 'Barishal Sadar, Barishal, Bangladesh'}. <Bi en="Virtual office: we do not operate a walk-in premises." /></p>
       </div>
       <div>

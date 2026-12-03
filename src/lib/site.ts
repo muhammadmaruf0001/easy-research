@@ -14,7 +14,7 @@ function parseCurriculum(json: string): CurriculumWeek[] {
 }
 
 export interface Program {
-  id: number; slug: string; name: string; category: 'mentorship' | 'internship' | 'course';
+  id: number; slug: string; name: string; name_bn: string; summary_bn: string; category: 'mentorship' | 'internship' | 'course';
   price_bdt: number; duration: string; schedule: string; summary: string;
   includes: string[]; accepting_enrollments: number;
   purpose: string; faqs: Faq[]; importance: number | null; importance_note: string;
