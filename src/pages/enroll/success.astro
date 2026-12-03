@@ -32,8 +32,8 @@ const money = (n: number) => 'BDT ' + n.toLocaleString('en-US');
             <>
               <p>{s.payment_instructions}</p>
               <ul class="checklist">
-                {hasBkash && <li>bKash number: <strong>{s.bkash_number}</strong></li>}
-                {hasNagad && <li>Nagad number: <strong>{s.nagad_number}</strong></li>}
+                {hasBkash && <li>bKash number: <strong>{s.bkash_number}</strong> <button type="button" class="btn btn--ghost btn--sm" data-copy={s.bkash_number}>Copy</button></li>}
+                {hasNagad && <li>Nagad number: <strong>{s.nagad_number}</strong> <button type="button" class="btn btn--ghost btn--sm" data-copy={s.nagad_number}>Copy</button></li>}
               </ul>
             </>
           ) : (
@@ -56,3 +56,16 @@ const money = (n: number) => 'BDT ' + n.toLocaleString('en-US');
     </div>
   </section>
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+    });
+  });
+</script>
