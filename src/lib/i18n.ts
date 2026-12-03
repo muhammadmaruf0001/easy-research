@@ -1,0 +1,23 @@
+// Interface translations. Page content stored in the database stays in English until it is translated there.
+export const dict: Record<string, { en: string; bn: string }> = {
+  'nav.home': { en: 'Home', bn: 'হোম' },
+  'nav.about': { en: 'About', bn: 'আমাদের সম্পর্কে' },
+  'nav.research': { en: 'Research Mentorship', bn: 'গবেষণা পরামর্শ' },
+  'nav.thesis': { en: 'Thesis Mentorship', bn: 'থিসিস পরামর্শ' },
+  'nav.courses': { en: 'Courses', bn: 'কোর্সসমূহ' },
+  'nav.team': { en: 'Our Team', bn: 'আমাদের দল' },
+  'nav.resources': { en: 'Resources', bn: 'রিসোর্স' },
+  'nav.blog': { en: 'Blog', bn: 'ব্লগ' },
+  'nav.workshops': { en: 'Workshops', bn: 'ওয়ার্কশপ' },
+  'nav.contact': { en: 'Contact', bn: 'যোগাযোগ' },
+  'nav.account': { en: 'Account', bn: 'অ্যাকাউন্ট' },
+  'cta.enroll': { en: 'Enroll', bn: 'ভর্তি হোন' },
+  'cta.enrollNow': { en: 'Enroll now', bn: 'এখনই ভর্তি হোন' },
+  'cta.verify': { en: 'Verify a certificate', bn: 'সনদ যাচাই করুন' },
+  'home.services': { en: 'What we help with', bn: 'আমরা যে বিষয়ে সহায়তা করি' },
+  'home.servicesLead': { en: 'Each service is a defined scope. You will know what is included before you pay.', bn: 'প্রতিটি সেবার সুনির্দিষ্ট পরিধি আছে। অর্থ দেওয়ার আগেই জানতে পারবেন কী অন্তর্ভুক্ত।' },
+  'home.workflow': { en: 'From discovery to submission', bn: 'অনুসন্ধান থেকে জমা পর্যন্ত' },
+  'home.workflowLead': { en: 'The mentor guides and reviews. The research, data and writing are yours.', bn: 'মেন্টর পথ দেখান ও পর্যালোচনা করেন। গবেষণা, তথ্য ও লেখা আপনার নিজের।' },
+  'home.programs': { en: 'Programs with fixed fees', bn: 'নির্দিষ্ট ফি সহ প্রোগ্রামসমূহ' },
+  'home.faq': { en: 'Questions', bn: 'প্রশ্নসমূহ' },
+};

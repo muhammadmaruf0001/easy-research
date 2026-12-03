@@ -330,3 +330,6 @@ h2 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); }
 .article h3 { font-size: 1.25rem; margin-top: var(--space-6); }
 .payment-method { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .75rem; }
 .payment-method img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
+.lang-toggle { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .85rem; font-weight: 600; color: var(--navy); cursor: pointer; min-height: 36px; white-space: nowrap; }
+.lang-toggle:hover { border-color: var(--navy); }
+html[lang="bn"] body, html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { font-family: "Nirmala UI", "Vrinda", "Noto Sans Bengali", system-ui, sans-serif; letter-spacing: 0; }

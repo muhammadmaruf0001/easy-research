@@ -1,17 +1,17 @@
 ---
 const path = Astro.url.pathname;
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/research-mentorship', label: 'Research Mentorship' },
-  { href: '/programs/thesis-mentorship', label: 'Thesis Mentorship' },
-  { href: '/courses', label: 'Courses' },
-  { href: '/team', label: 'Our Team' },
-  { href: '/resources', label: 'Resources' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/workshops', label: 'Workshops' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/account', label: 'Account' },
+  { href: '/', label: 'Home', key: 'nav.home' },
+  { href: '/about', label: 'About', key: 'nav.about' },
+  { href: '/research-mentorship', label: 'Research Mentorship', key: 'nav.research' },
+  { href: '/programs/thesis-mentorship', label: 'Thesis Mentorship', key: 'nav.thesis' },
+  { href: '/courses', label: 'Courses', key: 'nav.courses' },
+  { href: '/team', label: 'Our Team', key: 'nav.team' },
+  { href: '/resources', label: 'Resources', key: 'nav.resources' },
+  { href: '/blog', label: 'Blog', key: 'nav.blog' },
+  { href: '/workshops', label: 'Workshops', key: 'nav.workshops' },
+  { href: '/contact', label: 'Contact', key: 'nav.contact' },
+  { href: '/account', label: 'Account', key: 'nav.account' },
 ];
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
 ---
@@ -22,10 +22,11 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
       <span>Menu</span>
     </button>
     <nav id="site-nav" class="nav" aria-label="Primary" data-nav>
-      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={current(l.href)} data-i18n={l.key}>{l.label}</a>)}
     </nav>
     <div class="nav-cta">
-      <a class="btn btn--primary btn--sm" href="/enroll" data-astro-reload>Enroll</a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Change language">বাংলা</button>
+      <a class="btn btn--primary btn--sm" href="/enroll" data-astro-reload data-i18n="cta.enroll">Enroll</a>
     </div>
   </div>
 </header>
