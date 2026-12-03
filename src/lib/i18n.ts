@@ -4,6 +4,8 @@ export const dict: Record<string, { en: string; bn: string }> = {
   'nav.about': { en: 'About', bn: 'আমাদের সম্পর্কে' },
   'nav.research': { en: 'Research Mentorship', bn: 'গবেষণা পরামর্শ' },
   'nav.thesis': { en: 'Thesis Mentorship', bn: 'থিসিস পরামর্শ' },
+  'nav.programs': { en: 'Programs', bn: 'প্রোগ্রাম' },
+  'nav.thesisWriting': { en: 'Thesis Writing Mentorship', bn: 'থিসিস লেখা পরামর্শ' },
   'nav.courses': { en: 'Courses', bn: 'কোর্সসমূহ' },
   'nav.team': { en: 'Our Team', bn: 'আমাদের দল' },
   'nav.resources': { en: 'Resources', bn: 'রিসোর্স' },

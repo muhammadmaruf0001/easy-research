@@ -330,6 +330,29 @@ h2 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); }
 .article h3 { font-size: 1.25rem; margin-top: var(--space-6); }
 .payment-method { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .75rem; }
 .payment-method img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
-.lang-toggle { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .85rem; font-weight: 600; color: var(--navy); cursor: pointer; min-height: 36px; white-space: nowrap; }
-.lang-toggle:hover { border-color: var(--navy); }
 html[lang="bn"] body, html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { font-family: "Nirmala UI", "Vrinda", "Noto Sans Bengali", system-ui, sans-serif; letter-spacing: 0; }
+
+/* ---- Header dropdown and language switch ---- */
+.nav-dropdown { position: relative; }
+.nav-dropdown__btn { background: none; border: 0; font: inherit; font-size: .9rem; color: var(--charcoal); cursor: pointer; padding: .4rem 0; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: .35rem; }
+.nav-dropdown__btn:hover, .nav-dropdown__btn[aria-expanded="true"], .nav-dropdown__btn[data-active="true"] { color: var(--navy); border-bottom-color: var(--gold); }
+.nav-dropdown__chev { font-size: .7rem; transition: transform .25s ease; }
+.nav-dropdown__btn[aria-expanded="true"] .nav-dropdown__chev { transform: rotate(180deg); }
+.nav-dropdown__panel { position: absolute; top: calc(100% + 16px); left: -14px; min-width: 300px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 48px -24px rgba(14,27,51,.35); padding: .5rem; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.nav-dropdown__panel.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.nav-dropdown__panel a { display: block; padding: .75rem .9rem; border-radius: 8px; color: var(--navy); text-decoration: none; font-size: .92rem; transition: background .2s ease, padding-left .2s ease; }
+.nav-dropdown__panel a:hover, .nav-dropdown__panel a[aria-current="page"] { background: var(--off); padding-left: 1.1rem; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--paper); }
+.lang-switch button { border: 0; background: transparent; font: inherit; font-size: .82rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; cursor: pointer; color: var(--muted); transition: background .25s ease, color .25s ease; }
+.lang-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+@media (max-width: 1000px) {
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown__panel { position: static; opacity: 1; transform: none; pointer-events: auto; box-shadow: none; border: 0; padding: 0 0 0 .5rem; min-width: 0; display: none; }
+  .nav-dropdown__panel.is-open { display: block; }
+}
+/* ---- Section reveal (only when JavaScript is running) ---- */
+html.js main section, html.js article section, html.js .site-footer { transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+html.js main section:not(.is-visible), html.js article section:not(.is-visible), html.js .site-footer:not(.is-visible) { opacity: 0; transform: translateY(20px); }
+@media (prefers-reduced-motion: reduce) {
+  html.js main section, html.js article section, html.js .site-footer { transition: none !important; opacity: 1 !important; transform: none !important; }
+}

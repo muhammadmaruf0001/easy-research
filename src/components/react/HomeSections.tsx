@@ -15,14 +15,6 @@ export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string;
           <p className="mt-5 text-sm text-[var(--muted)]">Submission readiness does not guarantee acceptance by any journal or conference.</p>
         </div>
       </div>
-      <div className="mx-auto mt-14 grid w-[min(1180px,100%-2.5rem)] gap-4 sm:grid-cols-3">
-        {[['4 programs', 'with fixed, published fees'], ['Mobile banking', 'bKash and Nagad, verified by an admin'], ['Verifiable', 'every certificate has a public check page']].map(([k, v]) => (
-          <div key={k} className="rounded-lg border border-[var(--line)] bg-[var(--paper)] p-5 shadow-sm">
-            <p className="m-0 font-serif text-2xl font-semibold text-[var(--navy)]">{k}</p>
-            <p className="m-0 mt-1 text-sm text-[var(--muted)]">{v}</p>
-          </div>
-        ))}
-      </div>
     </section>
   );
 }
