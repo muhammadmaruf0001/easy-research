@@ -360,3 +360,7 @@ html.js main section:not(.is-visible), html.js article section:not(.is-visible),
 /* Bilingual pairs rendered by <Bi>: show only the active language */
 html:not([lang="bn"]) .l-bn { display: none; }
 html[lang="bn"] .l-en { display: none; }
+
+/* Long-form articles keep one copy per language; only the active copy is shown */
+html:not([lang="bn"]) .bn-only { display: none; }
+html[lang="bn"] .en-only { display: none; }
