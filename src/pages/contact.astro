@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Bi } from '../components/react/Bi.tsx';
 import { getSettings } from '../lib/site';
 import { whatsappLink, telLink } from '../lib/phone';
 import { countryOptions } from '../lib/phone';
@@ -13,15 +14,15 @@ const legend = 'font-family:var(--font-serif);font-size:1.4rem;color:var(--navy)
 <Base title="Contact Easy Research" description="Contact Easy Research in Barishal, Bangladesh. Email, phone, WhatsApp, or send us a message about programs, enrollment or payments.">
   <section class="hero">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Contact</nav>
-      <span class="eyebrow">Contact</span>
-      <h1>Talk to the Easy Research team</h1>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/"><Bi en="Home" /></a> / <Bi en="Contact" /></nav>
+      <span class="eyebrow"><Bi en="Contact" /></span>
+      <h1><Bi en="Talk to the Easy Research team" /></h1>
       <div class="hero__grid" style="grid-template-columns:.8fr 1.2fr;align-items:start">
         <aside class="card">
-          <h2 style="font-size:1.4rem">Reach us directly</h2>
+          <h2 style="font-size:1.4rem"><Bi en="Reach us directly" /></h2>
           <p><strong>Easy Research</strong><br />{s.location}</p>
-          <p class="muted" style="font-size:.9rem">We operate as a virtual office. We do not have a walk-in premises.</p>
-          {s.main_email && <p>Email: <a href={`mailto:${s.main_email}`}>{s.main_email}</a></p>}
+          <p class="muted" style="font-size:.9rem"><Bi en="We operate as a virtual office. We do not have a walk-in premises." /></p>
+          {s.main_email && <p><Bi en="Email:" /> <a href={`mailto:${s.main_email}`}>{s.main_email}</a></p>}
           <ul class="checklist">
             {phones.map(([label, n]) => (
               <li>{label}: <a href={telLink(n!)}>{n}</a> · <a href={whatsappLink(n!)} rel="noopener">WhatsApp</a></li>
@@ -29,22 +30,22 @@ const legend = 'font-family:var(--font-serif);font-size:1.4rem;color:var(--navy)
           </ul>
         </aside>
         <form class="form card" method="post" action="/api/contact" data-ajax-form novalidate>
-          <h2 style={legend}>Send a message</h2>
+          <h2 style={legend}><Bi en="Send a message" /></h2>
           <div id="contact-status"></div>
           <div data-form-status></div>
           <div class="hp-field" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div class="form-grid">
-            <div><label for="c-name">Name</label><input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" /><div class="field-error" data-error-for="name"></div></div>
-            <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" /><div class="field-error" data-error-for="email"></div></div>
-            <div><label for="c-country">Country (for phone)</label>
+            <div><label for="c-name"><Bi en="Name" /></label><input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" /><div class="field-error" data-error-for="name"></div></div>
+            <div><label for="c-email"><Bi en="Email" /></label><input id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" /><div class="field-error" data-error-for="email"></div></div>
+            <div><label for="c-country"><Bi en="Country (for phone)" /></label>
               <select id="c-country" name="country">{countries.map((c) => <option value={c.code} selected={c.code === 'BD'}>{c.name} ({c.dial})</option>)}</select></div>
-            <div><label for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" /><div class="field-error" data-error-for="phone"></div></div>
-            <div><label for="c-cat">Inquiry category</label>
+            <div><label for="c-phone"><Bi en="Phone (optional)" /></label><input id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" /><div class="field-error" data-error-for="phone"></div></div>
+            <div><label for="c-cat"><Bi en="Inquiry category" /></label>
               <select id="c-cat" name="category" required>{categories.map((c) => <option value={c}>{c}</option>)}</select><div class="field-error" data-error-for="category"></div></div>
-            <div><label for="c-subject">Subject</label><input id="c-subject" name="subject" type="text" required maxlength="200" /><div class="field-error" data-error-for="subject"></div></div>
-            <div class="full"><label for="c-message">Message</label><textarea id="c-message" name="message" required maxlength="4000"></textarea><div class="field-error" data-error-for="message"></div></div>
+            <div><label for="c-subject"><Bi en="Subject" /></label><input id="c-subject" name="subject" type="text" required maxlength="200" /><div class="field-error" data-error-for="subject"></div></div>
+            <div class="full"><label for="c-message"><Bi en="Message" /></label><textarea id="c-message" name="message" required maxlength="4000"></textarea><div class="field-error" data-error-for="message"></div></div>
           </div>
-          <div><button class="btn btn--primary" type="submit">Send message</button></div>
+          <div><button class="btn btn--primary" type="submit"><Bi en="Send message" /></button></div>
         </form>
       </div>
     </div>

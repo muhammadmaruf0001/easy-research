@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Bi } from '../components/react/Bi.tsx';
 import ProgramCard from '../components/ProgramCard.astro';
 import { getPrograms } from '../lib/site';
 const programs = await getPrograms(Astro.locals.runtime.env);
@@ -7,10 +8,10 @@ const programs = await getPrograms(Astro.locals.runtime.env);
 <Base title="Courses and Programs" description="Compare Easy Research mentorship programs, the unpaid AI Engineering Internship and the Prompt Engineering course, with exact fees and schedules.">
   <section class="hero">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Courses</nav>
-      <span class="eyebrow">Courses and programs</span>
-      <h1>Programs at Easy Research</h1>
-      <p class="lead">Every fee shown here is the exact amount you will be asked to pay. External mobile banking charges may apply according to your provider's terms.</p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/"><Bi en="Home" /></a> / <Bi en="Courses" /></nav>
+      <span class="eyebrow"><Bi en="Courses and programs" /></span>
+      <h1><Bi en="Programs at Easy Research" /></h1>
+      <p class="lead"><Bi en="Every fee shown here is the exact amount you will be asked to pay. External mobile banking charges may apply according to your provider's terms." /></p>
     </div>
   </section>
   <section class="section">
