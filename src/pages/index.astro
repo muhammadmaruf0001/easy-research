@@ -68,9 +68,9 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <ReviewsSection reviews={testimonials.map((t: any) => ({ review_text: t.review_text, reviewer_name: t.reviewer_name, rating: t.rating ?? null }))} />
+  {testimonials.length > 0 && <ReviewsSection reviews={testimonials.map((t: any) => ({ review_text: t.review_text, reviewer_name: t.reviewer_name, rating: t.rating ?? null }))} />}
 
-  <ResourcesSection resources={resources.map((r: any) => ({ title: r.title, category: r.category, summary: r.summary }))} />
+  {resources.length > 0 && <ResourcesSection resources={resources.map((r: any) => ({ title: r.title, category: r.category, summary: r.summary }))} />}
 
   <FaqList items={faqs} />
 
