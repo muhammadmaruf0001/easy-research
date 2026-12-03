@@ -64,7 +64,7 @@ a:hover { color: var(--navy); }
 .nav a[aria-current="page"], .nav a:hover { border-bottom-color: var(--gold); color: var(--navy); }
 .nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem .75rem; font: inherit; color: var(--navy); cursor: pointer; min-height: 44px; min-width: 44px; }
 .nav-cta { display: flex; gap: var(--space-3); align-items: center; }
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); flex-direction: column; align-items: stretch; gap: 0; padding: var(--space-2) var(--space-6) var(--space-6); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-sm); display: none; }
   .nav[data-open="true"] { display: flex; }
