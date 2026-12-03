@@ -6,7 +6,7 @@ const categories = ['Research Fundamentals','Research Gap','Literature Review','
 const resources = await all<any>(Astro.locals.runtime.env, 'SELECT title, category, summary, url FROM resources WHERE is_published = 1 ORDER BY category, title');
 ---
 <Base title="Research Resources" description="A searchable library of research fundamentals, methodology, literature review, LaTeX, citations and publication guidance from Easy Research.">
-  <section class="section">
+  <section class="hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Resources</nav>
       <span class="eyebrow">Research resources</span>

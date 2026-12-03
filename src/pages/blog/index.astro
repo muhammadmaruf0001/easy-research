@@ -6,7 +6,7 @@ const categories = ['Research Fundamentals','Literature Review','Methodology','A
 const posts = await all<any>(Astro.locals.runtime.env, `SELECT slug, title, category, author, meta_description, published_at FROM articles WHERE status = 'published' ORDER BY published_at DESC LIMIT 100`);
 ---
 <Base title="Blog" description="Practical, academically responsible articles on research methodology, literature review, academic writing, and publication from Easy Research.">
-  <section class="section">
+  <section class="hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Blog</nav>
       <span class="eyebrow">Blog</span>

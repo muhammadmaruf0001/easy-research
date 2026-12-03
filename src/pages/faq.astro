@@ -24,7 +24,7 @@ const groups = [
 const all = groups.flatMap((g) => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })));
 ---
 <Base title="Frequently Asked Questions" description="Answers about enrollment, payments through bKash and Nagad, outcomes, and how Easy Research handles your data." jsonLd={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all }}>
-  <section class="section">
+  <section class="hero">
     <div class="container--narrow">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / FAQ</nav>
       <span class="eyebrow">FAQ</span>

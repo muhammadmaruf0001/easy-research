@@ -6,7 +6,7 @@ const videos = await safeAll<any>(Astro.locals.runtime.env,
   'SELECT id, title, description, video_id FROM videos WHERE is_published = 1 ORDER BY sort_order, id DESC');
 ---
 <Base title="Workshops" description="Workshop recordings and short videos from Easy Research.">
-  <section class="section">
+  <section class="hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Workshops</nav>
       <span class="eyebrow">Workshops</span>
