@@ -4,6 +4,7 @@ import ProgramCard from '../components/ProgramCard.astro';
 import ResearchAreas from '../components/react/ResearchAreas.tsx';
 import { Hero, Stages, ClosingCta, ThesisFeature } from '../components/react/HomeSections.tsx';
 import { ProgramsGrid, TeamGrid, FaqList } from '../components/react/HomeMore.tsx';
+import { ReviewsSection, ResourcesSection } from '../components/react/ReviewsResources.tsx';
 import { getPrograms, getTeam, getPublicTestimonials, getSettings } from '../lib/site';
 import { text } from '../lib/content';
 import { all } from '../lib/db';
@@ -44,6 +45,7 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <div class="container--narrow">
       <span class="eyebrow">Research areas</span>
       <h2 id="areas-heading">Where we help</h2>
+      <img src="/images/photos/research-magnifier.png" alt="A magnifying glass over words about research and experiments" width="636" height="403" class="mb-10 aspect-[16/9] w-full rounded-2xl object-cover" />
       <ResearchAreas areas={areas.map(([title, description]) => ({ title, description }))} />
     </div>
   </section>
@@ -67,35 +69,9 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <section class="section section--paper" aria-labelledby="testimonials-heading">
-    <div class="container--narrow">
-      <span class="eyebrow">Reviews</span>
-      <h2 id="testimonials-heading">Participant reviews</h2>
-      {testimonials.length === 0 ? (
-        <p class="muted">No reviews are published yet. A review appears here only after the participant consents and their enrollment is verified.</p>
-      ) : (
-        <ul class="ruled">
-          {testimonials.slice(0, 4).map((t: any) => (
-            <li><p style="margin:0 0 .4rem">{t.review_text}</p><span class="muted">{t.reviewer_name}{t.rating ? ` · ${t.rating}/5` : ''}</span></li>
-          ))}
-        </ul>
-      )}
-    </div>
-  </section>
+  <ReviewsSection reviews={testimonials.map((t: any) => ({ review_text: t.review_text, reviewer_name: t.reviewer_name, rating: t.rating ?? null }))} />
 
-  <section class="section" aria-labelledby="resources-heading">
-    <div class="container--narrow">
-      <span class="eyebrow">Library</span>
-      <h2 id="resources-heading">Reading and resources</h2>
-      {resources.length === 0 ? (
-        <p class="muted">Resources are being prepared. <a href="/resources">See the resource library</a>.</p>
-      ) : (
-        <ul class="ruled">
-          {resources.map((r: any) => <li><span class="badge">{r.category}</span> <strong>{r.title}</strong><p class="muted" style="margin:.3rem 0 0">{r.summary}</p></li>)}
-        </ul>
-      )}
-    </div>
-  </section>
+  <ResourcesSection resources={resources.map((r: any) => ({ title: r.title, category: r.category, summary: r.summary }))} />
 
   <FaqList items={faqs} />
 

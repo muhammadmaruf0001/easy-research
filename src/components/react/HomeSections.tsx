@@ -51,7 +51,7 @@ export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string;
           <p className="mt-5 text-sm text-[var(--muted)]">Submission readiness does not guarantee acceptance by any journal or conference.</p>
         </div>
         <div className="mx-auto w-full max-w-md">
-          <ResearchIllustration />
+          <img src="/images/photos/hero-research.png" alt="A researcher at a microscope beside a monitor showing network data" width="638" height="480" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-md" />
         </div>
       </div>
       <div className="mx-auto mt-14 grid w-[min(1180px,100%-2.5rem)] gap-4 sm:grid-cols-3">
@@ -79,6 +79,7 @@ export function ThesisFeature({ price, slug }: { price: number; slug: string }) 
     <section className="py-16 sm:py-20" aria-labelledby="thesis-heading">
       <div className="mx-auto grid w-[min(1180px,100%-2.5rem)] gap-10 rounded-2xl bg-[var(--navy)] p-8 text-[#e9e6df] sm:p-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
+          <img src="/images/photos/thesis-ai.png" alt="A researcher presenting AI analysis to a team" width="738" height="414" className="mb-8 aspect-[16/9] w-full rounded-xl object-cover" />
           <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--gold)]">Thesis mentorship</p>
           <h2 id="thesis-heading" className="font-serif text-3xl font-semibold !text-white sm:text-4xl">From the first idea to a defence-ready thesis</h2>
           <p className="mt-4 text-[#cfd3dc]">One project, guided from the beginning to your defence. We cover each stage with milestones agreed with you and your supervisor.</p>

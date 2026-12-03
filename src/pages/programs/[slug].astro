@@ -4,6 +4,13 @@ import { getProgram, getPublicTestimonials, getApprovedReviews } from '../../lib
 import { loadUser, userCookieValue } from '../../lib/accounts';
 import CourseReviews from '../../components/CourseReviews.astro';
 import { bdt } from '../../lib/html';
+const PROGRAM_PHOTOS: Record<string, [string, string]> = {
+  'regular-research-mentorship': ['/images/photos/mentorship-microscope.png', 'A researcher working at a microscope in a lab'],
+  'premium-research-mentorship': ['/images/photos/courses-lab.png', 'A researcher examining samples in a laboratory'],
+  'ai-engineering-internship': ['/images/photos/ai-internship.png', 'A researcher working with AI on a laptop'],
+  'prompt-engineering': ['/images/photos/prompt-ai-lab.png', 'A researcher in an AI lab using a magnifying glass on an AI model'],
+  'thesis-mentorship': ['/images/photos/thesis-ai.png', 'A researcher presenting AI analysis to a team'],
+};
 export const prerender = false;
 const env = Astro.locals.runtime.env;
 const program = await getProgram(env, Astro.params.slug!);
@@ -23,6 +30,7 @@ const jsonLd = {
 };
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Courses', url: '/courses' }, { name: program.name, url: `/programs/${program.slug}` }];
 const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.url, Astro.site).toString() })) };
+const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
 ---
 <Base title={`${program.name} | Easy Research`} description={program.summary.slice(0, 155)} jsonLd={[jsonLd, breadcrumbLd]}>
   <section class="section">
@@ -33,6 +41,7 @@ const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
           <span class="eyebrow">{isInternship ? 'Unpaid educational internship' : program.category === 'mentorship' ? 'Research mentorship' : 'Course'}</span>
           <h1>{program.name}</h1>
           <p class="lead">{program.summary}</p>
+          {programPhoto && <img src={programPhoto[0]} alt={programPhoto[1]} width="738" height="414" style="margin-top:var(--space-6);width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius)" />}
         </div>
         <aside class="facts" aria-label="Program facts">
           <p class="price">{bdt(program.price_bdt)}</p>
