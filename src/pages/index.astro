@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProgramCard from '../components/ProgramCard.astro';
 import ResearchAreas from '../components/react/ResearchAreas.tsx';
-import { Hero, Stages, ClosingCta } from '../components/react/HomeSections.tsx';
+import { Hero, Stages, ClosingCta, ThesisFeature } from '../components/react/HomeSections.tsx';
 import { getPrograms, getTeam, getPublicTestimonials, getSettings } from '../lib/site';
 import { text } from '../lib/content';
 import { all } from '../lib/db';
@@ -10,6 +10,7 @@ const env = Astro.locals.runtime.env;
 const settings = await getSettings(env);
 const programs = await getPrograms(env);
 const team = await getTeam(env);
+const thesis = programs.find((p) => p.slug === 'thesis-mentorship');
 const testimonials = await getPublicTestimonials(env);
 const resources = await all<any>(env, 'SELECT title, category, summary FROM resources WHERE is_published = 1 ORDER BY created_at DESC LIMIT 3');
 const areas = [
@@ -35,6 +36,8 @@ const jsonLdFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 ---
 <Base title="Easy Research | Research Mentorship in Bangladesh and Online" description="Research mentorship, manuscript development, methodology guidance, AI engineering internship and prompt engineering courses from Easy Research, based in Barishal, Bangladesh." jsonLd={jsonLdFaq}>
   <Hero eyebrow={text(settings, 'home.eyebrow')} title={text(settings, 'home.title')} lead={text(settings, 'home.lead')} />
+
+  {thesis && <ThesisFeature price={thesis.price_bdt} slug={thesis.slug} />}
 
   <section class="section" aria-labelledby="areas-heading">
     <div class="container--narrow">

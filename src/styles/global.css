@@ -265,3 +265,11 @@ img[loading="lazy"].is-loaded { opacity: 1; animation: none; background: none; }
   .split--text-right .checklist li { padding-left: 1.6rem; padding-right: 0; }
   .split--text-right .checklist li::before { left: 0; right: auto; }
 }
+
+/* ---- Footer: light surface so the logo and links read clearly ---- */
+.site-footer { background: var(--paper); color: var(--charcoal); border-top: 1px solid var(--line); padding-block: var(--space-16) var(--space-8); }
+.site-footer a { color: var(--teal-ink); }
+.site-footer a:hover { color: var(--navy); }
+.site-footer h3 { color: var(--navy); }
+.site-footer .muted { color: var(--muted); }
+.site-footer .legal { border-top: 1px solid var(--line); color: var(--muted); }
