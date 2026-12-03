@@ -34,18 +34,18 @@ export function ThesisFeature({ price, slug }: { price: number; slug: string }) 
     <section className="py-16 sm:py-20" aria-labelledby="thesis-heading">
       <div className="mx-auto grid w-[min(1180px,100%-2.5rem)] gap-10 rounded-2xl bg-[var(--navy)] p-8 text-[#e9e6df] sm:p-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--gold)]">Thesis mentorship</p>
+          <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] text-[var(--gold)]"><span className="h-px w-8 bg-[var(--gold)]" aria-hidden="true" />Thesis mentorship</p>
           <h2 id="thesis-heading" className="font-serif text-3xl font-semibold !text-white sm:text-4xl">From the first idea to a defence-ready thesis</h2>
           <p className="mt-4 text-[#cfd3dc]">One project, guided from the beginning to your defence. We cover each stage with milestones agreed with you and your supervisor.</p>
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-            {items.map((item) => <li key={item} className="flex gap-2 text-[#e9e6df]"><span className="text-[var(--gold)]" aria-hidden="true">✓</span>{item}</li>)}
+            {items.map((item) => <li key={item} className="flex gap-2 text-[#e9e6df]"><span className="mt-[.7rem] h-px w-4 shrink-0 bg-[var(--gold)]" aria-hidden="true" />{item}</li>)}
           </ul>
         </div>
         <div className="flex flex-col justify-center rounded-xl border border-white/15 bg-white/5 p-8 text-center">
           <p className="m-0 text-sm uppercase tracking-wider text-[#cfd3dc]">Fee per project</p>
           <p className="m-0 mt-2 font-serif text-5xl font-semibold text-white">BDT {price.toLocaleString('en-US')}</p>
           <p className="mt-3 text-sm text-[#cfd3dc]">Covers one thesis project, from beginning to defence readiness.</p>
-          <a href={`/programs/${slug}`} className="mx-auto mt-6 inline-flex min-h-12 items-center rounded-md bg-[var(--gold)] px-6 font-semibold !text-[var(--navy)] no-underline hover:bg-[#bf9857]">See full details</a>
+          <a href={`/programs/${slug}`} className="mx-auto mt-6 inline-flex min-h-12 items-center rounded-md border border-white/40 px-6 font-semibold !text-white no-underline transition hover:bg-white hover:!text-[var(--navy)]">See full details</a>
         </div>
       </div>
     </section>
