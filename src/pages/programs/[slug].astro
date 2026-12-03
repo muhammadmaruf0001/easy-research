@@ -38,7 +38,7 @@ const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/courses">Courses</a> / {program.name}</nav>
       <div class="hero__grid" style="grid-template-columns:1.2fr .8fr">
         <div>
-          <span class="eyebrow">{isInternship ? 'Unpaid educational internship' : program.category === 'mentorship' ? 'Research mentorship' : 'Course'}</span>
+          <span class="eyebrow">{isInternship ? 'Unpaid educational internship' : program.slug === 'thesis-mentorship' ? 'Thesis mentorship' : program.category === 'mentorship' ? 'Research mentorship' : 'Course'}</span>
           <h1>{program.name}</h1>
           <p class="lead">{program.summary}</p>
           {programPhoto && <img src={programPhoto[0]} alt={programPhoto[1]} width="738" height="414" style="margin-top:var(--space-6);width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius)" />}
