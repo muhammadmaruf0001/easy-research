@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { Bi } from '../../components/react/Bi.tsx';
 import { getProgram, getPublicTestimonials, getApprovedReviews } from '../../lib/site';
 import { loadUser, userCookieValue } from '../../lib/accounts';
 import CourseReviews from '../../components/CourseReviews.astro';
@@ -35,10 +36,10 @@ const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
 <Base title={`${program.name} | Easy Research`} description={program.summary.slice(0, 155)} jsonLd={[jsonLd, breadcrumbLd]}>
   <section class="section">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/courses">Courses</a> / {program.name}</nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/"><Bi en="Home" /></a> / <a href="/courses"><Bi en="Courses" /></a> / {program.name}</nav>
       <div class="hero__grid" style="grid-template-columns:1.2fr .8fr">
         <div>
-          <span class="eyebrow">{isInternship ? 'Unpaid educational internship' : program.slug === 'thesis-mentorship' ? 'Thesis mentorship' : program.category === 'mentorship' ? 'Research mentorship' : 'Course'}</span>
+          <span class="eyebrow"><Bi en={isInternship ? 'Unpaid educational internship' : program.slug === 'thesis-mentorship' ? 'Thesis mentorship' : program.category === 'mentorship' ? 'Research mentorship' : 'Course'} /></span>
           <h1>{program.name}</h1>
           <p class="lead">{program.summary}</p>
           {programPhoto && <img src={programPhoto[0]} alt={programPhoto[1]} width="738" height="414" style="margin-top:var(--space-6);width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius)" />}
@@ -46,15 +47,15 @@ const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
         <aside class="facts" aria-label="Program facts">
           <p class="price">{bdt(program.price_bdt)}</p>
           <dl class="dl" style="margin:0 0 var(--space-4)">
-            <dt>Duration</dt><dd>{program.duration}</dd>
-            <dt>Schedule</dt><dd>{program.schedule}</dd>
+            <dt><Bi en="Duration" /></dt><dd>{program.duration}</dd>
+            <dt><Bi en="Schedule" /></dt><dd>{program.schedule}</dd>
           </dl>
           {program.accepting_enrollments ? (
-            <a class="btn btn--primary" style="width:100%" href={`/enroll?program=${program.slug}`} data-astro-reload>Enroll in {program.name}</a>
+            <a class="btn btn--primary" style="width:100%" href={`/enroll?program=${program.slug}`} data-astro-reload><Bi en="Enroll in" /> {program.name}</a>
           ) : (
-            <p class="alert alert--info">Enrollment is closed for this program right now. <a href="/contact">Ask to be notified.</a></p>
+            <p class="alert alert--info"><Bi en="Enrollment is closed for this program right now." /> <a href="/contact"><Bi en="Ask to be notified." /></a></p>
           )}
-          <p class="muted" style="font-size:.85rem;margin:var(--space-3) 0 0">Fees are shown before you submit. External mobile banking charges may apply.</p>
+          <p class="muted" style="font-size:.85rem;margin:var(--space-3) 0 0"><Bi en="Fees are shown before you submit. External mobile banking charges may apply." /></p>
         </aside>
       </div>
     </div>
@@ -65,23 +66,23 @@ const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
       {program.purpose && <p class="lead" style="margin-bottom:var(--space-8)">{program.purpose}</p>}
       {program.importance != null && (
         <div class="importance" style="margin-bottom:var(--space-10)">
-          <p style="margin:0"><strong>Importance: {program.importance.toFixed(1)} / 5</strong> <span class="muted">· Easy Research's own assessment</span></p>
+          <p style="margin:0"><strong><Bi en="Importance:" /> {program.importance.toFixed(1)} / 5</strong> <span class="muted">· <Bi en="Easy Research's own assessment" /></span></p>
           {program.importance_note && <p class="muted" style="margin:.3rem 0 0">{program.importance_note}</p>}
-          <p class="muted" style="font-size:.85rem;margin:.3rem 0 0">This is not a student rating. Student reviews appear below once approved.</p>
+          <p class="muted" style="font-size:.85rem;margin:.3rem 0 0"><Bi en="This is not a student rating. Student reviews appear below once approved." /></p>
         </div>
       )}
-      <h2>{isInternship ? 'What you get' : 'Included'}</h2>
-      {isInternship && <div class="alert alert--info"><strong>Unpaid.</strong> Participants will not receive any salary, stipend, or monetary compensation.</div>}
+      <h2><Bi en={isInternship ? 'What you get' : 'Included'} /></h2>
+      {isInternship && <div class="alert alert--info"><strong><Bi en="Unpaid." /></strong> <Bi en="Participants will not receive any salary, stipend, or monetary compensation." /></div>}
       <ul class="checklist">{program.includes.map((i) => <li>{i}</li>)}</ul>
       {program.curriculum.length > 0 && (
         <>
-          <h2 style="margin-top:var(--space-12)">Weekly curriculum</h2>
+          <h2 style="margin-top:var(--space-12)"><Bi en="Weekly curriculum" /></h2>
           <ol class="curriculum">
             {program.curriculum.map((w) => (
               <li class="curriculum__week">
                 <p class="curriculum__head"><span class="eyebrow">{w.week}</span> <strong>{w.title}</strong></p>
                 <ul class="curriculum__topics">{w.topics.map((t) => <li>{t}</li>)}</ul>
-                {w.exercise && <p class="muted curriculum__exercise"><strong>Practice:</strong> {w.exercise}</p>}
+                {w.exercise && <p class="muted curriculum__exercise"><strong><Bi en="Practice:" /></strong> {w.exercise}</p>}
               </li>
             ))}
           </ol>
@@ -95,7 +96,7 @@ const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
       )}
       {program.faqs.length > 0 && (
         <>
-          <h2 style="margin-top:var(--space-12)">Questions and answers</h2>
+          <h2 style="margin-top:var(--space-12)"><Bi en="Questions and answers" /></h2>
           <dl class="faq">
             {program.faqs.map((f) => (
               <div class="faq__item">
@@ -108,9 +109,9 @@ const programPhoto = program ? PROGRAM_PHOTOS[program.slug] : undefined;
       )}
             <CourseReviews programId={program.id} programSlug={program.slug} reviews={reviews} user={viewer} />
 
-      <h2 style="margin-top:var(--space-12)">Testimonials</h2>
+      <h2 style="margin-top:var(--space-12)"><Bi en="Testimonials" /></h2>
       {testimonials.length === 0 ? (
-        <p class="muted">No published testimonials for this program yet. We only publish consented, verified reviews.</p>
+        <p class="muted"><Bi en="No published testimonials for this program yet. We only publish consented, verified reviews." /></p>
       ) : (
         <ul class="ruled">
           {testimonials.map((t: any) => <li><p style="margin:0 0 .4rem">{t.review_text}</p><span class="muted">{t.reviewer_name}{t.rating ? ` · ${t.rating}/5` : ''}</span></li>)}
