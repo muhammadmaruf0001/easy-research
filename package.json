@@ -16,9 +16,16 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.0",
+    "@astrojs/react": "^4.4.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "astro": "^5.18.2",
     "libphonenumber-js": "^1.13.17",
     "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
     "uqr": "^0.1.2"
   },
   "devDependencies": {

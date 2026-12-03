@@ -5,14 +5,19 @@ import { text } from '../lib/content';
 const settings = await getSettings(Astro.locals.runtime.env);
 ---
 <Base title="About Easy Research" description="Easy Research is a small research mentorship service in Barishal, Bangladesh, running programs in person and online.">
-  <section class="section">
+  <section class="hero">
     <div class="container--narrow">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / About</nav>
       <span class="eyebrow">{text(settings, 'about.eyebrow')}</span>
       <h1>{text(settings, 'about.title')}</h1>
       <p class="lead">{text(settings, 'about.lead')}</p>
-      <h2 style="margin-top:var(--space-12)">What we work on</h2>
-      <ul class="checklist">
+    </div>
+  </section>
+  <section class="section">
+    <div class="container--narrow">
+      <span class="eyebrow">What we do</span>
+      <h2>What we work on</h2>
+      <ul class="ruled">
         <li>Academic research mentorship and research consultation.</li>
         <li>Research methodology and manuscript development.</li>
         <li>Research paper review and publication venue guidance.</li>

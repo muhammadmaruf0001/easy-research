@@ -5,13 +5,17 @@ import { getPrograms } from '../lib/site';
 const programs = await getPrograms(Astro.locals.runtime.env);
 ---
 <Base title="Courses and Programs" description="Compare Easy Research mentorship programs, the unpaid AI Engineering Internship and the Prompt Engineering course, with exact fees and schedules.">
-  <section class="section">
+  <section class="hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Courses</nav>
       <span class="eyebrow">Courses and programs</span>
       <h1>Programs at Easy Research</h1>
       <p class="lead">Every fee shown here is the exact amount you will be asked to pay. External mobile banking charges may apply according to your provider's terms.</p>
-      <div class="grid grid--2" style="margin-top:var(--space-8)">
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2">
         {programs.map((p) => <ProgramCard program={p} ctaLabel="See details" />)}
       </div>
     </div>

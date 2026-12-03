@@ -9,7 +9,7 @@ const regular = programs.find((p) => p.slug === 'regular-research-mentorship');
 const premium = programs.find((p) => p.slug === 'premium-research-mentorship');
 ---
 <Base title="Research Mentorship in Bangladesh" description="Regular and Premium research mentorship from Easy Research: idea development, methodology, experiments, manuscript development and submission preparation.">
-  <section class="section">
+  <section class="hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Research Mentorship</nav>
       <span class="eyebrow">{text(settings, 'mentorship.eyebrow')}</span>
@@ -49,13 +49,18 @@ const premium = programs.find((p) => p.slug === 'premium-research-mentorship');
   <section class="section section--paper">
     <div class="container--narrow">
       <h2>Why research matters for undergraduate students</h2>
-      <p>An undergraduate research project shows what your coursework cannot: that you can take an open question, design a way to answer it, and explain the result. That is the core of most funded graduate applications, and it is the skill employers in data, engineering and analysis look for.</p>
-      <h3>Scholarships and graduate study</h3>
-      <p>Funded master's and PhD programs usually ask what you have investigated, not only what grades you have earned. A completed project gives you a concrete account for your statement of purpose, a supervisor who can write a detailed reference, and, where possible, a paper or a public code repository that a selection committee can read.</p>
-      <h3>Careers</h3>
-      <p>Research trains you to read primary literature critically, define a problem precisely, test an idea against evidence, and report results clearly. These skills carry over into machine learning, data science, product analysis and policy work. A published or well-documented project is also the portfolio evidence that technical interviewers ask about.</p>
-      <h3>What research does not guarantee</h3>
-      <p>A project does not guarantee a scholarship, a publication or a job. Outcomes depend on the quality of the work, the competition for each opportunity, and the program you apply to. Easy Research's role is to make the process structured and honest, so that the work you finish is work you can defend.</p>
+      <div class="split split--text-left"><div class="split__body">
+        <h3>Scholarships and graduate study</h3>
+        <p class="muted">An undergraduate research project shows what your coursework cannot: that you can take an open question, design a way to answer it, and explain the result. Funded master's and PhD programs usually ask what you have investigated, not only what grades you have earned. A completed project gives you a concrete account for your statement of purpose, a supervisor who can write a detailed reference, and, where possible, a paper or a public code repository that a selection committee can read.</p>
+      </div></div>
+      <div class="split split--text-right"><div class="split__body">
+        <h3>Careers</h3>
+        <p class="muted">Research trains you to read primary literature critically, define a problem precisely, test an idea against evidence, and report results clearly. These skills carry over into machine learning, data science, product analysis and policy work. A published or well-documented project is also the portfolio evidence that technical interviewers ask about.</p>
+      </div></div>
+      <div class="split split--text-left"><div class="split__body">
+        <h3>What research does not guarantee</h3>
+        <p class="muted">A project does not guarantee a scholarship, a publication or a job. Outcomes depend on the quality of the work, the competition for each opportunity, and the program you apply to. Easy Research's role is to make the process structured and honest, so that the work you finish is work you can defend.</p>
+      </div></div>
     </div>
   </section>
 </Base>

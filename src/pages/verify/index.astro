@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Verify certificate" description="Enter a certificate code to check whether an Easy Research certificate is genuine." noindex>
+  <section class="section">
+    <div class="container--narrow">
+      <span class="eyebrow">Certificate verification</span>
+      <h1>Check a certificate</h1>
+      <p class="lead">Enter the certificate code printed on the certificate, for example ER-20261123-ABC123.</p>
+      <form class="form" id="verify-form">
+        <div>
+          <label for="code">Certificate code</label>
+          <input type="text" id="code" name="code" autocomplete="off" required pattern="ER-[0-9]{8}-[A-Za-z0-9]{6}" placeholder="ER-YYYYMMDD-XXXXXX" />
+        </div>
+        <div><button class="btn btn--primary" type="submit">Verify</button></div>
+      </form>
+    </div>
+  </section>
+  <script>
+    const form = document.getElementById('verify-form') as HTMLFormElement | null;
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const code = (document.getElementById('code') as HTMLInputElement).value.trim().toUpperCase();
+      if (code) window.location.href = '/verify/' + encodeURIComponent(code);
+    });
+  </script>
+</Base>
